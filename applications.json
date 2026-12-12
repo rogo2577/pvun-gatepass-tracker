@@ -54,10 +54,10 @@
       "name": "Mr CNI 456",
       "eic_dept": "MED",
       "contractor": "RVPR Projects",
-      "department": "Medical",
-      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
+      "department": "EIC",
+      "current_activity": "Engineer-in-Charge (EIC) Clearance",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Waiting",
       "created_at": "2026-12-12T13:04:49.574Z",
       "logs": {
         "Safety": {
@@ -70,12 +70,12 @@
         "Medical": {
           "queued_at": "2026-12-12T13:06:43.745Z",
           "started_at": "2026-12-12T13:06:53.649Z",
-          "completed_at": "",
+          "completed_at": "2026-12-12T13:07:48.041Z",
           "wait_mins": 0.2,
-          "process_mins": ""
+          "process_mins": 0.9
         },
         "EIC": {
-          "queued_at": "",
+          "queued_at": "2026-12-12T13:07:48.041Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
