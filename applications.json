@@ -6,10 +6,10 @@
       "name": "MR 123",
       "contractor": "TEXCEL",
       "day_stage": "Day 1",
-      "current_activity": "Engineer-in-Charge (EIC) Clearance",
-      "department": "EIC",
+      "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
+      "department": "HR",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Waiting",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:01:10.930Z",
@@ -28,7 +28,12 @@
         "EIC": {
           "queued_at": "2026-12-12T11:04:44.602Z",
           "started_at": "2026-12-12T11:06:21.898Z",
-          "wait_mins": 1.6
+          "wait_mins": 1.6,
+          "completed_at": "2026-12-12T11:06:26.715Z",
+          "process_mins": 0.1
+        },
+        "HR": {
+          "queued_at": "2026-12-12T11:06:26.715Z"
         }
       }
     },
