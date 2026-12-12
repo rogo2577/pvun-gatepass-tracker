@@ -6,8 +6,8 @@
       "name": "Sh eed  789",
       "eic_dept": "EED",
       "contractor": "Siemens Ltd",
-      "department": "EIC",
-      "current_activity": "Engineer-in-Charge (EIC) Clearance",
+      "department": "HR",
+      "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "status": "Waiting",
       "created_at": "2026-12-12T13:07:30.079Z",
@@ -28,13 +28,13 @@
         },
         "EIC": {
           "queued_at": "2026-12-12T13:09:25.744Z",
-          "started_at": "",
-          "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "started_at": "2026-12-12T13:09:25.744Z",
+          "completed_at": "2026-12-12T13:09:46.320Z",
+          "wait_mins": 0,
+          "process_mins": 0.3
         },
         "HR": {
-          "queued_at": "",
+          "queued_at": "2026-12-12T13:09:46.320Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
