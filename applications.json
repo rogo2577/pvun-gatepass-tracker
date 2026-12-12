@@ -295,7 +295,14 @@
       "current_activity": "R5 - CISF Clearance & Pass Issue",
       "department": "CISF",
       "slot_time": "04:00 PM",
-      "status": "Ready for Issue"
+      "status": "In Progress",
+      "logs": {
+        "CISF": {
+          "queued_at": "2026-12-12T12:06:59.013Z",
+          "started_at": "2026-12-12T12:06:59.013Z",
+          "wait_mins": 0
+        }
+      }
     }
   ]
 }
