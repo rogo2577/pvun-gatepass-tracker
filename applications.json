@@ -1,5 +1,5 @@
 {
-  "last_updated": "12 Dec 2026, 4:28 pm",
+  "last_updated": "12 Dec 2026, 4:31 pm",
   "applications": [
     {
       "worker_id": "GP-1044",
@@ -9,7 +9,14 @@
       "current_activity": "H - Safety Induction Training",
       "department": "Safety",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Cleared"
+      "status": "In Progress",
+      "logs": {
+        "Safety": {
+          "queued_at": "2026-12-12T11:01:10.930Z",
+          "started_at": "2026-12-12T11:01:10.931Z",
+          "wait_mins": 0
+        }
+      }
     },
     {
       "worker_id": "GP-1043",
