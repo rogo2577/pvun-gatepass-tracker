@@ -156,7 +156,14 @@
       "current_activity": "E - Medical Blood Test Sample",
       "department": "Medical",
       "slot_time": "10:00 AM",
-      "status": "Pending"
+      "status": "In Progress",
+      "logs": {
+        "Medical": {
+          "queued_at": "2026-12-12T11:13:56.251Z",
+          "started_at": "2026-12-12T11:13:56.251Z",
+          "wait_mins": 0
+        }
+      }
     },
     {
       "worker_id": "GP-1042",
