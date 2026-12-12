@@ -290,10 +290,10 @@
       "name": "Suresh Yadav",
       "contractor": "BHEL Civil",
       "day_stage": "Day 1",
-      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
-      "department": "Medical",
+      "current_activity": "Engineer-in-Charge (EIC) Clearance",
+      "department": "EIC",
       "slot_time": "10:00 AM - 12:00 PM",
-      "status": "In Progress",
+      "status": "Waiting",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:54:53.593Z",
@@ -305,7 +305,12 @@
         "Medical": {
           "queued_at": "2026-12-12T11:54:56.448Z",
           "started_at": "2026-12-12T12:50:28.246Z",
-          "wait_mins": 55.5
+          "wait_mins": 55.5,
+          "completed_at": "2026-12-12T12:50:34.982Z",
+          "process_mins": 0.1
+        },
+        "EIC": {
+          "queued_at": "2026-12-12T12:50:34.982Z"
         }
       }
     },
