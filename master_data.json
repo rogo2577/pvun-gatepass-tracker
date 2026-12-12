@@ -1,0 +1,10 @@
+{
+  "last_updated": "12 Dec 2026",
+  "eic_departments": {
+    "CIE": ["BHEL C&I", "Shriram Enterprises", "Texcel Engineers"],
+    "MED": ["BHEL Mechanical", "RVPR Projects", "Power Mech"],
+    "EED": ["BHEL Electrical", "Siemens Ltd", "GE Vernova"],
+    "CCD": ["Navnirman Construction", "L&T Civil", "Simplex Infra"],
+    "ONM": ["NTPC O&M Services", "Steag Energy", "Utility Maintenance Co"]
+  }
+}
