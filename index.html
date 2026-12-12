@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PVUNL Gatepass Workflow, CEO Analytics & Outlier Tracker</title>
+  <title>PVUNL Gatepass Workflow, Master Data & CEO Analytics</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -19,7 +19,7 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 1140px; margin: 0 auto; }
+    .container { max-width: 1160px; margin: 0 auto; }
 
     header {
       background: var(--primary); color: #fff; padding: 16px 20px;
@@ -39,8 +39,9 @@
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
     .btn-start { background: #2563eb; color: #fff; }
-    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
 
     .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
@@ -48,12 +49,13 @@
     }
     .panel.open { display: block; }
     .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px; margin-top: 12px;
     }
     .field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select {
       width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem;
+      background: #fff;
     }
     .token-slip {
       background: #f0fdfa; border: 2px dashed var(--accent); border-radius: 8px;
@@ -69,6 +71,7 @@
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .tab-btn.ceo-tab.active { background: #0f172a; border-color: #0f172a; }
+    .tab-btn.master-tab.active { background: #0d9488; border-color: #0d9488; }
 
     .summary-bar {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -101,6 +104,10 @@
     .Issued { background: #dcfce7; color: #166534; }
     .dept-tag {
       background: #e2e8f0; color: #1e293b; padding: 2px 8px;
+      border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-right: 4px;
+    }
+    .eic-tag {
+      background: #e0f2fe; color: #0369a1; padding: 2px 8px;
       border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-right: 6px;
     }
 
@@ -116,7 +123,19 @@
     .step-box.active { background: #eff6ff; border-color: #60a5fa; color: #1e3a8a; }
     .step-title { font-weight: 700; margin-bottom: 2px; display: flex; justify-content: space-between; }
 
-    /* CEO Analytics Section */
+    /* CEO Analytics & Master Data */
+    .drilldown-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .drill-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .drill-pill {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .drill-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
     .analytics-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 14px; margin-bottom: 16px;
@@ -154,20 +173,29 @@
     .pill-warn { background: #fef3c7; color: var(--warn); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
     .pill-ok { background: #dcfce7; color: var(--success); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
     .outlier-card { border-left: 4px solid var(--danger); }
+    .agency-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 16px;
+      padding: 4px 10px; font-size: 0.8rem; margin: 3px;
+    }
+    .agency-chip button {
+      border: none; background: none; color: var(--danger); font-weight: 800;
+      cursor: pointer; padding: 0 2px; font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>PVUNL Gatepass Workflow &amp; CEO Analytics</h1>
+        <h1>PVUNL Gatepass Workflow, Master Data &amp; CEO Analytics</h1>
         <div class="meta" id="lastUpdated">Loading schedule...</div>
       </div>
       <div class="header-actions">
         <button class="btn btn-accent" onclick="togglePanel('entryPanel')">+ New Token Entry</button>
         <button class="btn btn-light" onclick="exportCSV()">📥 Export CSV Log</button>
         <button class="btn btn-light" onclick="togglePanel('authPanel')">🔑 Dept Key</button>
-        <button class="btn btn-light" onclick="loadData()">↻ Refresh</button>
+        <button class="btn btn-light" onclick="loadAllData()">↻ Refresh</button>
       </div>
     </header>
 
@@ -175,7 +203,7 @@
     <div class="panel" id="authPanel">
       <strong>Department / Desk Authorization (Saved Locally in This Browser)</strong>
       <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 8px;">
-        Paste your GitHub Fine-Grained Token (Contents Read/Write) and select your department desk to process tokens and log timestamps.
+        Paste your GitHub Fine-Grained Token (Contents Read/Write) and select your department desk to process tokens, manage Master Data, and log timestamps.
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <select id="operatorRole" style="padding:8px; border:1px solid var(--border); border-radius:6px;">
@@ -185,6 +213,7 @@
           <option value="EIC">Role: 3. EIC Dept</option>
           <option value="HR">Role: 4. HR / CLIMS Dept</option>
           <option value="CISF">Role: 5. CISF Dept</option>
+          <option value="Admin">Role: Master Data Admin</option>
         </select>
         <input type="password" id="ghTokenInput" placeholder="github_pat_..." style="flex:1; min-width:220px; padding:8px; border:1px solid var(--border); border-radius:6px;" />
         <button class="btn btn-primary" onclick="saveAuth()">Save Key &amp; Role</button>
@@ -200,11 +229,21 @@
           <input type="text" id="wName" placeholder="e.g. Rajesh Mahato" />
         </div>
         <div class="field">
-          <label>Contractor / Agency *</label>
-          <input type="text" id="wContractor" placeholder="e.g. BHEL / Shriram / Texcel" />
+          <label>EIC Department (Owner Wing) *</label>
+          <select id="wEicDept" onchange="populateAgencyCombo()">
+            <option value="CIE">CIE (Control &amp; Instrumentation)</option>
+            <option value="MED">MED (Mechanical Erection)</option>
+            <option value="EED">EED (Electrical Erection)</option>
+            <option value="CCD">CCD (Civil Construction)</option>
+            <option value="ONM">ONM (Operation &amp; Maintenance)</option>
+          </select>
         </div>
         <div class="field">
-          <label>Starting Department</label>
+          <label>Contractor / Agency (Combo Box) *</label>
+          <select id="wContractorSelect"></select>
+        </div>
+        <div class="field">
+          <label>Starting Workflow Desk</label>
           <select id="wDept">
             <option value="Safety">1. Safety (Default Start)</option>
             <option value="Medical">2. Medical</option>
@@ -247,9 +286,10 @@
       <button class="tab-btn" onclick="filterDept('CISF', this)">5. CISF</button>
       <button class="tab-btn" onclick="filterDept('Issued', this)">✓ Issued Passes</button>
       <button class="tab-btn ceo-tab" onclick="filterDept('CEO_ANALYTICS', this)">📊 CEO Analytics</button>
+      <button class="tab-btn master-tab" onclick="filterDept('MASTER_DATA', this)">⚙️ EIC &amp; Agency Master</button>
     </div>
 
-    <!-- Operational Queue View -->
+    <!-- VIEW 1: Operational Queue View -->
     <div id="queueView">
       <div class="summary-bar">
         <div class="stat-card"><div class="num" id="totalCount">0</div><div class="label">Tokens in View</div></div>
@@ -260,8 +300,16 @@
       <div class="card-list" id="appList"></div>
     </div>
 
-    <!-- CEO Executive Analytics View -->
+    <!-- VIEW 2: CEO Executive Analytics View with EIC Department Drill-Down -->
     <div id="ceoView" style="display:none;">
+      <div class="drilldown-bar">
+        <div>
+          <strong style="font-size:0.88rem; color:var(--primary);">Drill-Down by EIC Department:</strong>
+          <span style="font-size:0.78rem; color:var(--muted); margin-left:6px;" id="drillSubtitle">Showing All EIC Wings Combined</span>
+        </div>
+        <div class="drill-pills" id="eicDrillPills"></div>
+      </div>
+
       <div class="summary-bar">
         <div class="stat-card">
           <div class="num" id="ceoTodayIssued">0</div>
@@ -281,7 +329,7 @@
         <div class="stat-card">
           <div class="num" id="ceoBottleneck" style="color:var(--warn);">-</div>
           <div class="sub" id="ceoBottleneckTime">Highest Delay Stage</div>
-          <div class="label">Primary Bottleneck Dept</div>
+          <div class="label">Primary Bottleneck Stage</div>
         </div>
         <div class="stat-card">
           <div class="num" id="ceoWipCount">0</div>
@@ -290,7 +338,30 @@
         </div>
       </div>
 
-      <!-- Outlier Exception Watchlist for CEO -->
+      <div class="ana-card">
+        <h3>
+          <span>EIC Department-Wise Gatepass Summary (CIE / MED / EED / CCD / ONM)</span>
+          <span style="font-size:0.74rem; color:var(--muted);">Click any department row or pill above to drill down</span>
+        </h3>
+        <div style="overflow-x:auto;">
+          <table class="ceo-table">
+            <thead>
+              <tr>
+                <th>EIC Dept</th>
+                <th>Listed Agencies</th>
+                <th>Total Tokens</th>
+                <th>Issued Passes</th>
+                <th>Pending WIP</th>
+                <th>Avg. Cycle Time</th>
+                <th>Max Outlier Peak</th>
+                <th>Conversion %</th>
+              </tr>
+            </thead>
+            <tbody id="eicDeptSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="ana-card outlier-card">
         <h3>
           <span>🚨 CEO Outlier Watchlist — Maximum Processing Time &amp; Stuck Tokens</span>
@@ -302,8 +373,9 @@
               <tr>
                 <th>Token ID</th>
                 <th>Worker Name</th>
+                <th>EIC Dept</th>
                 <th>Agency</th>
-                <th>Peak Delay Dept</th>
+                <th>Peak Delay Stage</th>
                 <th>Wait + Process</th>
                 <th>Total Elapsed</th>
                 <th>Outlier Flag</th>
@@ -315,10 +387,9 @@
       </div>
 
       <div class="analytics-grid">
-        <!-- Department-wise Delay Breakdown -->
         <div class="ana-card">
           <h3>
-            <span>Department-Wise Delay &amp; Peak Analysis</span>
+            <span>Stage-Wise Delay &amp; Peak Analysis</span>
             <span style="font-size:0.74rem; color:var(--muted);">Avg vs. Max Mins</span>
           </h3>
           <div class="legend">
@@ -328,7 +399,6 @@
           <div id="deptDelayBars"></div>
         </div>
 
-        <!-- Daily Gatepass Throughput Trend -->
         <div class="ana-card">
           <h3>
             <span>Daily Gatepass Throughput (Per Day)</span>
@@ -349,17 +419,17 @@
         </div>
       </div>
 
-      <!-- Agency / Contractor Performance Table -->
       <div class="ana-card">
         <h3>
           <span>Agency-Wise Gatepass Turnaround &amp; Peak Outliers</span>
-          <span style="font-size:0.74rem; color:var(--muted);">Contractor Mobilization Efficiency</span>
+          <span style="font-size:0.74rem; color:var(--muted);">Filtered by Selected EIC Wing</span>
         </h3>
         <div style="overflow-x:auto;">
           <table class="ceo-table">
             <thead>
               <tr>
                 <th>Agency / Contractor</th>
+                <th>EIC Dept(s)</th>
                 <th>Total Tokens</th>
                 <th>Issued</th>
                 <th>In Pipeline</th>
@@ -373,13 +443,57 @@
         </div>
       </div>
     </div>
+
+    <!-- VIEW 3: EIC & Agency Master Data Management Page -->
+    <div id="masterView" style="display:none;">
+      <div class="ana-card">
+        <h3>
+          <span>⚙️ EIC Department &amp; Listed Agency Master Data (Saved in <code>master_data.json</code>)</span>
+          <span style="font-size:0.75rem; color:var(--muted);" id="masterSyncStatus">Synced</span>
+        </h3>
+        <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
+          Maintain the official list of EIC departments (CIE, MED, EED, CCD, ONM) and their approved agencies. Changes saved here immediately update the Contractor/Agency combo box on the New Token Entry form.
+        </p>
+
+        <div class="form-grid" style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border); margin-bottom:16px;">
+          <div class="field">
+            <label>Select EIC Department</label>
+            <select id="mSelectDept"></select>
+          </div>
+          <div class="field">
+            <label>Or Create New EIC Dept Code</label>
+            <input type="text" id="mNewDeptCode" placeholder="e.g. CHP / AHP (Optional)" style="text-transform:uppercase;" />
+          </div>
+          <div class="field">
+            <label>Agency / Contractor Name *</label>
+            <input type="text" id="mAgencyName" placeholder="e.g. BHEL C&I / Texcel" />
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%;" id="saveMasterBtn" onclick="addMasterAgency()">+ Add &amp; Save to master_data.json</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="ceo-table">
+            <thead>
+              <tr>
+                <th style="width:140px;">EIC Dept Code</th>
+                <th>Listed Agencies / Contractors (Click &times; to Remove)</th>
+                <th style="width:110px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="masterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
     const DEPT_FLOW = ['Safety', 'Medical', 'EIC', 'HR', 'CISF', 'Issued'];
     const ACTIVE_DEPTS = ['Safety', 'Medical', 'EIC', 'HR', 'CISF'];
     const DAILY_TARGET = 80;
-    const DEFAULT_OUTLIER_MINS = 120; // Fallback SLA threshold when fewer than 4 completed samples exist
+    const DEFAULT_OUTLIER_MINS = 120;
 
     const DEPT_ACTIVITIES = {
       'Safety': 'PPE Issue & Safety Induction Training',
@@ -390,15 +504,27 @@
       'Issued': 'Gatepass Issued & Active'
     };
 
+    const DEFAULT_MASTER = {
+      CIE: ['BHEL C&I', 'Shriram Enterprises', 'Texcel Engineers'],
+      MED: ['BHEL Mechanical', 'RVPR Projects', 'Power Mech'],
+      EED: ['BHEL Electrical', 'Siemens Ltd', 'GE Vernova'],
+      CCD: ['Navnirman Construction', 'L&T Civil', 'Simplex Infra'],
+      ONM: ['NTPC O&M Services', 'Steag Energy', 'Utility Maintenance Co']
+    };
+
     const hostParts = window.location.hostname.split('.');
     const pathParts = window.location.pathname.split('/').filter(Boolean);
     const GITHUB_OWNER = hostParts[0] || 'rogo2577';
     const GITHUB_REPO = pathParts[0] || 'pvunl-gatepass-tracker';
-    const FILE_PATH = 'applications.json';
+    const APP_FILE = 'applications.json';
+    const MASTER_FILE = 'master_data.json';
 
     let allApplications = [];
-    let currentSha = '';
+    let masterData = JSON.parse(JSON.stringify(DEFAULT_MASTER));
+    let appSha = '';
+    let masterSha = '';
     let currentDept = 'ALL';
+    let selectedCeoEic = 'ALL';
 
     function togglePanel(id) {
       document.getElementById(id).classList.toggle('open');
@@ -445,7 +571,6 @@
       return `${h}h ${m}m`;
     }
 
-    // Statistical Quartile & IQR Upper Fence (Q3 + 1.5 * IQR)
     function computeStatsWithIQR(values) {
       if (!values || values.length === 0) {
         return { mean: 0, median: 0, max: 0, upperFence: DEFAULT_OUTLIER_MINS, isIQR: false };
@@ -470,32 +595,215 @@
       return { mean, median, max, upperFence: DEFAULT_OUTLIER_MINS, isIQR: false };
     }
 
-    async function loadData() {
+    async function loadAllData() {
+      await Promise.all([loadMasterData(), loadApplicationsData()]);
+      syncMasterDropdowns();
+      renderCurrentView();
+    }
+
+    async function loadMasterData() {
       try {
         const token = getAuthToken();
         if (token) {
-          const apiRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+          const apiRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${MASTER_FILE}`, {
             headers: { Authorization: `token ${token}` },
             cache: 'no-store'
           });
           if (apiRes.ok) {
             const fileObj = await apiRes.json();
-            currentSha = fileObj.sha;
+            masterSha = fileObj.sha;
             const decoded = JSON.parse(decodeURIComponent(escape(atob(fileObj.content))));
-            allApplications = decoded.applications || [];
-            document.getElementById('lastUpdated').innerText = `Live Synced: ${decoded.last_updated} | Role: ${getOperatorRole()}`;
-            renderCurrentView();
+            if (decoded.eic_departments) masterData = decoded.eic_departments;
+            document.getElementById('masterSyncStatus').innerText = `Live Synced (${decoded.last_updated || 'GitHub'})`;
             return;
           }
         }
-        const res = await fetch('applications.json?t=' + new Date().getTime());
+        const res = await fetch(`${MASTER_FILE}?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.eic_departments) masterData = data.eic_departments;
+          document.getElementById('masterSyncStatus').innerText = `Synced (${data.last_updated || 'Public'})`;
+        }
+      } catch (e) {
+        document.getElementById('masterSyncStatus').innerText = 'Using Default Master List (Create master_data.json to persist edits)';
+      }
+    }
+
+    async function loadApplicationsData() {
+      try {
+        const token = getAuthToken();
+        if (token) {
+          const apiRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
+            headers: { Authorization: `token ${token}` },
+            cache: 'no-store'
+          });
+          if (apiRes.ok) {
+            const fileObj = await apiRes.json();
+            appSha = fileObj.sha;
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(fileObj.content))));
+            allApplications = decoded.applications || [];
+            document.getElementById('lastUpdated').innerText = `Live Synced: ${decoded.last_updated} | Role: ${getOperatorRole()}`;
+            return;
+          }
+        }
+        const res = await fetch(`${APP_FILE}?t=${Date.now()}`);
         const data = await res.json();
         allApplications = data.applications || [];
         document.getElementById('lastUpdated').innerText = `Last Synced: ${data.last_updated}`;
-        renderCurrentView();
       } catch (err) {
         document.getElementById('appList').innerHTML = '<p>Error loading applications.json. Ensure file exists in repository.</p>';
       }
+    }
+
+    function syncMasterDropdowns() {
+      const deptCodes = Object.keys(masterData);
+      const entryDeptSel = document.getElementById('wEicDept');
+      const prevSelected = entryDeptSel.value;
+
+      const deptLabels = {
+        'CIE': 'CIE (Control & Instrumentation)',
+        'MED': 'MED (Mechanical Erection)',
+        'EED': 'EED (Electrical Erection)',
+        'CCD': 'CCD (Civil Construction)',
+        'ONM': 'ONM (Operation & Maintenance)'
+      };
+
+      entryDeptSel.innerHTML = deptCodes.map(code =>
+        `<option value="${code}">${deptLabels[code] || code}</option>`
+      ).join('');
+      if (deptCodes.includes(prevSelected)) entryDeptSel.value = prevSelected;
+
+      const mSel = document.getElementById('mSelectDept');
+      const prevM = mSel.value;
+      mSel.innerHTML = deptCodes.map(code => `<option value="${code}">${code}</option>`).join('');
+      if (deptCodes.includes(prevM)) mSel.value = prevM;
+
+      populateAgencyCombo();
+    }
+
+    function populateAgencyCombo() {
+      const selectedDept = document.getElementById('wEicDept').value;
+      const agencySelect = document.getElementById('wContractorSelect');
+      const agencies = masterData[selectedDept] || [];
+
+      if (agencies.length === 0) {
+        agencySelect.innerHTML = '<option value="">-- No agencies listed for this dept --</option>';
+      } else {
+        agencySelect.innerHTML = agencies.map(ag => `<option value="${ag}">${ag}</option>`).join('');
+      }
+    }
+
+    async function saveMasterToGitHub(commitMsg) {
+      const token = getAuthToken();
+      if (!token) {
+        togglePanel('authPanel');
+        throw new Error('Please enter your Dept Key (GitHub Token) first.');
+      }
+
+      const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${MASTER_FILE}`, {
+        headers: { Authorization: `token ${token}` },
+        cache: 'no-store'
+      });
+      let shaToUse = undefined;
+      if (checkRes.ok) {
+        const checkData = await checkRes.json();
+        shaToUse = checkData.sha;
+      }
+
+      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+      const payload = { last_updated: nowStr, eic_departments: masterData };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+
+      const bodyObj = { message: commitMsg, content: encoded };
+      if (shaToUse) bodyObj.sha = shaToUse;
+
+      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${MASTER_FILE}`, {
+        method: 'PUT',
+        headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      });
+
+      if (!putRes.ok) throw new Error('Failed to save master_data.json. Check token permissions.');
+      document.getElementById('masterSyncStatus').innerText = `Live Synced (${nowStr})`;
+    }
+
+    async function addMasterAgency() {
+      const newDeptInput = document.getElementById('mNewDeptCode').value.trim().toUpperCase();
+      const deptCode = newDeptInput || document.getElementById('mSelectDept').value;
+      const agencyName = document.getElementById('mAgencyName').value.trim();
+
+      if (!deptCode || !agencyName) return alert('Enter an EIC Department and Agency Name.');
+
+      const btn = document.getElementById('saveMasterBtn');
+      btn.disabled = true;
+      btn.innerText = 'Saving...';
+
+      try {
+        if (!masterData[deptCode]) masterData[deptCode] = [];
+        if (!masterData[deptCode].includes(agencyName)) {
+          masterData[deptCode].push(agencyName);
+        }
+        await saveMasterToGitHub(`Master Data: Add ${agencyName} under ${deptCode}`);
+        document.getElementById('mAgencyName').value = '';
+        document.getElementById('mNewDeptCode').value = '';
+        syncMasterDropdowns();
+        renderMasterTable();
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '+ Add & Save to master_data.json';
+      }
+    }
+
+    async function removeMasterAgency(deptCode, agencyName) {
+      if (!confirm(`Remove "${agencyName}" from ${deptCode}?`)) return;
+      masterData[deptCode] = (masterData[deptCode] || []).filter(a => a !== agencyName);
+      try {
+        await saveMasterToGitHub(`Master Data: Remove ${agencyName} from ${deptCode}`);
+        syncMasterDropdowns();
+        renderMasterTable();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function deleteMasterDept(deptCode) {
+      if (!confirm(`Delete entire EIC department "${deptCode}" and its agency list?`)) return;
+      delete masterData[deptCode];
+      try {
+        await saveMasterToGitHub(`Master Data: Delete dept ${deptCode}`);
+        syncMasterDropdowns();
+        renderMasterTable();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function renderMasterTable() {
+      const tbody = document.getElementById('masterTableBody');
+      const entries = Object.entries(masterData);
+      if (entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3">No EIC departments defined.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = entries.map(([dept, agencies]) => {
+        const chips = agencies.length === 0
+          ? '<span style="color:var(--muted); font-size:0.8rem;">No agencies added yet</span>'
+          : agencies.map(ag => `
+              <span class="agency-chip">
+                ${ag}
+                <button title="Remove Agency" onclick="removeMasterAgency('${dept}', '${ag.replace(/'/g, "\\'")}')">&times;</button>
+              </span>
+            `).join('');
+        return `
+          <tr>
+            <td><span class="eic-tag" style="font-size:0.85rem;">${dept}</span></td>
+            <td>${chips}</td>
+            <td><button class="btn btn-sm btn-danger" onclick="deleteMasterDept('${dept}')">Delete Dept</button></td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function generateNextToken() {
@@ -518,28 +826,28 @@
       return 'Next Day 10:00 AM (Batch 1)';
     }
 
-    async function pushToGitHub(commitMsg) {
+    async function pushApplicationsToGitHub(commitMsg) {
       const token = getAuthToken();
       if (!token) {
         togglePanel('authPanel');
         throw new Error('Please enter your Dept Key (GitHub Token) first.');
       }
 
-      const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+      const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
         headers: { Authorization: `token ${token}` },
         cache: 'no-store'
       });
       const checkData = await checkRes.json();
-      currentSha = checkData.sha;
+      appSha = checkData.sha;
 
       const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
       const payload = { last_updated: nowStr, applications: allApplications };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
 
-      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
         method: 'PUT',
         headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: commitMsg, content: encoded, sha: currentSha })
+        body: JSON.stringify({ message: commitMsg, content: encoded, sha: appSha })
       });
 
       if (!putRes.ok) throw new Error('GitHub update failed. Check token permissions.');
@@ -548,11 +856,12 @@
 
     async function createWorkerEntry() {
       const name = document.getElementById('wName').value.trim();
-      const contractor = document.getElementById('wContractor').value.trim();
+      const eicDept = document.getElementById('wEicDept').value;
+      const contractor = document.getElementById('wContractorSelect').value;
       const startDept = document.getElementById('wDept').value;
       const slotChoice = document.getElementById('wSlot').value;
 
-      if (!name || !contractor) return alert('Please enter Worker Name and Contractor.');
+      if (!name || !contractor) return alert('Please enter Worker Name and select an Agency from the combo box.');
 
       const btn = document.getElementById('submitBtn');
       const statusEl = document.getElementById('saveStatus');
@@ -560,7 +869,7 @@
       statusEl.innerText = 'Generating token & logging arrival...';
 
       try {
-        await loadData();
+        await loadApplicationsData();
         const newToken = generateNextToken();
         const assignedSlot = slotChoice === 'AUTO' ? getAutoSlot() : slotChoice;
         const arrivalIso = nowISO();
@@ -573,6 +882,7 @@
         const newRecord = {
           worker_id: newToken,
           name: name,
+          eic_dept: eicDept,
           contractor: contractor,
           department: startDept,
           current_activity: DEPT_ACTIVITIES[startDept],
@@ -583,11 +893,11 @@
         };
 
         allApplications.unshift(newRecord);
-        await pushToGitHub(`New Token ${newToken} (${name}) -> ${startDept}`);
+        await pushApplicationsToGitHub(`New Token ${newToken} (${name} | ${eicDept} - ${contractor})`);
 
         document.getElementById('slipToken').innerText = newToken;
         document.getElementById('slipDetails').innerHTML =
-          `<strong>${name}</strong> (${contractor})<br/>1st Desk: <strong>${startDept}</strong> &bull; Arrival: <strong>${fmtTime(arrivalIso)}</strong> &bull; Induction Slot: <strong>${assignedSlot}</strong>`;
+          `<strong>${name}</strong> &bull; EIC Wing: <strong>${eicDept}</strong> &bull; Agency: <strong>${contractor}</strong><br/>1st Desk: <strong>${startDept}</strong> &bull; Arrival: <strong>${fmtTime(arrivalIso)}</strong> &bull; Slot: <strong>${assignedSlot}</strong>`;
         document.getElementById('tokenSlip').style.display = 'flex';
 
         document.getElementById('wName').value = '';
@@ -616,7 +926,7 @@
       app.status = 'In Progress';
 
       try {
-        await pushToGitHub(`${dept} started ${workerId}`);
+        await pushApplicationsToGitHub(`${dept} started ${workerId}`);
         renderCurrentView();
       } catch (e) {
         alert(e.message);
@@ -657,7 +967,7 @@
       }
 
       try {
-        await pushToGitHub(`${currentDeptName} cleared ${workerId} -> ${nextDept}`);
+        await pushApplicationsToGitHub(`${currentDeptName} cleared ${workerId} -> ${nextDept}`);
         renderCurrentView();
       } catch (e) {
         alert(e.message);
@@ -671,13 +981,23 @@
       renderCurrentView();
     }
 
+    function setCeoEicFilter(eicCode) {
+      selectedCeoEic = eicCode;
+      renderCEOAnalytics();
+    }
+
     function renderCurrentView() {
+      document.getElementById('queueView').style.display = 'none';
+      document.getElementById('ceoView').style.display = 'none';
+      document.getElementById('masterView').style.display = 'none';
+
       if (currentDept === 'CEO_ANALYTICS') {
-        document.getElementById('queueView').style.display = 'none';
         document.getElementById('ceoView').style.display = 'block';
         renderCEOAnalytics();
+      } else if (currentDept === 'MASTER_DATA') {
+        document.getElementById('masterView').style.display = 'block';
+        renderMasterTable();
       } else {
-        document.getElementById('ceoView').style.display = 'none';
         document.getElementById('queueView').style.display = 'block';
         renderList();
       }
@@ -702,6 +1022,7 @@
       listEl.innerHTML = filtered.map(app => {
         const statusClass = (app.status || 'Waiting').replace(/\s+/g, '-');
         const isIssued = app.department === 'Issued' || app.status === 'Issued';
+        const eicBadge = app.eic_dept ? `<span class="eic-tag">${app.eic_dept}</span>` : '';
 
         const timelineHtml = ACTIVE_DEPTS.map((d, i) => {
           const log = (app.logs && app.logs[d]) || {};
@@ -736,8 +1057,8 @@
           <div class="app-card">
             <div class="card-top">
               <div class="app-info">
-                <h3><span class="dept-tag">${app.department}</span> ${app.worker_id} &mdash; ${app.name}</h3>
-                <p><strong>Current Step:</strong> ${app.current_activity} &bull; <strong>Contractor:</strong> ${app.contractor}</p>
+                <h3><span class="dept-tag">${app.department}</span>${eicBadge} ${app.worker_id} &mdash; ${app.name}</h3>
+                <p><strong>Current Step:</strong> ${app.current_activity} &bull; <strong>Agency:</strong> ${app.contractor}</p>
                 <p><strong>Token Issued:</strong> ${fmtTime(app.created_at)} &bull; <strong>Induction Slot:</strong> ${app.slot_time || '-'}</p>
               </div>
               <div class="actions-col">
@@ -751,21 +1072,37 @@
       }).join('');
     }
 
+    function resolveEicDept(app) {
+      if (app.eic_dept) return app.eic_dept;
+      const contractor = (app.contractor || '').toLowerCase();
+      for (const [dept, list] of Object.entries(masterData)) {
+        if (list.some(ag => ag.toLowerCase() === contractor)) return dept;
+      }
+      return 'Unassigned';
+    }
+
     function renderCEOAnalytics() {
       const todayKey = new Date().toISOString().slice(0, 10);
       const nowMs = Date.now();
 
-      // 1. Top KPI Cards & End-to-End Cycle Time Distribution
-      const issuedApps = allApplications.filter(a => a.department === 'Issued' || a.status === 'Issued');
-      const todayIssued = issuedApps.filter(a => getDateKey(a.issued_at || a.created_at) === todayKey).length;
-      const capPct = Math.round((todayIssued / DAILY_TARGET) * 100);
+      const allEicCodes = ['ALL', ...Object.keys(masterData)];
+      document.getElementById('eicDrillPills').innerHTML = allEicCodes.map(code => {
+        const label = code === 'ALL' ? 'All EIC Depts' : code;
+        const activeCls = selectedCeoEic === code ? 'active' : '';
+        return `<button class="drill-pill ${activeCls}" onclick="setCeoEicFilter('${code}')">${label}</button>`;
+      }).join('');
 
-      document.getElementById('ceoTodayIssued').innerText = todayIssued;
-      document.getElementById('ceoCapUtil').innerText = `${capPct}% of ${DAILY_TARGET}/day Cap`;
+      document.getElementById('drillSubtitle').innerText = selectedCeoEic === 'ALL'
+        ? 'Showing All EIC Wings Combined'
+        : `Drilled Down to EIC Wing: ${selectedCeoEic}`;
 
-      // Collect all token elapsed durations (both completed and live active)
-      const tokenMetrics = allApplications.map(a => {
+      const scopedApps = selectedCeoEic === 'ALL'
+        ? allApplications
+        : allApplications.filter(a => resolveEicDept(a) === selectedCeoEic);
+
+      const buildMetrics = (apps) => apps.map(a => {
         const isIssued = a.department === 'Issued' || a.status === 'Issued';
+        const eicWing = resolveEicDept(a);
         let elapsedMins = 0;
         if (isIssued && a.created_at && a.issued_at) {
           elapsedMins = Math.max(0, (new Date(a.issued_at) - new Date(a.created_at)) / 60000);
@@ -773,7 +1110,6 @@
           elapsedMins = Math.max(0, (nowMs - new Date(a.created_at).getTime()) / 60000);
         }
 
-        // Find which department contributed the single largest wait+process delay for this token
         let peakDept = a.department === 'Issued' ? 'CISF' : a.department;
         let peakDeptMins = 0;
         let peakSplit = '-';
@@ -785,11 +1121,8 @@
           let p = (lg.process_mins !== '' && lg.process_mins !== undefined && !isNaN(Number(lg.process_mins))) ? Number(lg.process_mins) : 0;
 
           if (a.department === d && !lg.completed_at) {
-            if (!lg.started_at && lg.queued_at) {
-              w = Math.max(0, (nowMs - new Date(lg.queued_at).getTime()) / 60000);
-            } else if (lg.started_at) {
-              p = Math.max(0, (nowMs - new Date(lg.started_at).getTime()) / 60000);
-            }
+            if (!lg.started_at && lg.queued_at) w = Math.max(0, (nowMs - new Date(lg.queued_at).getTime()) / 60000);
+            else if (lg.started_at) p = Math.max(0, (nowMs - new Date(lg.started_at).getTime()) / 60000);
           }
           if (w + p >= peakDeptMins) {
             peakDeptMins = w + p;
@@ -798,20 +1131,29 @@
           }
         });
 
-        return { app: a, isIssued, elapsedMins, peakDept, peakDeptMins, peakSplit };
+        return { app: a, eicWing, isIssued, elapsedMins, peakDept, peakDeptMins, peakSplit };
       });
 
-      const completedDurations = tokenMetrics.filter(t => t.isIssued && t.elapsedMins > 0).map(t => t.elapsedMins);
-      const allDurations = tokenMetrics.filter(t => t.elapsedMins > 0).map(t => t.elapsedMins);
+      const allMetrics = buildMetrics(allApplications);
+      const scopedMetrics = buildMetrics(scopedApps);
+
+      const issuedApps = scopedApps.filter(a => a.department === 'Issued' || a.status === 'Issued');
+      const todayIssued = issuedApps.filter(a => getDateKey(a.issued_at || a.created_at) === todayKey).length;
+      const capPct = Math.round((todayIssued / DAILY_TARGET) * 100);
+
+      document.getElementById('ceoTodayIssued').innerText = todayIssued;
+      document.getElementById('ceoCapUtil').innerText = `${capPct}% of ${DAILY_TARGET}/day Cap`;
+
+      const completedDurations = scopedMetrics.filter(t => t.isIssued && t.elapsedMins > 0).map(t => t.elapsedMins);
+      const allDurations = scopedMetrics.filter(t => t.elapsedMins > 0).map(t => t.elapsedMins);
       const cycleStats = computeStatsWithIQR(completedDurations.length > 0 ? completedDurations : allDurations);
 
       document.getElementById('ceoAvgCycle').innerText = cycleStats.mean > 0 ? formatDuration(cycleStats.mean) : '-';
       document.getElementById('ceoMedianCycle').innerText = cycleStats.median > 0 ? `Median: ${formatDuration(cycleStats.median)}` : 'Median: -';
 
-      // Max Processing Time & Outlier Flagging
-      const sortedByElapsed = [...tokenMetrics].sort((a, b) => b.elapsedMins - a.elapsedMins);
+      const sortedByElapsed = [...scopedMetrics].sort((a, b) => b.elapsedMins - a.elapsedMins);
       const maxTokenObj = sortedByElapsed[0];
-      const outlierRows = tokenMetrics
+      const outlierRows = scopedMetrics
         .filter(t => t.elapsedMins > cycleStats.upperFence || (!t.isIssued && t.elapsedMins > DEFAULT_OUTLIER_MINS))
         .sort((a, b) => b.elapsedMins - a.elapsedMins);
 
@@ -827,10 +1169,44 @@
         ? `IQR Upper Fence: > ${formatDuration(cycleStats.upperFence)}`
         : `Threshold: > ${formatDuration(cycleStats.upperFence)} (IQR activates at 4+ passes)`;
 
-      // Populate CEO Outlier Watchlist Table
+      const wipApps = scopedApps.filter(a => a.department !== 'Issued' && a.status !== 'Issued');
+      let agingCount = 0;
+      wipApps.forEach(a => {
+        if (a.created_at && (nowMs - new Date(a.created_at).getTime()) / 60000 > 120) agingCount++;
+      });
+      document.getElementById('ceoWipCount').innerText = wipApps.length;
+      document.getElementById('ceoSlaBreach').innerText = `${agingCount} Aging > 2 hrs`;
+
+      const eicCodes = [...new Set([...Object.keys(masterData), ...allMetrics.map(m => m.eicWing)])];
+      document.getElementById('eicDeptSummaryBody').innerHTML = eicCodes.map(code => {
+        const subset = allMetrics.filter(m => m.eicWing === code);
+        const total = subset.length;
+        const issued = subset.filter(m => m.isIssued).length;
+        const wip = total - issued;
+        const compTimes = subset.filter(m => m.isIssued && m.elapsedMins > 0).map(m => m.elapsedMins);
+        const avgT = compTimes.length > 0 ? formatDuration(compTimes.reduce((s, v) => s + v, 0) / compTimes.length) : '-';
+        const maxT = subset.length > 0 ? Math.max(...subset.map(m => m.elapsedMins)) : 0;
+        const conv = total > 0 ? Math.round((issued / total) * 100) : 0;
+        const agCount = (masterData[code] || []).length;
+        const isHighlighted = selectedCeoEic === code ? 'style="background:#eff6ff; font-weight:600;"' : '';
+
+        return `
+          <tr ${isHighlighted} style="cursor:pointer;" onclick="setCeoEicFilter('${code}')">
+            <td><span class="eic-tag">${code}</span></td>
+            <td>${agCount} agencies</td>
+            <td><strong>${total}</strong></td>
+            <td>${issued}</td>
+            <td>${wip}</td>
+            <td>${avgT}</td>
+            <td>${maxT > 0 ? formatDuration(maxT) : '-'}</td>
+            <td><span class="${conv >= 70 ? 'pill-ok' : 'pill-warn'}">${conv}%</span></td>
+          </tr>
+        `;
+      }).join('');
+
       const outlierBody = document.getElementById('outlierTableBody');
       if (outlierRows.length === 0) {
-        outlierBody.innerHTML = '<tr><td colspan="7"><span class="pill-ok">No extreme processing outliers detected in current dataset.</span></td></tr>';
+        outlierBody.innerHTML = '<tr><td colspan="8"><span class="pill-ok">No extreme processing outliers detected in selected EIC view.</span></td></tr>';
       } else {
         outlierBody.innerHTML = outlierRows.slice(0, 10).map(t => {
           const isExtreme = t.elapsedMins > cycleStats.upperFence;
@@ -841,6 +1217,7 @@
             <tr>
               <td><strong>${t.app.worker_id}</strong></td>
               <td>${t.app.name}</td>
+              <td><span class="eic-tag">${t.eicWing}</span></td>
               <td>${t.app.contractor}</td>
               <td><span class="dept-tag">${t.peakDept}</span></td>
               <td>${t.peakSplit}</td>
@@ -851,45 +1228,31 @@
         }).join('');
       }
 
-      // WIP & SLA Aging
-      const wipApps = allApplications.filter(a => a.department !== 'Issued' && a.status !== 'Issued');
-      let agingCount = 0;
-      wipApps.forEach(a => {
-        if (a.created_at && (nowMs - new Date(a.created_at).getTime()) / 60000 > 120) agingCount++;
-      });
-      document.getElementById('ceoWipCount').innerText = wipApps.length;
-      document.getElementById('ceoSlaBreach').innerText = `${agingCount} Aging > 2 hrs`;
-
-      // 2. Department-Wise Delay, Peak & Outlier Breakdown
       const deptStats = ACTIVE_DEPTS.map((dept, idx) => {
         let waitSum = 0, waitN = 0, procSum = 0, procN = 0;
         const deptTotals = [];
-        const pendingNow = allApplications.filter(a => a.department === dept).length;
+        const pendingNow = scopedApps.filter(a => a.department === dept).length;
 
-        allApplications.forEach(a => {
+        scopedApps.forEach(a => {
           const log = a.logs && a.logs[dept];
           if (!log) return;
           let wVal = null, pVal = null;
 
           if (log.wait_mins !== '' && log.wait_mins !== undefined && !isNaN(Number(log.wait_mins))) {
-            wVal = Number(log.wait_mins);
-            waitSum += wVal; waitN++;
+            wVal = Number(log.wait_mins); waitSum += wVal; waitN++;
           } else if (a.department === dept && log.queued_at && !log.started_at) {
             const liveWait = (nowMs - new Date(log.queued_at).getTime()) / 60000;
             if (liveWait >= 0) { wVal = liveWait; waitSum += liveWait; waitN++; }
           }
 
           if (log.process_mins !== '' && log.process_mins !== undefined && !isNaN(Number(log.process_mins))) {
-            pVal = Number(log.process_mins);
-            procSum += pVal; procN++;
+            pVal = Number(log.process_mins); procSum += pVal; procN++;
           } else if (a.department === dept && log.started_at && !log.completed_at) {
             const liveProc = (nowMs - new Date(log.started_at).getTime()) / 60000;
             if (liveProc >= 0) { pVal = liveProc; procSum += liveProc; procN++; }
           }
 
-          if (wVal !== null || pVal !== null) {
-            deptTotals.push((wVal || 0) + (pVal || 0));
-          }
+          if (wVal !== null || pVal !== null) deptTotals.push((wVal || 0) + (pVal || 0));
         });
 
         const avgWait = waitN > 0 ? waitSum / waitN : 0;
@@ -928,16 +1291,15 @@
               <span>Avg: ${Math.round(d.totalAvg)}m (W:${Math.round(d.avgWait)}m/P:${Math.round(d.avgProc)}m) | <strong>Max: ${formatDuration(d.maxTime)}</strong></span>
             </div>
             <div class="bar-track">
-              <div class="bar-wait" style="width:${waitPct}%;" title="Avg Wait: ${Math.round(d.avgWait)} mins"></div>
-              <div class="bar-proc" style="width:${procPct}%;" title="Avg Process: ${Math.round(d.avgProc)} mins"></div>
+              <div class="bar-wait" style="width:${waitPct}%;"></div>
+              <div class="bar-proc" style="width:${procPct}%;"></div>
             </div>
           </div>
         `;
       }).join('');
 
-      // 3. Daily Gatepass Per Day Trend
       const dayMap = {};
-      allApplications.forEach(a => {
+      scopedApps.forEach(a => {
         const arrDay = getDateKey(a.created_at);
         if (!dayMap[arrDay]) dayMap[arrDay] = { arrivals: 0, issued: 0 };
         dayMap[arrDay].arrivals++;
@@ -950,7 +1312,7 @@
 
       const sortedDays = Object.keys(dayMap).sort().reverse();
       document.getElementById('dailyTrendBody').innerHTML = sortedDays.length === 0
-        ? '<tr><td colspan="5">No daily records yet.</td></tr>'
+        ? '<tr><td colspan="5">No daily records in selected view.</td></tr>'
         : sortedDays.map(day => {
             const row = dayMap[day];
             const pend = Math.max(0, row.arrivals - row.issued);
@@ -966,16 +1328,14 @@
             `;
           }).join('');
 
-      // 4. Agency / Contractor Performance Table (with Max Peak Time)
       const agencyMap = {};
-      tokenMetrics.forEach(tm => {
+      scopedMetrics.forEach(tm => {
         const a = tm.app;
         const ag = (a.contractor || 'Unspecified').trim();
-        if (!agencyMap[ag]) agencyMap[ag] = { total: 0, issued: 0, wip: 0, cycleSum: 0, cycleN: 0, maxMins: 0 };
+        if (!agencyMap[ag]) agencyMap[ag] = { depts: new Set(), total: 0, issued: 0, wip: 0, cycleSum: 0, cycleN: 0, maxMins: 0 };
+        agencyMap[ag].depts.add(tm.eicWing);
         agencyMap[ag].total++;
-        if (tm.elapsedMins > agencyMap[ag].maxMins) {
-          agencyMap[ag].maxMins = tm.elapsedMins;
-        }
+        if (tm.elapsedMins > agencyMap[ag].maxMins) agencyMap[ag].maxMins = tm.elapsedMins;
         if (tm.isIssued) {
           agencyMap[ag].issued++;
           if (tm.elapsedMins > 0) { agencyMap[ag].cycleSum += tm.elapsedMins; agencyMap[ag].cycleN++; }
@@ -986,15 +1346,17 @@
 
       const agencies = Object.entries(agencyMap).sort((a, b) => b[1].total - a[1].total);
       document.getElementById('agencyTableBody').innerHTML = agencies.length === 0
-        ? '<tr><td colspan="7">No agency data recorded yet.</td></tr>'
+        ? '<tr><td colspan="8">No agency data recorded for this EIC wing yet.</td></tr>'
         : agencies.map(([name, st]) => {
             const avgT = st.cycleN > 0 ? formatDuration(st.cycleSum / st.cycleN) : 'In Progress';
             const maxT = st.maxMins > 0 ? formatDuration(st.maxMins) : '-';
             const conv = Math.round((st.issued / st.total) * 100);
             const maxClass = st.maxMins > cycleStats.upperFence ? 'style="color:var(--danger); font-weight:700;"' : '';
+            const deptBadges = [...st.depts].map(d => `<span class="eic-tag">${d}</span>`).join('');
             return `
               <tr>
                 <td><strong>${name}</strong></td>
+                <td>${deptBadges}</td>
                 <td>${st.total}</td>
                 <td>${st.issued}</td>
                 <td>${st.wip}</td>
@@ -1008,7 +1370,7 @@
 
     function exportCSV() {
       const headers = [
-        'Token_ID', 'Worker_Name', 'Contractor', 'Current_Stage', 'Status', 'Token_Created_Time',
+        'Token_ID', 'Worker_Name', 'EIC_Dept', 'Contractor', 'Current_Stage', 'Status', 'Token_Created_Time',
         'Safety_Queued', 'Safety_Start', 'Safety_End', 'Safety_Wait_Min', 'Safety_Process_Min',
         'Medical_Queued', 'Medical_Start', 'Medical_End', 'Medical_Wait_Min', 'Medical_Process_Min',
         'EIC_Queued', 'EIC_Start', 'EIC_End', 'EIC_Wait_Min', 'EIC_Process_Min',
@@ -1019,7 +1381,7 @@
       const rows = allApplications.map(app => {
         const l = app.logs || {};
         const cols = [
-          app.worker_id, `"${app.name}"`, `"${app.contractor}"`, app.department, app.status, fmtTime(app.created_at)
+          app.worker_id, `"${app.name}"`, resolveEicDept(app), `"${app.contractor}"`, app.department, app.status, fmtTime(app.created_at)
         ];
         ACTIVE_DEPTS.forEach(d => {
           const s = l[d] || {};
@@ -1038,8 +1400,8 @@
       document.body.removeChild(link);
     }
 
-    loadData();
-    setInterval(loadData, 45000);
+    loadAllData();
+    setInterval(loadAllData, 45000);
   </script>
 </body>
 </html>
