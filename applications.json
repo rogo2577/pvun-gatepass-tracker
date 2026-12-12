@@ -1,6 +1,16 @@
 {
-  "last_updated": "12 Dec 2026, 4:25 pm",
+  "last_updated": "12 Dec 2026, 4:27 pm",
   "applications": [
+    {
+      "worker_id": "GP-1044",
+      "name": "MR 123",
+      "contractor": "TEXCEL",
+      "day_stage": "Day 1",
+      "current_activity": "H - Safety Induction Training",
+      "department": "Safety",
+      "slot_time": "Next Day 10:00 AM (Batch 1)",
+      "status": "Pending"
+    },
     {
       "worker_id": "GP-1043",
       "name": "XYZ",
