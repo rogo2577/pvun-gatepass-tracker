@@ -338,8 +338,8 @@
       "name": "Anil Mahto",
       "contractor": "Shriram Enterprises",
       "day_stage": "Day 2",
-      "current_activity": "Engineer-in-Charge (EIC) Clearance",
-      "department": "EIC",
+      "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
+      "department": "HR",
       "slot_time": "11:15 AM",
       "status": "Waiting",
       "logs": {
@@ -351,7 +351,14 @@
           "process_mins": 0.1
         },
         "EIC": {
-          "queued_at": "2026-12-12T12:50:33.022Z"
+          "queued_at": "2026-12-12T12:50:33.022Z",
+          "started_at": "2026-12-12T12:50:33.022Z",
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T12:53:55.975Z",
+          "process_mins": 3.4
+        },
+        "HR": {
+          "queued_at": "2026-12-12T12:53:55.975Z"
         }
       }
     },
