@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Gatepass Processing Queue</title>
+  <title>PVUNL Daily Gatepass Queue & Token Desk</title>
   <style>
     :root {
       --primary: #0f4c81;
+      --accent: #0d9488;
       --bg: #f4f6f9;
       --card: #ffffff;
       --text: #1e293b;
@@ -15,7 +16,7 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 980px; margin: 0 auto; }
     header {
       background: var(--primary); color: #fff; padding: 16px 20px;
       border-radius: 10px; margin-bottom: 16px;
@@ -23,13 +24,41 @@
     }
     header h1 { margin: 0; font-size: 1.25rem; }
     .meta { font-size: 0.85rem; opacity: 0.9; }
-    .tabs {
-      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer;
+      font-weight: 600; font-size: 0.85rem; transition: 0.2s;
     }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    /* Entry Drawer & Token Slip */
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin-bottom: 16px; display: none;
+    }
+    .panel.open { display: block; }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem;
+    }
+    .token-slip {
+      background: #f0fdfa; border: 2px dashed var(--accent); border-radius: 8px;
+      padding: 14px; margin-top: 12px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .token-number { font-size: 1.6rem; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+
+    /* Tabs & Stats */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
     .tab-btn {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600;
-      white-space: nowrap; transition: 0.2s;
+      padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600; white-space: nowrap;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .summary-bar {
@@ -42,6 +71,8 @@
     }
     .stat-card .num { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
     .stat-card .label { font-size: 0.8rem; color: var(--muted); }
+
+    /* Cards */
     .card-list { display: flex; flex-direction: column; gap: 10px; }
     .app-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 8px;
@@ -49,13 +80,12 @@
       align-items: center; flex-wrap: wrap; gap: 12px;
     }
     .app-info h3 { margin: 0 0 4px 0; font-size: 1rem; }
-    .app-info p { margin: 0; font-size: 0.85rem; color: var(--muted); }
-    .badge {
-      padding: 4px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600;
-    }
+    .app-info p { margin: 2px 0; font-size: 0.85rem; color: var(--muted); }
+    .actions-col { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
     .Pending { background: #fef3c7; color: #92400e; }
     .In-Progress { background: #dbeafe; color: #1e40af; }
-    .Ready-for-Issue { background: #dcfce7; color: #166534; }
+    .Ready-for-Issue, .Cleared { background: #dcfce7; color: #166534; }
     .dept-tag {
       background: #e2e8f0; color: #334155; padding: 2px 8px;
       border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 6px;
@@ -69,10 +99,73 @@
         <h1>Today's Gatepass Work Queue</h1>
         <div class="meta" id="lastUpdated">Loading schedule...</div>
       </div>
-      <button onclick="loadData()" style="padding:6px 12px; border:none; border-radius:6px; cursor:pointer; font-weight:600;">↻ Refresh</button>
+      <div class="header-actions">
+        <button class="btn btn-accent" onclick="togglePanel('entryPanel')">+ New Worker Entry</button>
+        <button class="btn btn-light" onclick="togglePanel('authPanel')">🔑 Desk Key</button>
+        <button class="btn btn-light" onclick="loadData()">↻ Refresh</button>
+      </div>
     </header>
 
-    <div class="tabs" id="deptTabs">
+    <!-- One-time Browser Auth Panel -->
+    <div class="panel" id="authPanel">
+      <strong>Operator Desk Authorization (Saved Locally in This Browser)</strong>
+      <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 8px;">
+        Enter your GitHub Fine-Grained Token (with Contents Read/Write permission) to enable live worker entry and status updates.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="password" id="ghTokenInput" placeholder="github_pat_..." style="flex:1; min-width:220px; padding:8px; border:1px solid var(--border); border-radius:6px;" />
+        <button class="btn btn-primary" onclick="saveToken()">Save Key</button>
+      </div>
+    </div>
+
+    <!-- New Worker Entry & Token Generator Panel -->
+    <div class="panel" id="entryPanel">
+      <strong>New Worker Gatepass Registration & Token Generation</strong>
+      <div class="form-grid">
+        <div class="field">
+          <label>Worker Full Name *</label>
+          <input type="text" id="wName" placeholder="e.g. Rajesh Mahato" />
+        </div>
+        <div class="field">
+          <label>Contractor / Agency *</label>
+          <input type="text" id="wContractor" placeholder="e.g. BHEL C&I / Shriram" />
+        </div>
+        <div class="field">
+          <label>Starting Department</label>
+          <select id="wDept">
+            <option value="Medical">Medical (Day 1 Blood Test)</option>
+            <option value="Safety">Safety (Day 1 Induction)</option>
+            <option value="HR">HR / CLIMS</option>
+            <option value="EIC">EIC Clearance</option>
+            <option value="CISF">CISF Gatepass Issue</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Induction Batch Slot (Auto/Manual)</label>
+          <select id="wSlot">
+            <option value="AUTO">Auto-Assign (10 AM / 3 PM)</option>
+            <option value="10:00 AM - 12:00 PM">Slot 1 (10:00 AM - 12:00 PM)</option>
+            <option value="03:00 PM - 05:00 PM">Slot 2 (03:00 PM - 05:00 PM)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+        <button class="btn btn-primary" id="submitBtn" onclick="createWorkerEntry()">Generate Token & Add to Queue</button>
+        <span id="saveStatus" style="font-size:0.85rem; color:var(--muted);"></span>
+      </div>
+
+      <!-- Generated Token Receipt -->
+      <div class="token-slip" id="tokenSlip">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; color:var(--accent);">GATEPASS QUEUE TOKEN GENERATED</div>
+          <div class="token-number" id="slipToken">GP-0000</div>
+          <div id="slipDetails" style="font-size:0.85rem; color:var(--text);"></div>
+        </div>
+        <button class="btn btn-accent" onclick="window.print()">🖨️ Print Slip</button>
+      </div>
+    </div>
+
+    <div class="tabs">
       <button class="tab-btn active" onclick="filterDept('ALL', this)">All Departments</button>
       <button class="tab-btn" onclick="filterDept('Medical', this)">Medical (Blood/Vertigo)</button>
       <button class="tab-btn" onclick="filterDept('Safety', this)">Safety (Induction)</button>
@@ -84,26 +177,204 @@
     <div class="summary-bar">
       <div class="stat-card"><div class="num" id="totalCount">0</div><div class="label">Total Tasks Today</div></div>
       <div class="stat-card"><div class="num" id="pendingCount">0</div><div class="label">Pending Action</div></div>
-      <div class="stat-card"><div class="num" id="readyCount">0</div><div class="label">Ready / Active</div></div>
+      <div class="stat-card"><div class="num" id="readyCount">0</div><div class="label">In Progress / Cleared</div></div>
     </div>
 
     <div class="card-list" id="appList"></div>
   </div>
 
   <script>
+    // Auto-detect GitHub owner and repo from *.github.io URL
+    const hostParts = window.location.hostname.split('.');
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const GITHUB_OWNER = hostParts[0] || 'rogo2577';
+    const GITHUB_REPO = pathParts[0] || 'pvunl-gatepass-tracker';
+    const FILE_PATH = 'applications.json';
+
     let allApplications = [];
+    let currentSha = '';
     let currentDept = 'ALL';
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function saveToken() {
+      const val = document.getElementById('ghTokenInput').value.trim();
+      if (!val) return alert('Paste a valid GitHub token first.');
+      localStorage.setItem('gp_gh_token', val);
+      alert('Desk Key saved in this browser!');
+      togglePanel('authPanel');
+    }
+
+    function getAuthToken() {
+      return localStorage.getItem('gp_gh_token') || '';
+    }
 
     async function loadData() {
       try {
-        // Cache-busting query string ensures fresh data on refresh
+        const token = getAuthToken();
+        if (token) {
+          // Fetch via GitHub API to get live data + latest file SHA without CDN cache delay
+          const apiRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+            headers: { Authorization: `token ${token}` },
+            cache: 'no-store'
+          });
+          if (apiRes.ok) {
+            const fileObj = await apiRes.json();
+            currentSha = fileObj.sha;
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(fileObj.content))));
+            allApplications = decoded.applications || [];
+            document.getElementById('lastUpdated').innerText = 'Last Synced (Live): ' + decoded.last_updated;
+            renderList();
+            return;
+          }
+        }
+        // Fallback read-only public fetch for viewers without Desk Key
         const res = await fetch('applications.json?t=' + new Date().getTime());
         const data = await res.json();
         allApplications = data.applications || [];
         document.getElementById('lastUpdated').innerText = 'Last Synced: ' + data.last_updated;
         renderList();
       } catch (err) {
-        document.getElementById('appList').innerHTML = '<p>Error loading applications.json. Ensure file is in the same GitHub folder.</p>';
+        document.getElementById('appList').innerHTML = '<p>Error loading applications.json. Ensure file exists in repository.</p>';
+      }
+    }
+
+    function generateNextToken() {
+      let maxNum = 1000;
+      allApplications.forEach(a => {
+        const match = (a.worker_id || '').match(/(\d+)/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num > maxNum) maxNum = num;
+        }
+      });
+      return 'GP-' + (maxNum + 1);
+    }
+
+    function getAutoSlot() {
+      const now = new Date();
+      const mins = now.getHours() * 60 + now.getMinutes();
+      if (mins <= 600) return '10:00 AM - 12:00 PM (Batch 1)';
+      if (mins <= 900) return '03:00 PM - 05:00 PM (Batch 2)';
+      return 'Next Day 10:00 AM (Batch 1)';
+    }
+
+    async function pushToGitHub(commitMsg) {
+      const token = getAuthToken();
+      if (!token) {
+        togglePanel('authPanel');
+        throw new Error('Please enter your Desk Key (GitHub Token) first.');
+      }
+
+      // Always get freshest SHA right before writing
+      const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+        headers: { Authorization: `token ${token}` },
+        cache: 'no-store'
+      });
+      const checkData = await checkRes.json();
+      currentSha = checkData.sha;
+
+      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+      const payload = {
+        last_updated: nowStr,
+        applications: allApplications
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+
+      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${FILE_PATH}`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `token ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: encoded,
+          sha: currentSha
+        })
+      });
+
+      if (!putRes.ok) throw new Error('GitHub update failed. Check token permissions.');
+      document.getElementById('lastUpdated').innerText = 'Last Synced (Live): ' + nowStr;
+    }
+
+    async function createWorkerEntry() {
+      const name = document.getElementById('wName').value.trim();
+      const contractor = document.getElementById('wContractor').value.trim();
+      const dept = document.getElementById('wDept').value;
+      const slotChoice = document.getElementById('wSlot').value;
+
+      if (!name || !contractor) return alert('Please enter Worker Name and Contractor.');
+
+      const btn = document.getElementById('submitBtn');
+      const statusEl = document.getElementById('saveStatus');
+      btn.disabled = true;
+      statusEl.innerText = 'Generating token & saving...';
+
+      try {
+        await loadData(); // sync latest list first so token numbers never collide
+        const newToken = generateNextToken();
+        const assignedSlot = slotChoice === 'AUTO' ? getAutoSlot() : slotChoice;
+
+        const activityMap = {
+          'Medical': 'E - Medical Blood Test Sample',
+          'Safety': 'H - Safety Induction Training',
+          'HR': 'P/R4 - CLIMS Upload & HR Clearance',
+          'EIC': 'R1 - EIC Clearance',
+          'CISF': 'R5 - CISF Clearance & Pass Issue'
+        };
+
+        const newRecord = {
+          worker_id: newToken,
+          name: name,
+          contractor: contractor,
+          day_stage: dept === 'Medical' || dept === 'Safety' ? 'Day 1' : 'Day 3',
+          current_activity: activityMap[dept] || 'Gatepass Processing',
+          department: dept,
+          slot_time: assignedSlot,
+          status: 'Pending'
+        };
+
+        allApplications.unshift(newRecord);
+        await pushToGitHub(`Add worker ${newToken} (${name})`);
+
+        // Show Token Slip
+        document.getElementById('slipToken').innerText = newToken;
+        document.getElementById('slipDetails').innerHTML =
+          `<strong>${name}</strong> (${contractor})<br/>Dept: <strong>${dept}</strong> &bull; Slot: <strong>${assignedSlot}</strong>`;
+        document.getElementById('tokenSlip').style.display = 'flex';
+
+        document.getElementById('wName').value = '';
+        statusEl.innerText = 'Saved!';
+        renderList();
+      } catch (e) {
+        alert(e.message);
+        statusEl.innerText = '';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function advanceStatus(workerId) {
+      const idx = allApplications.findIndex(a => a.worker_id === workerId);
+      if (idx === -1) return;
+
+      const item = allApplications[idx];
+      if (item.status === 'Pending') {
+        item.status = 'In Progress';
+      } else if (item.status === 'In Progress') {
+        item.status = 'Cleared';
+      } else {
+        item.status = 'Pending';
+      }
+
+      try {
+        await pushToGitHub(`Update ${workerId} to ${item.status}`);
+        renderList();
+      } catch (e) {
+        alert(e.message);
       }
     }
 
@@ -134,18 +405,21 @@
         return `
           <div class="app-card">
             <div class="app-info">
-              <h3><span class="dept-tag">${app.department}</span> ${app.name} (${app.worker_id})</h3>
+              <h3><span class="dept-tag">${app.department}</span> ${app.worker_id} &mdash; ${app.name}</h3>
               <p><strong>Activity:</strong> ${app.current_activity} &bull; <strong>Stage:</strong> ${app.day_stage}</p>
-              <p><strong>Contractor:</strong> ${app.contractor} &bull; <strong>Target Slot:</strong> ${app.slot_time}</p>
+              <p><strong>Contractor:</strong> ${app.contractor} &bull; <strong>Assigned Slot:</strong> ${app.slot_time}</p>
             </div>
-            <span class="badge ${statusClass}">${app.status}</span>
+            <div class="actions-col">
+              <span class="badge ${statusClass}">${app.status}</span>
+              <button class="btn btn-sm btn-light" style="border:1px solid var(--border);" onclick="advanceStatus('${app.worker_id}')">Next Status &rarr;</button>
+            </div>
           </div>
         `;
       }).join('');
     }
 
     loadData();
-    setInterval(loadData, 60000); // Auto-refresh every 60 seconds
+    setInterval(loadData, 60000);
   </script>
 </body>
 </html>
