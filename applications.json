@@ -6,21 +6,21 @@
       "name": "Sh eed  789",
       "eic_dept": "EED",
       "contractor": "Siemens Ltd",
-      "department": "Safety",
-      "current_activity": "PPE Issue & Safety Induction Training",
+      "department": "Medical",
+      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Waiting",
       "created_at": "2026-12-12T13:07:30.079Z",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T13:07:30.079Z",
           "started_at": "2026-12-12T13:07:37.729Z",
-          "completed_at": "",
+          "completed_at": "2026-12-12T13:08:11.521Z",
           "wait_mins": 0.1,
-          "process_mins": ""
+          "process_mins": 0.6
         },
         "Medical": {
-          "queued_at": "",
+          "queued_at": "2026-12-12T13:08:11.521Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
