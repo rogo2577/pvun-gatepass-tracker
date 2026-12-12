@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PVUNL Gatepass Workflow, Master Data & CEO Analytics</title>
+  <title>PVUNL Gatepass Workflow, Rejections & CEO Analytics</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -19,7 +19,7 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 1160px; margin: 0 auto; }
+    .container { max-width: 1180px; margin: 0 auto; }
 
     header {
       background: var(--primary); color: #fff; padding: 16px 20px;
@@ -34,14 +34,15 @@
       padding: 8px 13px; border: none; border-radius: 6px; cursor: pointer;
       font-weight: 600; font-size: 0.83rem; transition: 0.15s;
     }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; pointer-events: none; }
     .btn-light { background: #fff; color: var(--primary); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-reject { background: var(--danger); color: #fff; }
     .btn-start { background: #2563eb; color: #fff; }
-    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+    .btn-sm { padding: 6px 11px; font-size: 0.79rem; }
 
     .panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
@@ -70,11 +71,12 @@
       font-size: 0.84rem; white-space: nowrap;
     }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.rej-tab.active { background: var(--danger); border-color: var(--danger); }
     .tab-btn.ceo-tab.active { background: #0f172a; border-color: #0f172a; }
     .tab-btn.master-tab.active { background: #0d9488; border-color: #0d9488; }
 
     .summary-bar {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px; margin-bottom: 16px;
     }
     .stat-card {
@@ -90,6 +92,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 9px;
       padding: 14px 16px;
     }
+    .app-card.rejected-card { border-left: 4px solid var(--danger); background: #fffafa; }
     .card-top {
       display: flex; justify-content: space-between; align-items: flex-start;
       flex-wrap: wrap; gap: 12px;
@@ -102,6 +105,8 @@
     .Waiting { background: #fef3c7; color: #92400e; }
     .In-Progress { background: #dbeafe; color: #1e40af; }
     .Issued { background: #dcfce7; color: #166534; }
+    .Rejected { background: #fee2e2; color: #b91c1c; }
+
     .dept-tag {
       background: #e2e8f0; color: #1e293b; padding: 2px 8px;
       border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-right: 4px;
@@ -109,6 +114,10 @@
     .eic-tag {
       background: #e0f2fe; color: #0369a1; padding: 2px 8px;
       border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-right: 6px;
+    }
+    .rej-banner {
+      margin-top: 8px; padding: 6px 10px; background: #fee2e2; color: #991b1b;
+      border-radius: 6px; font-size: 0.81rem; font-weight: 600;
     }
 
     .timeline {
@@ -121,6 +130,7 @@
     }
     .step-box.done { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
     .step-box.active { background: #eff6ff; border-color: #60a5fa; color: #1e3a8a; }
+    .step-box.rejected { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
     .step-title { font-weight: 700; margin-bottom: 2px; display: flex; justify-content: space-between; }
 
     /* CEO Analytics & Master Data */
@@ -161,6 +171,7 @@
     }
     .bar-wait { background: #f59e0b; height: 100%; }
     .bar-proc { background: #0f4c81; height: 100%; }
+    .bar-rej { background: #dc2626; height: 100%; }
     .legend { display: flex; gap: 14px; font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
 
@@ -188,7 +199,7 @@
   <div class="container">
     <header>
       <div>
-        <h1>PVUNL Gatepass Workflow, Master Data &amp; CEO Analytics</h1>
+        <h1>PVUNL Gatepass Workflow, Rejections &amp; CEO Analytics</h1>
         <div class="meta" id="lastUpdated">Loading schedule...</div>
       </div>
       <div class="header-actions">
@@ -203,7 +214,7 @@
     <div class="panel" id="authPanel">
       <strong>Department / Desk Authorization (Saved Locally in This Browser)</strong>
       <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 8px;">
-        Paste your GitHub Fine-Grained Token (Contents Read/Write) and select your department desk to process tokens, manage Master Data, and log timestamps.
+        Paste your GitHub Fine-Grained Token (Contents Read/Write) and select your department desk to process/reject tokens, manage Master Data, and log timestamps.
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <select id="operatorRole" style="padding:8px; border:1px solid var(--border); border-radius:6px;">
@@ -285,6 +296,7 @@
       <button class="tab-btn" onclick="filterDept('HR', this)">4. HR / CLIMS</button>
       <button class="tab-btn" onclick="filterDept('CISF', this)">5. CISF</button>
       <button class="tab-btn" onclick="filterDept('Issued', this)">✓ Issued Passes</button>
+      <button class="tab-btn rej-tab" onclick="filterDept('Rejected', this)">✕ Rejected</button>
       <button class="tab-btn ceo-tab" onclick="filterDept('CEO_ANALYTICS', this)">📊 CEO Analytics</button>
       <button class="tab-btn master-tab" onclick="filterDept('MASTER_DATA', this)">⚙️ EIC &amp; Agency Master</button>
     </div>
@@ -296,11 +308,12 @@
         <div class="stat-card"><div class="num" id="waitingCount">0</div><div class="label">Waiting in Queue</div></div>
         <div class="stat-card"><div class="num" id="activeCount">0</div><div class="label">Under Processing</div></div>
         <div class="stat-card"><div class="num" id="issuedCount">0</div><div class="label">Issued Passes</div></div>
+        <div class="stat-card"><div class="num" id="rejectedCount" style="color:var(--danger);">0</div><div class="label">Rejected</div></div>
       </div>
       <div class="card-list" id="appList"></div>
     </div>
 
-    <!-- VIEW 2: CEO Executive Analytics View with EIC Department Drill-Down -->
+    <!-- VIEW 2: CEO Executive Analytics View with EIC Department Drill-Down & Rejections -->
     <div id="ceoView" style="display:none;">
       <div class="drilldown-bar">
         <div>
@@ -332,12 +345,18 @@
           <div class="label">Primary Bottleneck Stage</div>
         </div>
         <div class="stat-card">
+          <div class="num" id="ceoRejectedTotal" style="color:var(--danger);">0</div>
+          <div class="sub" id="ceoRejectRate">0% Rejection Rate</div>
+          <div class="label">Total Rejections</div>
+        </div>
+        <div class="stat-card">
           <div class="num" id="ceoWipCount">0</div>
           <div class="sub" id="ceoSlaBreach">0 Aging &gt; 2 hrs</div>
           <div class="label">Active Pipeline (WIP)</div>
         </div>
       </div>
 
+      <!-- EIC Department Cross-Comparison Table -->
       <div class="ana-card">
         <h3>
           <span>EIC Department-Wise Gatepass Summary (CIE / MED / EED / CCD / ONM)</span>
@@ -350,10 +369,11 @@
                 <th>EIC Dept</th>
                 <th>Listed Agencies</th>
                 <th>Total Tokens</th>
-                <th>Issued Passes</th>
+                <th>Issued</th>
+                <th>Rejected</th>
                 <th>Pending WIP</th>
                 <th>Avg. Cycle Time</th>
-                <th>Max Outlier Peak</th>
+                <th>Max Peak</th>
                 <th>Conversion %</th>
               </tr>
             </thead>
@@ -362,6 +382,39 @@
         </div>
       </div>
 
+      <!-- Department-Wise Rejection Breakdown + Recent Rejections Log -->
+      <div class="analytics-grid">
+        <div class="ana-card">
+          <h3>
+            <span>Department-Wise Rejection Analysis</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Where Tokens Are Rejected</span>
+          </h3>
+          <div id="deptRejectionBars"></div>
+        </div>
+
+        <div class="ana-card">
+          <h3>
+            <span>Recent Rejection Audit Log &amp; Reasons</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Filtered by Selected EIC Wing</span>
+          </h3>
+          <div style="overflow-x:auto;">
+            <table class="ceo-table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Worker</th>
+                  <th>Agency</th>
+                  <th>Rejected By</th>
+                  <th>Reason &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="rejectionLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CEO Outlier Watchlist -->
       <div class="ana-card outlier-card">
         <h3>
           <span>🚨 CEO Outlier Watchlist — Maximum Processing Time &amp; Stuck Tokens</span>
@@ -410,6 +463,7 @@
                 <th>Date</th>
                 <th>Arrivals</th>
                 <th>Issued</th>
+                <th>Rejected</th>
                 <th>Pending</th>
                 <th>Capacity %</th>
               </tr>
@@ -419,9 +473,10 @@
         </div>
       </div>
 
+      <!-- Agency / Contractor Performance Table -->
       <div class="ana-card">
         <h3>
-          <span>Agency-Wise Gatepass Turnaround &amp; Peak Outliers</span>
+          <span>Agency-Wise Gatepass Turnaround, Rejections &amp; Peak Outliers</span>
           <span style="font-size:0.74rem; color:var(--muted);">Filtered by Selected EIC Wing</span>
         </h3>
         <div style="overflow-x:auto;">
@@ -430,11 +485,12 @@
               <tr>
                 <th>Agency / Contractor</th>
                 <th>EIC Dept(s)</th>
-                <th>Total Tokens</th>
+                <th>Total</th>
                 <th>Issued</th>
-                <th>In Pipeline</th>
+                <th>Rejected</th>
+                <th>WIP</th>
                 <th>Avg. Time</th>
-                <th>Max Time (Peak)</th>
+                <th>Max Peak</th>
                 <th>Conversion %</th>
               </tr>
             </thead>
@@ -501,7 +557,8 @@
       'EIC': 'Engineer-in-Charge (EIC) Clearance',
       'HR': 'CLIMS Upload, ESIC/PF & HR Clearance',
       'CISF': 'CISF Verification & Gatepass Issue',
-      'Issued': 'Gatepass Issued & Active'
+      'Issued': 'Gatepass Issued & Active',
+      'Rejected': 'Application Rejected'
     };
 
     const DEFAULT_MASTER = {
@@ -911,6 +968,7 @@
       }
     }
 
+    // Step 1: Department clicks Start -> enables Forward / Complete button
     async function startActivity(workerId) {
       const idx = allApplications.findIndex(a => a.worker_id === workerId);
       if (idx === -1) return;
@@ -933,12 +991,17 @@
       }
     }
 
-    async function completeAndForward(workerId) {
+    // Step 2: Department clicks Forward (or Complete for CISF) — enabled ONLY after Start
+    async function forwardOrComplete(workerId) {
       const idx = allApplications.findIndex(a => a.worker_id === workerId);
       if (idx === -1) return;
 
       const app = allApplications[idx];
       const currentDeptName = app.department;
+      if (app.status !== 'In Progress') {
+        return alert(`Please click "▶ Start ${currentDeptName}" first before forwarding/completing.`);
+      }
+
       if (!app.logs) app.logs = {};
       if (!app.logs[currentDeptName]) app.logs[currentDeptName] = {};
 
@@ -967,7 +1030,47 @@
       }
 
       try {
-        await pushApplicationsToGitHub(`${currentDeptName} cleared ${workerId} -> ${nextDept}`);
+        const actionWord = nextDept === 'Issued' ? 'completed & issued' : `forwarded to ${nextDept}`;
+        await pushApplicationsToGitHub(`${currentDeptName} ${actionWord} ${workerId}`);
+        renderCurrentView();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    // Department Rejection Action (Available at Safety, Medical, EIC, HR, CISF)
+    async function rejectApplication(workerId) {
+      const idx = allApplications.findIndex(a => a.worker_id === workerId);
+      if (idx === -1) return;
+
+      const app = allApplications[idx];
+      const currentDeptName = app.department;
+      const reason = prompt(`Rejecting ${workerId} (${app.name}) at ${currentDeptName} Desk.\nEnter Rejection Reason (e.g., Vertigo Test Failed, Medical Unfit, Missing ESIC/PF, EIC Hold, CISF Doc Mismatch):`);
+      if (reason === null) return; // Cancelled
+      const cleanReason = reason.trim() || 'Rejected without remarks';
+
+      if (!app.logs) app.logs = {};
+      if (!app.logs[currentDeptName]) app.logs[currentDeptName] = { queued_at: app.created_at || nowISO() };
+
+      const endIso = nowISO();
+      if (app.logs[currentDeptName].started_at) {
+        app.logs[currentDeptName].process_mins = calcMins(app.logs[currentDeptName].started_at, endIso);
+      } else {
+        app.logs[currentDeptName].wait_mins = calcMins(app.logs[currentDeptName].queued_at, endIso);
+      }
+      app.logs[currentDeptName].completed_at = endIso;
+      app.logs[currentDeptName].rejected = true;
+      app.logs[currentDeptName].reject_reason = cleanReason;
+
+      app.status = 'Rejected';
+      app.department = 'Rejected';
+      app.rejected_by = currentDeptName;
+      app.rejection_reason = cleanReason;
+      app.rejected_at = endIso;
+      app.current_activity = `Rejected by ${currentDeptName}: ${cleanReason}`;
+
+      try {
+        await pushApplicationsToGitHub(`REJECTED ${workerId} at ${currentDeptName} (${cleanReason})`);
         renderCurrentView();
       } catch (e) {
         alert(e.message);
@@ -1006,32 +1109,41 @@
     function renderList() {
       const filtered = currentDept === 'ALL'
         ? allApplications
-        : allApplications.filter(item => item.department.toLowerCase() === currentDept.toLowerCase());
+        : allApplications.filter(item =>
+            (item.department || '').toLowerCase() === currentDept.toLowerCase() ||
+            (currentDept === 'Rejected' && item.status === 'Rejected')
+          );
 
       document.getElementById('totalCount').innerText = filtered.length;
       document.getElementById('waitingCount').innerText = allApplications.filter(i => i.status === 'Waiting').length;
       document.getElementById('activeCount').innerText = allApplications.filter(i => i.status === 'In Progress').length;
       document.getElementById('issuedCount').innerText = allApplications.filter(i => i.department === 'Issued' || i.status === 'Issued').length;
+      document.getElementById('rejectedCount').innerText = allApplications.filter(i => i.status === 'Rejected' || i.department === 'Rejected').length;
 
       const listEl = document.getElementById('appList');
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="app-card"><p>No tokens pending in this queue right now.</p></div>';
+        listEl.innerHTML = '<div class="app-card"><p>No tokens in this view right now.</p></div>';
         return;
       }
 
       listEl.innerHTML = filtered.map(app => {
-        const statusClass = (app.status || 'Waiting').replace(/\s+/g, '-');
+        const isRejected = app.status === 'Rejected' || app.department === 'Rejected';
         const isIssued = app.department === 'Issued' || app.status === 'Issued';
+        const isStarted = app.status === 'In Progress';
+        const statusClass = (app.status || 'Waiting').replace(/\s+/g, '-');
         const eicBadge = app.eic_dept ? `<span class="eic-tag">${app.eic_dept}</span>` : '';
 
         const timelineHtml = ACTIVE_DEPTS.map((d, i) => {
           const log = (app.logs && app.logs[d]) || {};
           let boxClass = 'step-box';
           let statusLabel = 'Pending';
-          if (log.completed_at) {
+          if (log.rejected || app.rejected_by === d) {
+            boxClass += ' rejected';
+            statusLabel = '✕ Rejected';
+          } else if (log.completed_at) {
             boxClass += ' done';
             statusLabel = `✓ ${log.process_mins !== '' ? log.process_mins + 'm' : 'Done'}`;
-          } else if (app.department === d) {
+          } else if (app.department === d && !isRejected) {
             boxClass += ' active';
             statusLabel = log.started_at ? 'In Progress' : 'In Queue';
           }
@@ -1045,19 +1157,38 @@
           `;
         }).join('');
 
+        // Action Buttons:
+        // - Start button active when Waiting; disabled once Started
+        // - Forward (Safety/Medical/EIC/HR) or Complete (CISF) disabled until Started
+        // - Reject button active at any active department stage
         let actionButtons = '';
-        if (!isIssued) {
-          if (app.status !== 'In Progress') {
-            actionButtons += `<button class="btn btn-sm btn-start" onclick="startActivity('${app.worker_id}')">▶ Start ${app.department}</button>`;
-          }
-          actionButtons += `<button class="btn btn-sm btn-success" onclick="completeAndForward('${app.worker_id}')">✓ Complete &amp; Forward &rarr;</button>`;
+        if (!isIssued && !isRejected) {
+          const isCISF = app.department === 'CISF';
+          const nextBtnLabel = isCISF ? '✓ Complete' : 'Forward &rarr;';
+          const nextBtnTitle = isStarted ? '' : `Click Start ${app.department} first to enable`;
+
+          actionButtons += `
+            <button class="btn btn-sm btn-start" ${isStarted ? 'disabled' : ''} onclick="startActivity('${app.worker_id}')">
+              ${isStarted ? '▶ Started' : '▶ Start ' + app.department}
+            </button>
+            <button class="btn btn-sm btn-success" ${!isStarted ? 'disabled' : ''} title="${nextBtnTitle}" onclick="forwardOrComplete('${app.worker_id}')">
+              ${nextBtnLabel}
+            </button>
+            <button class="btn btn-sm btn-reject" onclick="rejectApplication('${app.worker_id}')">
+              ✕ Reject
+            </button>
+          `;
         }
 
+        const rejectBanner = isRejected
+          ? `<div class="rej-banner">✕ Rejected by <strong>${app.rejected_by || 'Dept'}</strong> at ${fmtTime(app.rejected_at)} &mdash; Reason: ${app.rejection_reason || 'Not specified'}</div>`
+          : '';
+
         return `
-          <div class="app-card">
+          <div class="app-card ${isRejected ? 'rejected-card' : ''}">
             <div class="card-top">
               <div class="app-info">
-                <h3><span class="dept-tag">${app.department}</span>${eicBadge} ${app.worker_id} &mdash; ${app.name}</h3>
+                <h3><span class="dept-tag">${isRejected ? 'REJECTED (' + (app.rejected_by || '') + ')' : app.department}</span>${eicBadge} ${app.worker_id} &mdash; ${app.name}</h3>
                 <p><strong>Current Step:</strong> ${app.current_activity} &bull; <strong>Agency:</strong> ${app.contractor}</p>
                 <p><strong>Token Issued:</strong> ${fmtTime(app.created_at)} &bull; <strong>Induction Slot:</strong> ${app.slot_time || '-'}</p>
               </div>
@@ -1066,6 +1197,7 @@
                 ${actionButtons}
               </div>
             </div>
+            ${rejectBanner}
             <div class="timeline">${timelineHtml}</div>
           </div>
         `;
@@ -1102,15 +1234,18 @@
 
       const buildMetrics = (apps) => apps.map(a => {
         const isIssued = a.department === 'Issued' || a.status === 'Issued';
+        const isRejected = a.status === 'Rejected' || a.department === 'Rejected';
         const eicWing = resolveEicDept(a);
         let elapsedMins = 0;
         if (isIssued && a.created_at && a.issued_at) {
           elapsedMins = Math.max(0, (new Date(a.issued_at) - new Date(a.created_at)) / 60000);
+        } else if (isRejected && a.created_at && a.rejected_at) {
+          elapsedMins = Math.max(0, (new Date(a.rejected_at) - new Date(a.created_at)) / 60000);
         } else if (a.created_at) {
           elapsedMins = Math.max(0, (nowMs - new Date(a.created_at).getTime()) / 60000);
         }
 
-        let peakDept = a.department === 'Issued' ? 'CISF' : a.department;
+        let peakDept = isIssued ? 'CISF' : (isRejected ? (a.rejected_by || 'Rejected') : a.department);
         let peakDeptMins = 0;
         let peakSplit = '-';
 
@@ -1120,7 +1255,7 @@
           let w = (lg.wait_mins !== '' && lg.wait_mins !== undefined && !isNaN(Number(lg.wait_mins))) ? Number(lg.wait_mins) : 0;
           let p = (lg.process_mins !== '' && lg.process_mins !== undefined && !isNaN(Number(lg.process_mins))) ? Number(lg.process_mins) : 0;
 
-          if (a.department === d && !lg.completed_at) {
+          if (!isIssued && !isRejected && a.department === d && !lg.completed_at) {
             if (!lg.started_at && lg.queued_at) w = Math.max(0, (nowMs - new Date(lg.queued_at).getTime()) / 60000);
             else if (lg.started_at) p = Math.max(0, (nowMs - new Date(lg.started_at).getTime()) / 60000);
           }
@@ -1131,29 +1266,37 @@
           }
         });
 
-        return { app: a, eicWing, isIssued, elapsedMins, peakDept, peakDeptMins, peakSplit };
+        return { app: a, eicWing, isIssued, isRejected, elapsedMins, peakDept, peakDeptMins, peakSplit };
       });
 
       const allMetrics = buildMetrics(allApplications);
       const scopedMetrics = buildMetrics(scopedApps);
 
+      // 1. Top KPI Cards
       const issuedApps = scopedApps.filter(a => a.department === 'Issued' || a.status === 'Issued');
+      const rejectedApps = scopedApps.filter(a => a.status === 'Rejected' || a.department === 'Rejected');
       const todayIssued = issuedApps.filter(a => getDateKey(a.issued_at || a.created_at) === todayKey).length;
       const capPct = Math.round((todayIssued / DAILY_TARGET) * 100);
 
       document.getElementById('ceoTodayIssued').innerText = todayIssued;
       document.getElementById('ceoCapUtil').innerText = `${capPct}% of ${DAILY_TARGET}/day Cap`;
 
+      const rejRate = scopedApps.length > 0 ? Math.round((rejectedApps.length / scopedApps.length) * 100) : 0;
+      document.getElementById('ceoRejectedTotal').innerText = rejectedApps.length;
+      document.getElementById('ceoRejectRate').innerText = `${rejRate}% Rejection Rate`;
+
       const completedDurations = scopedMetrics.filter(t => t.isIssued && t.elapsedMins > 0).map(t => t.elapsedMins);
-      const allDurations = scopedMetrics.filter(t => t.elapsedMins > 0).map(t => t.elapsedMins);
-      const cycleStats = computeStatsWithIQR(completedDurations.length > 0 ? completedDurations : allDurations);
+      const activeDurations = scopedMetrics.filter(t => !t.isRejected && t.elapsedMins > 0).map(t => t.elapsedMins);
+      const cycleStats = computeStatsWithIQR(completedDurations.length > 0 ? completedDurations : activeDurations);
 
       document.getElementById('ceoAvgCycle').innerText = cycleStats.mean > 0 ? formatDuration(cycleStats.mean) : '-';
       document.getElementById('ceoMedianCycle').innerText = cycleStats.median > 0 ? `Median: ${formatDuration(cycleStats.median)}` : 'Median: -';
 
-      const sortedByElapsed = [...scopedMetrics].sort((a, b) => b.elapsedMins - a.elapsedMins);
+      // Outliers evaluated on non-rejected tokens
+      const nonRejectedMetrics = scopedMetrics.filter(t => !t.isRejected);
+      const sortedByElapsed = [...nonRejectedMetrics].sort((a, b) => b.elapsedMins - a.elapsedMins);
       const maxTokenObj = sortedByElapsed[0];
-      const outlierRows = scopedMetrics
+      const outlierRows = nonRejectedMetrics
         .filter(t => t.elapsedMins > cycleStats.upperFence || (!t.isIssued && t.elapsedMins > DEFAULT_OUTLIER_MINS))
         .sort((a, b) => b.elapsedMins - a.elapsedMins);
 
@@ -1169,7 +1312,7 @@
         ? `IQR Upper Fence: > ${formatDuration(cycleStats.upperFence)}`
         : `Threshold: > ${formatDuration(cycleStats.upperFence)} (IQR activates at 4+ passes)`;
 
-      const wipApps = scopedApps.filter(a => a.department !== 'Issued' && a.status !== 'Issued');
+      const wipApps = scopedApps.filter(a => a.department !== 'Issued' && a.status !== 'Issued' && a.status !== 'Rejected' && a.department !== 'Rejected');
       let agingCount = 0;
       wipApps.forEach(a => {
         if (a.created_at && (nowMs - new Date(a.created_at).getTime()) / 60000 > 120) agingCount++;
@@ -1177,15 +1320,18 @@
       document.getElementById('ceoWipCount').innerText = wipApps.length;
       document.getElementById('ceoSlaBreach').innerText = `${agingCount} Aging > 2 hrs`;
 
+      // 2. EIC Department Cross-Comparison Table
       const eicCodes = [...new Set([...Object.keys(masterData), ...allMetrics.map(m => m.eicWing)])];
       document.getElementById('eicDeptSummaryBody').innerHTML = eicCodes.map(code => {
         const subset = allMetrics.filter(m => m.eicWing === code);
         const total = subset.length;
         const issued = subset.filter(m => m.isIssued).length;
-        const wip = total - issued;
+        const rejected = subset.filter(m => m.isRejected).length;
+        const wip = total - issued - rejected;
         const compTimes = subset.filter(m => m.isIssued && m.elapsedMins > 0).map(m => m.elapsedMins);
         const avgT = compTimes.length > 0 ? formatDuration(compTimes.reduce((s, v) => s + v, 0) / compTimes.length) : '-';
-        const maxT = subset.length > 0 ? Math.max(...subset.map(m => m.elapsedMins)) : 0;
+        const nonRejSubset = subset.filter(m => !m.isRejected);
+        const maxT = nonRejSubset.length > 0 ? Math.max(...nonRejSubset.map(m => m.elapsedMins)) : 0;
         const conv = total > 0 ? Math.round((issued / total) * 100) : 0;
         const agCount = (masterData[code] || []).length;
         const isHighlighted = selectedCeoEic === code ? 'style="background:#eff6ff; font-weight:600;"' : '';
@@ -1196,6 +1342,7 @@
             <td>${agCount} agencies</td>
             <td><strong>${total}</strong></td>
             <td>${issued}</td>
+            <td style="color:${rejected > 0 ? 'var(--danger)' : 'inherit'}; font-weight:${rejected > 0 ? '700' : '400'};">${rejected}</td>
             <td>${wip}</td>
             <td>${avgT}</td>
             <td>${maxT > 0 ? formatDuration(maxT) : '-'}</td>
@@ -1204,6 +1351,45 @@
         `;
       }).join('');
 
+      // 3. Department-Wise Rejection Breakdown Bars & Recent Rejection Audit Log
+      const deptRejCounts = ACTIVE_DEPTS.map((d, idx) => {
+        const cnt = rejectedApps.filter(a => (a.rejected_by || '').toLowerCase() === d.toLowerCase()).length;
+        return { dept: d, step: idx + 1, count: cnt };
+      });
+      const maxRej = Math.max(...deptRejCounts.map(r => r.count), 1);
+
+      document.getElementById('deptRejectionBars').innerHTML = deptRejCounts.map(r => {
+        const pctWidth = r.count > 0 ? Math.round((r.count / maxRej) * 100) : 0;
+        const sharePct = rejectedApps.length > 0 ? Math.round((r.count / rejectedApps.length) * 100) : 0;
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${r.step}. ${r.dept}</span>
+              <span><strong>${r.count}</strong> rejected (${sharePct}% of rejections)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-rej" style="width:${pctWidth}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const rejBody = document.getElementById('rejectionLogBody');
+      if (rejectedApps.length === 0) {
+        rejBody.innerHTML = '<tr><td colspan="5"><span class="pill-ok">No rejections recorded in selected view.</span></td></tr>';
+      } else {
+        rejBody.innerHTML = rejectedApps.slice(0, 10).map(a => `
+          <tr>
+            <td><strong>${a.worker_id}</strong></td>
+            <td>${a.name}</td>
+            <td>${a.contractor}</td>
+            <td><span class="pill-alert">${a.rejected_by || '-'}</span></td>
+            <td>${a.rejection_reason || '-'} <span style="color:var(--muted); font-size:0.74rem;">(${fmtTime(a.rejected_at)})</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // 4. CEO Outlier Watchlist Table
       const outlierBody = document.getElementById('outlierTableBody');
       if (outlierRows.length === 0) {
         outlierBody.innerHTML = '<tr><td colspan="8"><span class="pill-ok">No extreme processing outliers detected in selected EIC view.</span></td></tr>';
@@ -1228,10 +1414,11 @@
         }).join('');
       }
 
+      // 5. Stage-Wise Delay & Peak Breakdown
       const deptStats = ACTIVE_DEPTS.map((dept, idx) => {
         let waitSum = 0, waitN = 0, procSum = 0, procN = 0;
         const deptTotals = [];
-        const pendingNow = scopedApps.filter(a => a.department === dept).length;
+        const pendingNow = scopedApps.filter(a => a.department === dept && a.status !== 'Rejected').length;
 
         scopedApps.forEach(a => {
           const log = a.logs && a.logs[dept];
@@ -1240,14 +1427,14 @@
 
           if (log.wait_mins !== '' && log.wait_mins !== undefined && !isNaN(Number(log.wait_mins))) {
             wVal = Number(log.wait_mins); waitSum += wVal; waitN++;
-          } else if (a.department === dept && log.queued_at && !log.started_at) {
+          } else if (a.department === dept && a.status !== 'Rejected' && log.queued_at && !log.started_at) {
             const liveWait = (nowMs - new Date(log.queued_at).getTime()) / 60000;
             if (liveWait >= 0) { wVal = liveWait; waitSum += liveWait; waitN++; }
           }
 
           if (log.process_mins !== '' && log.process_mins !== undefined && !isNaN(Number(log.process_mins))) {
             pVal = Number(log.process_mins); procSum += pVal; procN++;
-          } else if (a.department === dept && log.started_at && !log.completed_at) {
+          } else if (a.department === dept && a.status !== 'Rejected' && log.started_at && !log.completed_at) {
             const liveProc = (nowMs - new Date(log.started_at).getTime()) / 60000;
             if (liveProc >= 0) { pVal = liveProc; procSum += liveProc; procN++; }
           }
@@ -1298,47 +1485,58 @@
         `;
       }).join('');
 
+      // 6. Daily Gatepass Trend
       const dayMap = {};
       scopedApps.forEach(a => {
         const arrDay = getDateKey(a.created_at);
-        if (!dayMap[arrDay]) dayMap[arrDay] = { arrivals: 0, issued: 0 };
+        if (!dayMap[arrDay]) dayMap[arrDay] = { arrivals: 0, issued: 0, rejected: 0 };
         dayMap[arrDay].arrivals++;
         if (a.department === 'Issued' || a.status === 'Issued') {
           const issDay = getDateKey(a.issued_at || a.created_at);
-          if (!dayMap[issDay]) dayMap[issDay] = { arrivals: 0, issued: 0 };
+          if (!dayMap[issDay]) dayMap[issDay] = { arrivals: 0, issued: 0, rejected: 0 };
           dayMap[issDay].issued++;
+        } else if (a.status === 'Rejected' || a.department === 'Rejected') {
+          const rejDay = getDateKey(a.rejected_at || a.created_at);
+          if (!dayMap[rejDay]) dayMap[rejDay] = { arrivals: 0, issued: 0, rejected: 0 };
+          dayMap[rejDay].rejected++;
         }
       });
 
       const sortedDays = Object.keys(dayMap).sort().reverse();
       document.getElementById('dailyTrendBody').innerHTML = sortedDays.length === 0
-        ? '<tr><td colspan="5">No daily records in selected view.</td></tr>'
+        ? '<tr><td colspan="6">No daily records in selected view.</td></tr>'
         : sortedDays.map(day => {
             const row = dayMap[day];
-            const pend = Math.max(0, row.arrivals - row.issued);
+            const pend = Math.max(0, row.arrivals - row.issued - row.rejected);
             const util = Math.round((row.issued / DAILY_TARGET) * 100);
             return `
               <tr>
                 <td><strong>${day === todayKey ? day + ' (Today)' : day}</strong></td>
                 <td>${row.arrivals}</td>
                 <td><strong>${row.issued}</strong></td>
+                <td style="color:${row.rejected > 0 ? 'var(--danger)' : 'inherit'};">${row.rejected}</td>
                 <td>${pend}</td>
                 <td><span class="${util >= 75 ? 'pill-ok' : 'pill-alert'}">${util}%</span></td>
               </tr>
             `;
           }).join('');
 
+      // 7. Agency / Contractor Performance Table
       const agencyMap = {};
       scopedMetrics.forEach(tm => {
         const a = tm.app;
         const ag = (a.contractor || 'Unspecified').trim();
-        if (!agencyMap[ag]) agencyMap[ag] = { depts: new Set(), total: 0, issued: 0, wip: 0, cycleSum: 0, cycleN: 0, maxMins: 0 };
+        if (!agencyMap[ag]) agencyMap[ag] = { depts: new Set(), total: 0, issued: 0, rejected: 0, wip: 0, cycleSum: 0, cycleN: 0, maxMins: 0 };
         agencyMap[ag].depts.add(tm.eicWing);
         agencyMap[ag].total++;
-        if (tm.elapsedMins > agencyMap[ag].maxMins) agencyMap[ag].maxMins = tm.elapsedMins;
+        if (!tm.isRejected && tm.elapsedMins > agencyMap[ag].maxMins) {
+          agencyMap[ag].maxMins = tm.elapsedMins;
+        }
         if (tm.isIssued) {
           agencyMap[ag].issued++;
           if (tm.elapsedMins > 0) { agencyMap[ag].cycleSum += tm.elapsedMins; agencyMap[ag].cycleN++; }
+        } else if (tm.isRejected) {
+          agencyMap[ag].rejected++;
         } else {
           agencyMap[ag].wip++;
         }
@@ -1346,9 +1544,9 @@
 
       const agencies = Object.entries(agencyMap).sort((a, b) => b[1].total - a[1].total);
       document.getElementById('agencyTableBody').innerHTML = agencies.length === 0
-        ? '<tr><td colspan="8">No agency data recorded for this EIC wing yet.</td></tr>'
+        ? '<tr><td colspan="9">No agency data recorded for this EIC wing yet.</td></tr>'
         : agencies.map(([name, st]) => {
-            const avgT = st.cycleN > 0 ? formatDuration(st.cycleSum / st.cycleN) : 'In Progress';
+            const avgT = st.cycleN > 0 ? formatDuration(st.cycleSum / st.cycleN) : '-';
             const maxT = st.maxMins > 0 ? formatDuration(st.maxMins) : '-';
             const conv = Math.round((st.issued / st.total) * 100);
             const maxClass = st.maxMins > cycleStats.upperFence ? 'style="color:var(--danger); font-weight:700;"' : '';
@@ -1359,6 +1557,7 @@
                 <td>${deptBadges}</td>
                 <td>${st.total}</td>
                 <td>${st.issued}</td>
+                <td style="color:${st.rejected > 0 ? 'var(--danger)' : 'inherit'}; font-weight:${st.rejected > 0 ? '700' : '400'};">${st.rejected}</td>
                 <td>${st.wip}</td>
                 <td>${avgT}</td>
                 <td ${maxClass}>${maxT}</td>
@@ -1370,7 +1569,7 @@
 
     function exportCSV() {
       const headers = [
-        'Token_ID', 'Worker_Name', 'EIC_Dept', 'Contractor', 'Current_Stage', 'Status', 'Token_Created_Time',
+        'Token_ID', 'Worker_Name', 'EIC_Dept', 'Contractor', 'Current_Stage', 'Status', 'Rejected_By', 'Rejection_Reason', 'Token_Created_Time',
         'Safety_Queued', 'Safety_Start', 'Safety_End', 'Safety_Wait_Min', 'Safety_Process_Min',
         'Medical_Queued', 'Medical_Start', 'Medical_End', 'Medical_Wait_Min', 'Medical_Process_Min',
         'EIC_Queued', 'EIC_Start', 'EIC_End', 'EIC_Wait_Min', 'EIC_Process_Min',
@@ -1381,7 +1580,8 @@
       const rows = allApplications.map(app => {
         const l = app.logs || {};
         const cols = [
-          app.worker_id, `"${app.name}"`, resolveEicDept(app), `"${app.contractor}"`, app.department, app.status, fmtTime(app.created_at)
+          app.worker_id, `"${app.name}"`, resolveEicDept(app), `"${app.contractor}"`, app.department, app.status,
+          app.rejected_by || '', `"${(app.rejection_reason || '').replace(/"/g, '""')}"`, fmtTime(app.created_at)
         ];
         ACTIVE_DEPTS.forEach(d => {
           const s = l[d] || {};
