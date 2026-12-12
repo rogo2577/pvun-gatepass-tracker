@@ -1,5 +1,5 @@
 {
-  "last_updated": "12 Dec 2026, 4:43 pm",
+  "last_updated": "12 Dec 2026, 4:44 pm",
   "applications": [
     {
       "worker_id": "GP-1046",
@@ -153,15 +153,20 @@
       "name": "Ramesh Kumar",
       "contractor": "Shriram Enterprises",
       "day_stage": "Day 1",
-      "current_activity": "E - Medical Blood Test Sample",
-      "department": "Medical",
+      "current_activity": "Engineer-in-Charge (EIC) Clearance",
+      "department": "EIC",
       "slot_time": "10:00 AM",
-      "status": "In Progress",
+      "status": "Waiting",
       "logs": {
         "Medical": {
           "queued_at": "2026-12-12T11:13:56.251Z",
           "started_at": "2026-12-12T11:13:56.251Z",
-          "wait_mins": 0
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T11:13:59.652Z",
+          "process_mins": 0.1
+        },
+        "EIC": {
+          "queued_at": "2026-12-12T11:13:59.652Z"
         }
       }
     },
