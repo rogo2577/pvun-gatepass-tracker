@@ -1,5 +1,5 @@
 {
-  "last_updated": "12 Dec 2026, 6:38 pm",
+  "last_updated": "12 Dec 2026, 6:39 pm",
   "applications": [
     {
       "worker_id": "GP-1050",
@@ -57,7 +57,7 @@
       "department": "CISF",
       "current_activity": "CISF Verification & Gatepass Issue",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Waiting",
+      "status": "In Progress",
       "created_at": "2026-12-12T13:04:49.574Z",
       "logs": {
         "Safety": {
@@ -90,9 +90,9 @@
         },
         "CISF": {
           "queued_at": "2026-12-12T13:08:59.137Z",
-          "started_at": "",
+          "started_at": "2026-12-12T13:09:02.953Z",
           "completed_at": "",
-          "wait_mins": "",
+          "wait_mins": 0.1,
           "process_mins": ""
         }
       }
