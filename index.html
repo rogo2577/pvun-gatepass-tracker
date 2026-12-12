@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Gatepass Processing Queue</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--primary); color: #fff; padding: 16px 20px;
+      border-radius: 10px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    .meta { font-size: 0.85rem; opacity: 0.9; }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600;
+      white-space: nowrap; transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .summary-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card); padding: 14px; border-radius: 8px;
+      border: 1px solid var(--border); text-align: center;
+    }
+    .stat-card .num { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .stat-card .label { font-size: 0.8rem; color: var(--muted); }
+    .card-list { display: flex; flex-direction: column; gap: 10px; }
+    .app-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px 16px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .app-info h3 { margin: 0 0 4px 0; font-size: 1rem; }
+    .app-info p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .badge {
+      padding: 4px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 600;
+    }
+    .Pending { background: #fef3c7; color: #92400e; }
+    .In-Progress { background: #dbeafe; color: #1e40af; }
+    .Ready-for-Issue { background: #dcfce7; color: #166534; }
+    .dept-tag {
+      background: #e2e8f0; color: #334155; padding: 2px 8px;
+      border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-right: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Today's Gatepass Work Queue</h1>
+        <div class="meta" id="lastUpdated">Loading schedule...</div>
+      </div>
+      <button onclick="loadData()" style="padding:6px 12px; border:none; border-radius:6px; cursor:pointer; font-weight:600;">↻ Refresh</button>
+    </header>
+
+    <div class="tabs" id="deptTabs">
+      <button class="tab-btn active" onclick="filterDept('ALL', this)">All Departments</button>
+      <button class="tab-btn" onclick="filterDept('Medical', this)">Medical (Blood/Vertigo)</button>
+      <button class="tab-btn" onclick="filterDept('Safety', this)">Safety (Induction)</button>
+      <button class="tab-btn" onclick="filterDept('HR', this)">HR / CLIMS</button>
+      <button class="tab-btn" onclick="filterDept('EIC', this)">EIC Clearance</button>
+      <button class="tab-btn" onclick="filterDept('CISF', this)">CISF</button>
+    </div>
+
+    <div class="summary-bar">
+      <div class="stat-card"><div class="num" id="totalCount">0</div><div class="label">Total Tasks Today</div></div>
+      <div class="stat-card"><div class="num" id="pendingCount">0</div><div class="label">Pending Action</div></div>
+      <div class="stat-card"><div class="num" id="readyCount">0</div><div class="label">Ready / Active</div></div>
+    </div>
+
+    <div class="card-list" id="appList"></div>
+  </div>
+
+  <script>
+    let allApplications = [];
+    let currentDept = 'ALL';
+
+    async function loadData() {
+      try {
+        // Cache-busting query string ensures fresh data on refresh
+        const res = await fetch('applications.json?t=' + new Date().getTime());
+        const data = await res.json();
+        allApplications = data.applications || [];
+        document.getElementById('lastUpdated').innerText = 'Last Synced: ' + data.last_updated;
+        renderList();
+      } catch (err) {
+        document.getElementById('appList').innerHTML = '<p>Error loading applications.json. Ensure file is in the same GitHub folder.</p>';
+      }
+    }
+
+    function filterDept(dept, btn) {
+      currentDept = dept;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderList();
+    }
+
+    function renderList() {
+      const filtered = currentDept === 'ALL'
+        ? allApplications
+        : allApplications.filter(item => item.department.toLowerCase() === currentDept.toLowerCase());
+
+      document.getElementById('totalCount').innerText = filtered.length;
+      document.getElementById('pendingCount').innerText = filtered.filter(i => i.status === 'Pending').length;
+      document.getElementById('readyCount').innerText = filtered.filter(i => i.status !== 'Pending').length;
+
+      const listEl = document.getElementById('appList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="app-card"><p>No pending applications for this department today.</p></div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(app => {
+        const statusClass = app.status.replace(/\s+/g, '-');
+        return `
+          <div class="app-card">
+            <div class="app-info">
+              <h3><span class="dept-tag">${app.department}</span> ${app.name} (${app.worker_id})</h3>
+              <p><strong>Activity:</strong> ${app.current_activity} &bull; <strong>Stage:</strong> ${app.day_stage}</p>
+              <p><strong>Contractor:</strong> ${app.contractor} &bull; <strong>Target Slot:</strong> ${app.slot_time}</p>
+            </div>
+            <span class="badge ${statusClass}">${app.status}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    loadData();
+    setInterval(loadData, 60000); // Auto-refresh every 60 seconds
+  </script>
+</body>
+</html>

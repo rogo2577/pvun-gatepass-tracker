@@ -1,0 +1,65 @@
+{
+  "last_updated": "2026-12-12 10:30 AM",
+  "applications": [
+    {
+      "worker_id": "GP-1041",
+      "name": "Ramesh Kumar",
+      "contractor": "Shriram Enterprises",
+      "day_stage": "Day 1",
+      "current_activity": "E - Medical Blood Test Sample",
+      "department": "Medical",
+      "slot_time": "10:00 AM",
+      "status": "Pending"
+    },
+    {
+      "worker_id": "GP-1042",
+      "name": "Suresh Yadav",
+      "contractor": "BHEL Civil",
+      "day_stage": "Day 1",
+      "current_activity": "H - Safety Induction Training (Slot 1)",
+      "department": "Safety",
+      "slot_time": "10:00 AM - 12:00 PM",
+      "status": "In Progress"
+    },
+    {
+      "worker_id": "GP-1038",
+      "name": "Anil Mahto",
+      "contractor": "Shriram Enterprises",
+      "day_stage": "Day 2",
+      "current_activity": "N - NTPC Doctor Vertigo Clearance",
+      "department": "Medical",
+      "slot_time": "11:15 AM",
+      "status": "Pending"
+    },
+    {
+      "worker_id": "GP-1029",
+      "name": "Manoj Singh",
+      "contractor": "PowerMech",
+      "day_stage": "Day 3",
+      "current_activity": "R4 - HR Clearance (ESIC/PF Check)",
+      "department": "HR",
+      "slot_time": "12:00 PM",
+      "status": "Pending"
+    },
+    {
+      "worker_id": "GP-1015",
+      "name": "Deepak Oraon",
+      "contractor": "BHEL C&I",
+      "day_stage": "Day 3",
+      "current_activity": "R1 - EIC Clearance",
+      "department": "EIC",
+      "slot_time": "02:30 PM",
+      "status": "Pending"
+    },
+    {
+      "worker_id": "GP-1009",
+      "name": "Vikash Toppo",
+      "contractor": "BHEL C&I",
+      "day_stage": "Day 3",
+      "current_activity": "R5 - CISF Clearance & Pass Issue",
+      "department": "CISF",
+      "slot_time": "04:00 PM",
+      "status": "Ready for Issue"
+    }
+  ]
+}
