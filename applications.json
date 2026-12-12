@@ -5,10 +5,10 @@
       "worker_id": "GP-1045",
       "name": "MR ABC",
       "contractor": "NTPC GLOBUS",
-      "department": "Medical",
-      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
+      "department": "EIC",
+      "current_activity": "Engineer-in-Charge (EIC) Clearance",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Waiting",
       "created_at": "2026-12-12T11:08:43.742Z",
       "logs": {
         "Safety": {
@@ -21,12 +21,12 @@
         "Medical": {
           "queued_at": "2026-12-12T11:09:35.227Z",
           "started_at": "2026-12-12T11:10:00.315Z",
-          "completed_at": "",
+          "completed_at": "2026-12-12T11:10:23.259Z",
           "wait_mins": 0.4,
-          "process_mins": ""
+          "process_mins": 0.4
         },
         "EIC": {
-          "queued_at": "",
+          "queued_at": "2026-12-12T11:10:23.259Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
