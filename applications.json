@@ -6,10 +6,10 @@
       "name": "Mr xyz",
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
-      "department": "CISF",
-      "current_activity": "CISF Verification & Gatepass Issue",
+      "department": "Issued",
+      "current_activity": "Gatepass Issued & Active",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Issued",
       "created_at": "2026-12-12T13:13:00.942Z",
       "logs": {
         "Safety": {
@@ -43,11 +43,12 @@
         "CISF": {
           "queued_at": "2026-12-12T13:20:46.979Z",
           "started_at": "2026-12-12T13:21:14.092Z",
-          "completed_at": "",
+          "completed_at": "2026-12-12T13:21:36.379Z",
           "wait_mins": 0.5,
-          "process_mins": ""
+          "process_mins": 0.4
         }
-      }
+      },
+      "issued_at": "2026-12-12T13:21:36.379Z"
     },
     {
       "worker_id": "GP-1050",
