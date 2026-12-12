@@ -1,25 +1,25 @@
 {
-  "last_updated": "12 Dec 2026, 4:38 pm",
+  "last_updated": "12 Dec 2026, 4:39 pm",
   "applications": [
     {
       "worker_id": "GP-1045",
       "name": "MR ABC",
       "contractor": "NTPC GLOBUS",
-      "department": "Safety",
-      "current_activity": "PPE Issue & Safety Induction Training",
+      "department": "Medical",
+      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Waiting",
       "created_at": "2026-12-12T11:08:43.742Z",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:08:43.742Z",
           "started_at": "2026-12-12T11:08:58.083Z",
-          "completed_at": "",
+          "completed_at": "2026-12-12T11:09:35.227Z",
           "wait_mins": 0.2,
-          "process_mins": ""
+          "process_mins": 0.6
         },
         "Medical": {
-          "queued_at": "",
+          "queued_at": "2026-12-12T11:09:35.227Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
