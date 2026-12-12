@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PVUNL Gatepass Workflow & CEO Analytics Dashboard</title>
+  <title>PVUNL Gatepass Workflow, CEO Analytics & Outlier Tracker</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -19,7 +19,7 @@
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1140px; margin: 0 auto; }
 
     header {
       background: var(--primary); color: #fff; padding: 16px 20px;
@@ -71,7 +71,7 @@
     .tab-btn.ceo-tab.active { background: #0f172a; border-color: #0f172a; }
 
     .summary-bar {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 10px; margin-bottom: 16px;
     }
     .stat-card {
@@ -118,22 +118,23 @@
 
     /* CEO Analytics Section */
     .analytics-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 14px; margin-bottom: 16px;
     }
     .ana-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 16px;
+      padding: 16px; margin-bottom: 16px;
     }
+    .analytics-grid .ana-card { margin-bottom: 0; }
     .ana-card h3 {
       margin: 0 0 12px 0; font-size: 0.96rem; color: var(--primary);
       border-bottom: 1px solid var(--border); padding-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
     }
-    .bar-row { margin-bottom: 10px; }
+    .bar-row { margin-bottom: 11px; }
     .bar-label {
-      display: flex; justify-content: space-between; font-size: 0.8rem;
-      font-weight: 600; margin-bottom: 4px;
+      display: flex; justify-content: space-between; font-size: 0.79rem;
+      font-weight: 600; margin-bottom: 4px; flex-wrap: wrap; gap: 4px;
     }
     .bar-track {
       width: 100%; height: 12px; background: #e2e8f0; border-radius: 6px;
@@ -149,8 +150,10 @@
       text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
     }
     table.ceo-table th { background: #f8fafc; color: var(--muted); font-weight: 700; }
-    .pill-alert { background: #fee2e2; color: var(--danger); padding: 2px 7px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
-    .pill-ok { background: #dcfce7; color: var(--success); padding: 2px 7px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .pill-alert { background: #fee2e2; color: var(--danger); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .pill-warn { background: #fef3c7; color: var(--warn); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .pill-ok { background: #dcfce7; color: var(--success); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .outlier-card { border-left: 4px solid var(--danger); }
   </style>
 </head>
 <body>
@@ -267,11 +270,16 @@
         </div>
         <div class="stat-card">
           <div class="num" id="ceoAvgCycle">-</div>
-          <div class="sub">Token to CISF Issue</div>
+          <div class="sub" id="ceoMedianCycle">Median: -</div>
           <div class="label">Avg. End-to-End Time</div>
         </div>
         <div class="stat-card">
-          <div class="num" id="ceoBottleneck" style="color:var(--danger);">-</div>
+          <div class="num" id="ceoMaxCycle" style="color:var(--danger);">-</div>
+          <div class="sub" id="ceoMaxToken">0 Outliers Flagged</div>
+          <div class="label">Max Processing Time (Peak)</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="ceoBottleneck" style="color:var(--warn);">-</div>
           <div class="sub" id="ceoBottleneckTime">Highest Delay Stage</div>
           <div class="label">Primary Bottleneck Dept</div>
         </div>
@@ -282,16 +290,40 @@
         </div>
       </div>
 
+      <!-- Outlier Exception Watchlist for CEO -->
+      <div class="ana-card outlier-card">
+        <h3>
+          <span>🚨 CEO Outlier Watchlist — Maximum Processing Time &amp; Stuck Tokens</span>
+          <span style="font-size:0.74rem; color:var(--muted);" id="outlierRuleNote">IQR Fence (Q3 + 1.5&times;IQR) &amp; SLA &gt; 120m</span>
+        </h3>
+        <div style="overflow-x:auto;">
+          <table class="ceo-table">
+            <thead>
+              <tr>
+                <th>Token ID</th>
+                <th>Worker Name</th>
+                <th>Agency</th>
+                <th>Peak Delay Dept</th>
+                <th>Wait + Process</th>
+                <th>Total Elapsed</th>
+                <th>Outlier Flag</th>
+              </tr>
+            </thead>
+            <tbody id="outlierTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="analytics-grid">
         <!-- Department-wise Delay Breakdown -->
         <div class="ana-card">
           <h3>
-            <span>Department-Wise Delay Analysis</span>
-            <span style="font-size:0.74rem; color:var(--muted);">Avg Mins / Worker</span>
+            <span>Department-Wise Delay &amp; Peak Analysis</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Avg vs. Max Mins</span>
           </h3>
           <div class="legend">
-            <span><i class="dot" style="background:#f59e0b;"></i>Queue Wait Time</span>
-            <span><i class="dot" style="background:#0f4c81;"></i>Active Process Time</span>
+            <span><i class="dot" style="background:#f59e0b;"></i>Avg Queue Wait</span>
+            <span><i class="dot" style="background:#0f4c81;"></i>Avg Process Time</span>
           </div>
           <div id="deptDelayBars"></div>
         </div>
@@ -320,7 +352,7 @@
       <!-- Agency / Contractor Performance Table -->
       <div class="ana-card">
         <h3>
-          <span>Agency-Wise Gatepass Turnaround &amp; Volume</span>
+          <span>Agency-Wise Gatepass Turnaround &amp; Peak Outliers</span>
           <span style="font-size:0.74rem; color:var(--muted);">Contractor Mobilization Efficiency</span>
         </h3>
         <div style="overflow-x:auto;">
@@ -329,9 +361,10 @@
               <tr>
                 <th>Agency / Contractor</th>
                 <th>Total Tokens</th>
-                <th>Issued Passes</th>
+                <th>Issued</th>
                 <th>In Pipeline</th>
-                <th>Avg. Total Time</th>
+                <th>Avg. Time</th>
+                <th>Max Time (Peak)</th>
                 <th>Conversion %</th>
               </tr>
             </thead>
@@ -346,6 +379,7 @@
     const DEPT_FLOW = ['Safety', 'Medical', 'EIC', 'HR', 'CISF', 'Issued'];
     const ACTIVE_DEPTS = ['Safety', 'Medical', 'EIC', 'HR', 'CISF'];
     const DAILY_TARGET = 80;
+    const DEFAULT_OUTLIER_MINS = 120; // Fallback SLA threshold when fewer than 4 completed samples exist
 
     const DEPT_ACTIVITIES = {
       'Safety': 'PPE Issue & Safety Induction Training',
@@ -409,6 +443,31 @@
       const h = Math.floor(mins / 60);
       const m = Math.round(mins % 60);
       return `${h}h ${m}m`;
+    }
+
+    // Statistical Quartile & IQR Upper Fence (Q3 + 1.5 * IQR)
+    function computeStatsWithIQR(values) {
+      if (!values || values.length === 0) {
+        return { mean: 0, median: 0, max: 0, upperFence: DEFAULT_OUTLIER_MINS, isIQR: false };
+      }
+      const sorted = [...values].sort((a, b) => a - b);
+      const n = sorted.length;
+      const mean = sorted.reduce((s, v) => s + v, 0) / n;
+      const max = sorted[n - 1];
+      const q = (p) => {
+        const idx = (n - 1) * p;
+        const lo = Math.floor(idx), hi = Math.ceil(idx);
+        return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+      };
+      const median = q(0.5);
+      if (n >= 4) {
+        const q1 = q(0.25);
+        const q3 = q(0.75);
+        const iqr = q3 - q1;
+        const fence = Math.max(q3 + 1.5 * iqr, median * 1.5);
+        return { mean, median, max, upperFence: fence, isIQR: true };
+      }
+      return { mean, median, max, upperFence: DEFAULT_OUTLIER_MINS, isIQR: false };
     }
 
     async function loadData() {
@@ -696,7 +755,7 @@
       const todayKey = new Date().toISOString().slice(0, 10);
       const nowMs = Date.now();
 
-      // 1. Top KPI Cards
+      // 1. Top KPI Cards & End-to-End Cycle Time Distribution
       const issuedApps = allApplications.filter(a => a.department === 'Issued' || a.status === 'Issued');
       const todayIssued = issuedApps.filter(a => getDateKey(a.issued_at || a.created_at) === todayKey).length;
       const capPct = Math.round((todayIssued / DAILY_TARGET) * 100);
@@ -704,17 +763,95 @@
       document.getElementById('ceoTodayIssued').innerText = todayIssued;
       document.getElementById('ceoCapUtil').innerText = `${capPct}% of ${DAILY_TARGET}/day Cap`;
 
-      // End-to-End Cycle Time (for issued passes with timestamps)
-      let totalCycleMins = 0, cycleSamples = 0;
-      issuedApps.forEach(a => {
-        if (a.created_at && a.issued_at) {
-          const m = (new Date(a.issued_at) - new Date(a.created_at)) / 60000;
-          if (m >= 0) { totalCycleMins += m; cycleSamples++; }
+      // Collect all token elapsed durations (both completed and live active)
+      const tokenMetrics = allApplications.map(a => {
+        const isIssued = a.department === 'Issued' || a.status === 'Issued';
+        let elapsedMins = 0;
+        if (isIssued && a.created_at && a.issued_at) {
+          elapsedMins = Math.max(0, (new Date(a.issued_at) - new Date(a.created_at)) / 60000);
+        } else if (a.created_at) {
+          elapsedMins = Math.max(0, (nowMs - new Date(a.created_at).getTime()) / 60000);
         }
-      });
-      document.getElementById('ceoAvgCycle').innerText = cycleSamples > 0 ? formatDuration(totalCycleMins / cycleSamples) : '-';
 
-      // WIP & SLA Aging (> 120 mins in pipeline)
+        // Find which department contributed the single largest wait+process delay for this token
+        let peakDept = a.department === 'Issued' ? 'CISF' : a.department;
+        let peakDeptMins = 0;
+        let peakSplit = '-';
+
+        ACTIVE_DEPTS.forEach(d => {
+          const lg = a.logs && a.logs[d];
+          if (!lg) return;
+          let w = (lg.wait_mins !== '' && lg.wait_mins !== undefined && !isNaN(Number(lg.wait_mins))) ? Number(lg.wait_mins) : 0;
+          let p = (lg.process_mins !== '' && lg.process_mins !== undefined && !isNaN(Number(lg.process_mins))) ? Number(lg.process_mins) : 0;
+
+          if (a.department === d && !lg.completed_at) {
+            if (!lg.started_at && lg.queued_at) {
+              w = Math.max(0, (nowMs - new Date(lg.queued_at).getTime()) / 60000);
+            } else if (lg.started_at) {
+              p = Math.max(0, (nowMs - new Date(lg.started_at).getTime()) / 60000);
+            }
+          }
+          if (w + p >= peakDeptMins) {
+            peakDeptMins = w + p;
+            peakDept = d;
+            peakSplit = `${Math.round(w)}m wait + ${Math.round(p)}m proc`;
+          }
+        });
+
+        return { app: a, isIssued, elapsedMins, peakDept, peakDeptMins, peakSplit };
+      });
+
+      const completedDurations = tokenMetrics.filter(t => t.isIssued && t.elapsedMins > 0).map(t => t.elapsedMins);
+      const allDurations = tokenMetrics.filter(t => t.elapsedMins > 0).map(t => t.elapsedMins);
+      const cycleStats = computeStatsWithIQR(completedDurations.length > 0 ? completedDurations : allDurations);
+
+      document.getElementById('ceoAvgCycle').innerText = cycleStats.mean > 0 ? formatDuration(cycleStats.mean) : '-';
+      document.getElementById('ceoMedianCycle').innerText = cycleStats.median > 0 ? `Median: ${formatDuration(cycleStats.median)}` : 'Median: -';
+
+      // Max Processing Time & Outlier Flagging
+      const sortedByElapsed = [...tokenMetrics].sort((a, b) => b.elapsedMins - a.elapsedMins);
+      const maxTokenObj = sortedByElapsed[0];
+      const outlierRows = tokenMetrics
+        .filter(t => t.elapsedMins > cycleStats.upperFence || (!t.isIssued && t.elapsedMins > DEFAULT_OUTLIER_MINS))
+        .sort((a, b) => b.elapsedMins - a.elapsedMins);
+
+      if (maxTokenObj && maxTokenObj.elapsedMins > 0) {
+        document.getElementById('ceoMaxCycle').innerText = formatDuration(maxTokenObj.elapsedMins);
+        document.getElementById('ceoMaxToken').innerText = `${maxTokenObj.app.worker_id} (${outlierRows.length} Outliers)`;
+      } else {
+        document.getElementById('ceoMaxCycle').innerText = '-';
+        document.getElementById('ceoMaxToken').innerText = '0 Outliers Flagged';
+      }
+
+      document.getElementById('outlierRuleNote').innerText = cycleStats.isIQR
+        ? `IQR Upper Fence: > ${formatDuration(cycleStats.upperFence)}`
+        : `Threshold: > ${formatDuration(cycleStats.upperFence)} (IQR activates at 4+ passes)`;
+
+      // Populate CEO Outlier Watchlist Table
+      const outlierBody = document.getElementById('outlierTableBody');
+      if (outlierRows.length === 0) {
+        outlierBody.innerHTML = '<tr><td colspan="7"><span class="pill-ok">No extreme processing outliers detected in current dataset.</span></td></tr>';
+      } else {
+        outlierBody.innerHTML = outlierRows.slice(0, 10).map(t => {
+          const isExtreme = t.elapsedMins > cycleStats.upperFence;
+          const flagHtml = isExtreme
+            ? `<span class="pill-alert">Statistical Outlier (&gt;${Math.round(cycleStats.upperFence)}m)</span>`
+            : `<span class="pill-warn">Live SLA Aging (&gt;2 hrs)</span>`;
+          return `
+            <tr>
+              <td><strong>${t.app.worker_id}</strong></td>
+              <td>${t.app.name}</td>
+              <td>${t.app.contractor}</td>
+              <td><span class="dept-tag">${t.peakDept}</span></td>
+              <td>${t.peakSplit}</td>
+              <td><strong style="color:var(--danger);">${formatDuration(t.elapsedMins)}</strong></td>
+              <td>${flagHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // WIP & SLA Aging
       const wipApps = allApplications.filter(a => a.department !== 'Issued' && a.status !== 'Issued');
       let agingCount = 0;
       wipApps.forEach(a => {
@@ -723,29 +860,50 @@
       document.getElementById('ceoWipCount').innerText = wipApps.length;
       document.getElementById('ceoSlaBreach').innerText = `${agingCount} Aging > 2 hrs`;
 
-      // 2. Department-Wise Delay Analysis
+      // 2. Department-Wise Delay, Peak & Outlier Breakdown
       const deptStats = ACTIVE_DEPTS.map((dept, idx) => {
         let waitSum = 0, waitN = 0, procSum = 0, procN = 0;
+        const deptTotals = [];
         const pendingNow = allApplications.filter(a => a.department === dept).length;
 
         allApplications.forEach(a => {
           const log = a.logs && a.logs[dept];
           if (!log) return;
+          let wVal = null, pVal = null;
+
           if (log.wait_mins !== '' && log.wait_mins !== undefined && !isNaN(Number(log.wait_mins))) {
-            waitSum += Number(log.wait_mins); waitN++;
+            wVal = Number(log.wait_mins);
+            waitSum += wVal; waitN++;
           } else if (a.department === dept && log.queued_at && !log.started_at) {
-            // Live active wait time for tokens currently sitting in queue
             const liveWait = (nowMs - new Date(log.queued_at).getTime()) / 60000;
-            if (liveWait >= 0) { waitSum += liveWait; waitN++; }
+            if (liveWait >= 0) { wVal = liveWait; waitSum += liveWait; waitN++; }
           }
+
           if (log.process_mins !== '' && log.process_mins !== undefined && !isNaN(Number(log.process_mins))) {
-            procSum += Number(log.process_mins); procN++;
+            pVal = Number(log.process_mins);
+            procSum += pVal; procN++;
+          } else if (a.department === dept && log.started_at && !log.completed_at) {
+            const liveProc = (nowMs - new Date(log.started_at).getTime()) / 60000;
+            if (liveProc >= 0) { pVal = liveProc; procSum += liveProc; procN++; }
+          }
+
+          if (wVal !== null || pVal !== null) {
+            deptTotals.push((wVal || 0) + (pVal || 0));
           }
         });
 
         const avgWait = waitN > 0 ? waitSum / waitN : 0;
         const avgProc = procN > 0 ? procSum / procN : 0;
-        return { dept, step: idx + 1, avgWait, avgProc, totalAvg: avgWait + avgProc, pendingNow };
+        const dStats = computeStatsWithIQR(deptTotals);
+        const deptOutliers = deptTotals.filter(v => v > dStats.upperFence).length;
+
+        return {
+          dept, step: idx + 1, avgWait, avgProc,
+          totalAvg: avgWait + avgProc,
+          maxTime: dStats.max,
+          outliers: deptOutliers,
+          pendingNow
+        };
       });
 
       const maxDeptTotal = Math.max(...deptStats.map(d => d.totalAvg), 1);
@@ -753,7 +911,7 @@
 
       if (bottleneck && bottleneck.totalAvg > 0) {
         document.getElementById('ceoBottleneck').innerText = bottleneck.dept;
-        document.getElementById('ceoBottleneckTime').innerText = `Avg ${formatDuration(bottleneck.totalAvg)} (${bottleneck.pendingNow} in queue)`;
+        document.getElementById('ceoBottleneckTime').innerText = `Avg ${formatDuration(bottleneck.totalAvg)} | Peak ${formatDuration(bottleneck.maxTime)}`;
       } else {
         document.getElementById('ceoBottleneck').innerText = 'Balanced';
         document.getElementById('ceoBottleneckTime').innerText = 'No delays logged yet';
@@ -762,11 +920,12 @@
       document.getElementById('deptDelayBars').innerHTML = deptStats.map(d => {
         const waitPct = Math.round((d.avgWait / maxDeptTotal) * 100);
         const procPct = Math.round((d.avgProc / maxDeptTotal) * 100);
+        const outlierTag = d.outliers > 0 ? `<span class="pill-alert">${d.outliers} outlier</span>` : '';
         return `
           <div class="bar-row">
             <div class="bar-label">
-              <span>${d.step}. ${d.dept} <span style="color:var(--muted); font-weight:400;">(${d.pendingNow} pending)</span></span>
-              <span>Wait: ${Math.round(d.avgWait)}m | Proc: ${Math.round(d.avgProc)}m | Total: ${Math.round(d.totalAvg)}m</span>
+              <span>${d.step}. ${d.dept} <span style="color:var(--muted); font-weight:400;">(${d.pendingNow} queue)</span> ${outlierTag}</span>
+              <span>Avg: ${Math.round(d.totalAvg)}m (W:${Math.round(d.avgWait)}m/P:${Math.round(d.avgProc)}m) | <strong>Max: ${formatDuration(d.maxTime)}</strong></span>
             </div>
             <div class="bar-track">
               <div class="bar-wait" style="width:${waitPct}%;" title="Avg Wait: ${Math.round(d.avgWait)} mins"></div>
@@ -807,18 +966,19 @@
             `;
           }).join('');
 
-      // 4. Agency / Contractor Performance Table
+      // 4. Agency / Contractor Performance Table (with Max Peak Time)
       const agencyMap = {};
-      allApplications.forEach(a => {
+      tokenMetrics.forEach(tm => {
+        const a = tm.app;
         const ag = (a.contractor || 'Unspecified').trim();
-        if (!agencyMap[ag]) agencyMap[ag] = { total: 0, issued: 0, wip: 0, cycleSum: 0, cycleN: 0 };
+        if (!agencyMap[ag]) agencyMap[ag] = { total: 0, issued: 0, wip: 0, cycleSum: 0, cycleN: 0, maxMins: 0 };
         agencyMap[ag].total++;
-        if (a.department === 'Issued' || a.status === 'Issued') {
+        if (tm.elapsedMins > agencyMap[ag].maxMins) {
+          agencyMap[ag].maxMins = tm.elapsedMins;
+        }
+        if (tm.isIssued) {
           agencyMap[ag].issued++;
-          if (a.created_at && a.issued_at) {
-            const m = (new Date(a.issued_at) - new Date(a.created_at)) / 60000;
-            if (m >= 0) { agencyMap[ag].cycleSum += m; agencyMap[ag].cycleN++; }
-          }
+          if (tm.elapsedMins > 0) { agencyMap[ag].cycleSum += tm.elapsedMins; agencyMap[ag].cycleN++; }
         } else {
           agencyMap[ag].wip++;
         }
@@ -826,10 +986,12 @@
 
       const agencies = Object.entries(agencyMap).sort((a, b) => b[1].total - a[1].total);
       document.getElementById('agencyTableBody').innerHTML = agencies.length === 0
-        ? '<tr><td colspan="6">No agency data recorded yet.</td></tr>'
+        ? '<tr><td colspan="7">No agency data recorded yet.</td></tr>'
         : agencies.map(([name, st]) => {
             const avgT = st.cycleN > 0 ? formatDuration(st.cycleSum / st.cycleN) : 'In Progress';
+            const maxT = st.maxMins > 0 ? formatDuration(st.maxMins) : '-';
             const conv = Math.round((st.issued / st.total) * 100);
+            const maxClass = st.maxMins > cycleStats.upperFence ? 'style="color:var(--danger); font-weight:700;"' : '';
             return `
               <tr>
                 <td><strong>${name}</strong></td>
@@ -837,6 +999,7 @@
                 <td>${st.issued}</td>
                 <td>${st.wip}</td>
                 <td>${avgT}</td>
+                <td ${maxClass}>${maxT}</td>
                 <td><span class="${conv >= 70 ? 'pill-ok' : 'pill-alert'}">${conv}%</span></td>
               </tr>
             `;
