@@ -1,5 +1,5 @@
 {
-  "last_updated": "12 Dec 2026, 6:23 pm",
+  "last_updated": "12 Dec 2026, 6:24 pm",
   "applications": [
     {
       "worker_id": "GP-1048",
@@ -377,10 +377,21 @@
       "name": "Deepak Oraon",
       "contractor": "BHEL C&I",
       "day_stage": "Day 3",
-      "current_activity": "R1 - EIC Clearance",
-      "department": "EIC",
+      "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
+      "department": "HR",
       "slot_time": "02:30 PM",
-      "status": "Pending"
+      "status": "Waiting",
+      "logs": {
+        "EIC": {
+          "started_at": "2026-12-12T12:54:03.191Z",
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T12:54:03.191Z",
+          "process_mins": 0
+        },
+        "HR": {
+          "queued_at": "2026-12-12T12:54:03.191Z"
+        }
+      }
     },
     {
       "worker_id": "GP-1009",
