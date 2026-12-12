@@ -1,20 +1,25 @@
 {
-  "last_updated": "12 Dec 2026, 4:31 pm",
+  "last_updated": "12 Dec 2026, 4:32 pm",
   "applications": [
     {
       "worker_id": "GP-1044",
       "name": "MR 123",
       "contractor": "TEXCEL",
       "day_stage": "Day 1",
-      "current_activity": "H - Safety Induction Training",
-      "department": "Safety",
+      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
+      "department": "Medical",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Waiting",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:01:10.930Z",
           "started_at": "2026-12-12T11:01:10.931Z",
-          "wait_mins": 0
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T11:02:15.298Z",
+          "process_mins": 1.1
+        },
+        "Medical": {
+          "queued_at": "2026-12-12T11:02:15.298Z"
         }
       }
     },
