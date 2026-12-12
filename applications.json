@@ -247,7 +247,7 @@
       "current_activity": "Blood Test, Fitness & Vertigo Clearance",
       "department": "Medical",
       "slot_time": "10:00 AM - 12:00 PM",
-      "status": "Waiting",
+      "status": "In Progress",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:54:46.456Z",
@@ -257,7 +257,9 @@
           "process_mins": 0
         },
         "Medical": {
-          "queued_at": "2026-12-12T11:54:48.896Z"
+          "queued_at": "2026-12-12T11:54:48.896Z",
+          "started_at": "2026-12-12T12:50:26.526Z",
+          "wait_mins": 55.6
         }
       }
     },
