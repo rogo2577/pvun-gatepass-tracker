@@ -357,10 +357,10 @@
       "name": "Anil Mahto",
       "contractor": "Shriram Enterprises",
       "day_stage": "Day 2",
-      "current_activity": "CISF Verification & Gatepass Issue",
-      "department": "CISF",
+      "current_activity": "Gatepass Issued & Active",
+      "department": "Issued",
       "slot_time": "11:15 AM",
-      "status": "Waiting",
+      "status": "Issued",
       "logs": {
         "Medical": {
           "queued_at": "2026-12-12T12:50:29.374Z",
@@ -384,9 +384,14 @@
           "process_mins": 0.1
         },
         "CISF": {
-          "queued_at": "2026-12-12T12:54:36.335Z"
+          "queued_at": "2026-12-12T12:54:36.335Z",
+          "started_at": "2026-12-12T12:54:36.335Z",
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T12:55:19.792Z",
+          "process_mins": 0.7
         }
-      }
+      },
+      "issued_at": "2026-12-12T12:55:19.792Z"
     },
     {
       "worker_id": "GP-1029",
