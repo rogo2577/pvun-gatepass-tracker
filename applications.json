@@ -345,7 +345,7 @@
       "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
       "department": "HR",
       "slot_time": "11:15 AM",
-      "status": "Waiting",
+      "status": "In Progress",
       "logs": {
         "Medical": {
           "queued_at": "2026-12-12T12:50:29.374Z",
@@ -362,7 +362,9 @@
           "process_mins": 3.4
         },
         "HR": {
-          "queued_at": "2026-12-12T12:53:55.975Z"
+          "queued_at": "2026-12-12T12:53:55.975Z",
+          "started_at": "2026-12-12T12:54:28.631Z",
+          "wait_mins": 0.5
         }
       }
     },
