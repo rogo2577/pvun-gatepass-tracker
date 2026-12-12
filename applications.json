@@ -302,8 +302,8 @@
       "name": "Suresh Yadav",
       "contractor": "BHEL Civil",
       "day_stage": "Day 1",
-      "current_activity": "Engineer-in-Charge (EIC) Clearance",
-      "department": "EIC",
+      "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
+      "department": "HR",
       "slot_time": "10:00 AM - 12:00 PM",
       "status": "Waiting",
       "logs": {
@@ -322,7 +322,14 @@
           "process_mins": 0.1
         },
         "EIC": {
-          "queued_at": "2026-12-12T12:50:34.982Z"
+          "queued_at": "2026-12-12T12:50:34.982Z",
+          "started_at": "2026-12-12T12:50:34.982Z",
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T12:53:52.055Z",
+          "process_mins": 3.3
+        },
+        "HR": {
+          "queued_at": "2026-12-12T12:53:52.055Z"
         }
       }
     },
