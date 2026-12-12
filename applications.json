@@ -392,7 +392,7 @@
       "current_activity": "CISF Verification & Gatepass Issue",
       "department": "CISF",
       "slot_time": "12:00 PM",
-      "status": "Waiting",
+      "status": "In Progress",
       "logs": {
         "HR": {
           "started_at": "2026-12-12T12:54:35.447Z",
@@ -401,7 +401,9 @@
           "process_mins": 0
         },
         "CISF": {
-          "queued_at": "2026-12-12T12:54:35.447Z"
+          "queued_at": "2026-12-12T12:54:35.447Z",
+          "started_at": "2026-12-12T12:55:08.424Z",
+          "wait_mins": 0.5
         }
       }
     },
