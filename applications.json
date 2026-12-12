@@ -1,5 +1,5 @@
 {
-  "last_updated": "12 Dec 2026, 6:34 pm",
+  "last_updated": "12 Dec 2026, 6:35 pm",
   "applications": [
     {
       "worker_id": "GP-1049",
@@ -9,14 +9,14 @@
       "department": "Safety",
       "current_activity": "PPE Issue & Safety Induction Training",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Waiting",
+      "status": "In Progress",
       "created_at": "2026-12-12T13:04:49.574Z",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T13:04:49.574Z",
-          "started_at": "",
+          "started_at": "2026-12-12T13:05:15.937Z",
           "completed_at": "",
-          "wait_mins": "",
+          "wait_mins": 0.4,
           "process_mins": ""
         },
         "Medical": {
