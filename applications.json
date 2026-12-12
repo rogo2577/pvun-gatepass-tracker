@@ -57,7 +57,7 @@
       "department": "HR",
       "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Waiting",
+      "status": "In Progress",
       "created_at": "2026-12-12T13:04:49.574Z",
       "logs": {
         "Safety": {
@@ -83,9 +83,9 @@
         },
         "HR": {
           "queued_at": "2026-12-12T13:08:35.432Z",
-          "started_at": "",
+          "started_at": "2026-12-12T13:08:41.809Z",
           "completed_at": "",
-          "wait_mins": "",
+          "wait_mins": 0.1,
           "process_mins": ""
         },
         "CISF": {
