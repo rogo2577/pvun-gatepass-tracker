@@ -151,7 +151,7 @@
       "current_activity": "CISF Verification & Gatepass Issue",
       "department": "CISF",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Waiting",
+      "status": "In Progress",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:01:10.930Z",
@@ -182,7 +182,9 @@
           "process_mins": 0.4
         },
         "CISF": {
-          "queued_at": "2026-12-12T11:07:24.492Z"
+          "queued_at": "2026-12-12T11:07:24.492Z",
+          "started_at": "2026-12-12T12:06:53.566Z",
+          "wait_mins": 59.5
         }
       }
     },
