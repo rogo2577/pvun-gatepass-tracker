@@ -314,10 +314,22 @@
       "name": "Anil Mahto",
       "contractor": "Shriram Enterprises",
       "day_stage": "Day 2",
-      "current_activity": "N - NTPC Doctor Vertigo Clearance",
-      "department": "Medical",
+      "current_activity": "Engineer-in-Charge (EIC) Clearance",
+      "department": "EIC",
       "slot_time": "11:15 AM",
-      "status": "Pending"
+      "status": "Waiting",
+      "logs": {
+        "Medical": {
+          "queued_at": "2026-12-12T12:50:29.374Z",
+          "started_at": "2026-12-12T12:50:29.374Z",
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T12:50:33.022Z",
+          "process_mins": 0.1
+        },
+        "EIC": {
+          "queued_at": "2026-12-12T12:50:33.022Z"
+        }
+      }
     },
     {
       "worker_id": "GP-1029",
