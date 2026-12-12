@@ -193,7 +193,14 @@
       "current_activity": "H - Safety Induction Training",
       "department": "Safety",
       "slot_time": "10:00 AM - 12:00 PM",
-      "status": "Cleared"
+      "status": "In Progress",
+      "logs": {
+        "Safety": {
+          "queued_at": "2026-12-12T11:54:46.456Z",
+          "started_at": "2026-12-12T11:54:46.456Z",
+          "wait_mins": 0
+        }
+      }
     },
     {
       "worker_id": "GP-1041",
