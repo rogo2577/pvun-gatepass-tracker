@@ -148,10 +148,10 @@
       "name": "MR 123",
       "contractor": "TEXCEL",
       "day_stage": "Day 1",
-      "current_activity": "CISF Verification & Gatepass Issue",
-      "department": "CISF",
+      "current_activity": "Gatepass Issued & Active",
+      "department": "Issued",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "In Progress",
+      "status": "Issued",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:01:10.930Z",
@@ -184,9 +184,12 @@
         "CISF": {
           "queued_at": "2026-12-12T11:07:24.492Z",
           "started_at": "2026-12-12T12:06:53.566Z",
-          "wait_mins": 59.5
+          "wait_mins": 59.5,
+          "completed_at": "2026-12-12T12:06:57.270Z",
+          "process_mins": 0.1
         }
-      }
+      },
+      "issued_at": "2026-12-12T12:06:57.270Z"
     },
     {
       "worker_id": "GP-1043",
