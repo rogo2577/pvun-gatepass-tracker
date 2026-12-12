@@ -1,13 +1,13 @@
 {
-  "last_updated": "12 Dec 2026, 4:32 pm",
+  "last_updated": "12 Dec 2026, 4:34 pm",
   "applications": [
     {
       "worker_id": "GP-1044",
       "name": "MR 123",
       "contractor": "TEXCEL",
       "day_stage": "Day 1",
-      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
-      "department": "Medical",
+      "current_activity": "Engineer-in-Charge (EIC) Clearance",
+      "department": "EIC",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "status": "Waiting",
       "logs": {
@@ -19,7 +19,14 @@
           "process_mins": 1.1
         },
         "Medical": {
-          "queued_at": "2026-12-12T11:02:15.298Z"
+          "queued_at": "2026-12-12T11:02:15.298Z",
+          "started_at": "2026-12-12T11:02:15.298Z",
+          "wait_mins": 0,
+          "completed_at": "2026-12-12T11:04:44.602Z",
+          "process_mins": 2.5
+        },
+        "EIC": {
+          "queued_at": "2026-12-12T11:04:44.602Z"
         }
       }
     },
