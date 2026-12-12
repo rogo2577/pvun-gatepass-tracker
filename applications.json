@@ -1,5 +1,5 @@
 {
-  "last_updated": "12 Dec 2026, 4:20 pm",
+  "last_updated": "12 Dec 2026, 4:21 pm",
   "applications": [
     {
       "worker_id": "GP-1043",
@@ -9,7 +9,7 @@
       "current_activity": "H - Safety Induction Training",
       "department": "Safety",
       "slot_time": "10:00 AM - 12:00 PM",
-      "status": "Pending"
+      "status": "In Progress"
     },
     {
       "worker_id": "GP-1041",
