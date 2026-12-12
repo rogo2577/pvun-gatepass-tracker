@@ -2,6 +2,16 @@
   "last_updated": "12 Dec 2026, 4:20 pm",
   "applications": [
     {
+      "worker_id": "GP-1043",
+      "name": "XYZ",
+      "contractor": "SHRIRAM",
+      "day_stage": "Day 1",
+      "current_activity": "H - Safety Induction Training",
+      "department": "Safety",
+      "slot_time": "10:00 AM - 12:00 PM",
+      "status": "Pending"
+    },
+    {
       "worker_id": "GP-1041",
       "name": "Ramesh Kumar",
       "contractor": "Shriram Enterprises",
