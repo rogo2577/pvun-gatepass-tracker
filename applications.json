@@ -1,5 +1,5 @@
 {
-  "last_updated": "12 Dec 2026, 4:36 pm",
+  "last_updated": "12 Dec 2026 at 4:37 PM",
   "applications": [
     {
       "worker_id": "GP-1044",
@@ -9,7 +9,7 @@
       "current_activity": "CLIMS Upload, ESIC/PF & HR Clearance",
       "department": "HR",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Waiting",
+      "status": "In Progress",
       "logs": {
         "Safety": {
           "queued_at": "2026-12-12T11:01:10.930Z",
@@ -33,7 +33,9 @@
           "process_mins": 0.1
         },
         "HR": {
-          "queued_at": "2026-12-12T11:06:26.715Z"
+          "queued_at": "2026-12-12T11:06:26.715Z",
+          "started_at": "2026-12-12T11:07:00.203Z",
+          "wait_mins": 0.6
         }
       }
     },
