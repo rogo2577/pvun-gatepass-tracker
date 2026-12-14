@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
       "current_stage": "CLIMS_EIC",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-14T06:12:38.094Z",
       "logs": {
@@ -76,9 +76,9 @@
         },
         "CLIMS_EIC": {
           "queued_at": "2026-12-14T06:22:23.889Z",
-          "started_at": "",
+          "started_at": "2026-12-14T06:22:32.442Z",
           "completed_at": "",
-          "wait_mins": "",
+          "wait_mins": 0.1,
           "process_mins": ""
         },
         "CLIMS_MED": {
