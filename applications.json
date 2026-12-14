@@ -6,8 +6,8 @@
       "name": "Mr 123456",
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
-      "current_stage": "CLIMS_AG",
-      "status": "In Progress",
+      "current_stage": "CLIMS_EIC",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-14T06:12:38.094Z",
       "logs": {
@@ -70,12 +70,12 @@
         "CLIMS_AG": {
           "queued_at": "2026-12-14T06:18:11.688Z",
           "started_at": "2026-12-14T06:22:19.050Z",
-          "completed_at": "",
+          "completed_at": "2026-12-14T06:22:23.889Z",
           "wait_mins": 4.1,
-          "process_mins": ""
+          "process_mins": 0.1
         },
         "CLIMS_EIC": {
-          "queued_at": "",
+          "queued_at": "2026-12-14T06:22:23.889Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
