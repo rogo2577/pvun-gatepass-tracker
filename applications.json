@@ -42,12 +42,12 @@
         "MED_C": {
           "queued_at": "2026-12-14T10:06:18.738Z",
           "started_at": "2026-12-14T10:06:23.174Z",
-          "completed_at": "2026-12-14T10:06:25.891Z",
+          "completed_at": "2026-12-14T10:06:32.883Z",
           "wait_mins": 0.1,
-          "process_mins": 0
+          "process_mins": 0.2
         },
         "MED_D": {
-          "queued_at": "2026-12-14T10:06:25.891Z",
+          "queued_at": "2026-12-14T10:06:32.883Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
