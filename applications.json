@@ -1,15 +1,15 @@
 {
-  "last_updated": "14 Dec 2026, 11:39 am",
+  "last_updated": "14 Dec 2026, 11:40 am",
   "applications": [
     {
       "worker_id": "GP-1002",
       "name": "Mr ABC",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "department": "Medical",
-      "current_activity": "Blood Test, Fitness & Vertigo Clearance",
+      "department": "EIC",
+      "current_activity": "Engineer-in-Charge (EIC) Clearance",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
-      "status": "In Progress",
+      "status": "Waiting",
       "created_at": "2026-12-14T06:09:19.300Z",
       "logs": {
         "Safety": {
@@ -22,12 +22,12 @@
         "Medical": {
           "queued_at": "2026-12-14T06:09:40.792Z",
           "started_at": "2026-12-14T06:09:55.136Z",
-          "completed_at": "",
+          "completed_at": "2026-12-14T06:10:31.048Z",
           "wait_mins": 0.2,
-          "process_mins": ""
+          "process_mins": 0.6
         },
         "EIC": {
-          "queued_at": "",
+          "queued_at": "2026-12-14T06:10:31.048Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
