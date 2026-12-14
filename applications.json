@@ -1,6 +1,54 @@
 {
-  "last_updated": "14 Dec 2026, 11:38 am",
+  "last_updated": "14 Dec 2026, 11:39 am",
   "applications": [
+    {
+      "worker_id": "GP-1002",
+      "name": "Mr ABC",
+      "eic_dept": "CIE",
+      "contractor": "BHEL C&I",
+      "department": "Safety",
+      "current_activity": "PPE Issue & Safety Induction Training",
+      "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
+      "status": "Waiting",
+      "created_at": "2026-12-14T06:09:19.300Z",
+      "logs": {
+        "Safety": {
+          "queued_at": "2026-12-14T06:09:19.300Z",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "Medical": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "EIC": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "HR": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "CISF": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        }
+      }
+    },
     {
       "worker_id": "GP-1001",
       "name": "Rajesh Mahato",
