@@ -1,13 +1,13 @@
 {
-  "last_updated": "14 Dec 2026, 11:47 am",
+  "last_updated": "14 Dec 2026, 11:48 am",
   "applications": [
     {
       "worker_id": "GP-1003",
       "name": "Mr 123456",
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
-      "current_stage": "MED_F",
-      "status": "In Progress",
+      "current_stage": "CLIMS_AG",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-14T06:12:38.094Z",
       "logs": {
@@ -63,12 +63,12 @@
         "MED_F": {
           "queued_at": "2026-12-14T06:16:39.400Z",
           "started_at": "2026-12-14T06:17:06.176Z",
-          "completed_at": "",
+          "completed_at": "2026-12-14T06:18:11.688Z",
           "wait_mins": 0.4,
-          "process_mins": ""
+          "process_mins": 1.1
         },
         "CLIMS_AG": {
-          "queued_at": "",
+          "queued_at": "2026-12-14T06:18:11.688Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
