@@ -117,8 +117,8 @@
       "name": "MR X123",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "MED_D",
-      "status": "In Progress",
+      "current_stage": "MED_E",
+      "status": "Waiting",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-14T09:37:15.172Z",
       "logs": {
@@ -159,13 +159,13 @@
         },
         "MED_D": {
           "queued_at": "2026-12-14T13:43:57.011Z",
-          "started_at": "2026-12-14T13:44:37.547Z",
-          "completed_at": "",
+          "started_at": "2026-12-14T13:44:38.475Z",
+          "completed_at": "2026-12-14T13:44:53.270Z",
           "wait_mins": 0.7,
-          "process_mins": ""
+          "process_mins": 0.2
         },
         "MED_E": {
-          "queued_at": "",
+          "queued_at": "2026-12-14T13:44:53.270Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
