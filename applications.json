@@ -1,254 +1,31 @@
 {
-  "last_updated": "12 Dec 2026, 10:24 pm",
+  "last_updated": "14 Dec 2026, 10:50 AM",
   "applications": [
     {
-      "worker_id": "GP-1052",
-      "name": "Sh XYZ",
-      "eic_dept": "CIE",
-      "contractor": "Shriram Enterprises",
-      "department": "Rejected",
-      "current_activity": "Rejected by CISF: police verification",
-      "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Rejected",
-      "created_at": "2026-12-12T16:52:21.407Z",
-      "logs": {
-        "Safety": {
-          "queued_at": "2026-12-12T16:52:21.407Z",
-          "started_at": "2026-12-12T16:52:35.417Z",
-          "completed_at": "2026-12-12T16:52:53.010Z",
-          "wait_mins": 0.2,
-          "process_mins": 0.3
-        },
-        "Medical": {
-          "queued_at": "2026-12-12T16:52:53.010Z",
-          "started_at": "2026-12-12T16:53:00.863Z",
-          "completed_at": "2026-12-12T16:53:43.238Z",
-          "wait_mins": 0.1,
-          "process_mins": 0.7
-        },
-        "EIC": {
-          "queued_at": "2026-12-12T16:53:43.238Z",
-          "started_at": "2026-12-12T16:53:56.606Z",
-          "completed_at": "2026-12-12T16:54:15.606Z",
-          "wait_mins": 0.2,
-          "process_mins": 0.3
-        },
-        "HR": {
-          "queued_at": "2026-12-12T16:54:15.606Z",
-          "started_at": "2026-12-12T16:54:22.691Z",
-          "completed_at": "2026-12-12T16:54:26.669Z",
-          "wait_mins": 0.1,
-          "process_mins": 0.1
-        },
-        "CISF": {
-          "queued_at": "2026-12-12T16:54:26.669Z",
-          "started_at": "",
-          "completed_at": "2026-12-12T16:54:41.197Z",
-          "wait_mins": 0.2,
-          "process_mins": "",
-          "rejected": true,
-          "reject_reason": "police verification"
-        }
-      },
-      "rejected_by": "CISF",
-      "rejection_reason": "police verification",
-      "rejected_at": "2026-12-12T16:54:41.197Z"
-    },
-    {
-      "worker_id": "GP-1051",
-      "name": "Mr xyz",
-      "eic_dept": "CCD",
-      "contractor": "Navnirman Construction",
-      "department": "Issued",
-      "current_activity": "Gatepass Issued & Active",
-      "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Issued",
-      "created_at": "2026-12-12T13:13:00.942Z",
-      "logs": {
-        "Safety": {
-          "queued_at": "2026-12-12T13:13:00.942Z",
-          "started_at": "2026-12-12T13:17:33.220Z",
-          "completed_at": "2026-12-12T13:18:16.739Z",
-          "wait_mins": 4.5,
-          "process_mins": 0.7
-        },
-        "Medical": {
-          "queued_at": "2026-12-12T13:18:16.739Z",
-          "started_at": "2026-12-12T13:18:27.619Z",
-          "completed_at": "2026-12-12T13:18:59.187Z",
-          "wait_mins": 0.2,
-          "process_mins": 0.5
-        },
-        "EIC": {
-          "queued_at": "2026-12-12T13:18:59.187Z",
-          "started_at": "2026-12-12T13:19:12.435Z",
-          "completed_at": "2026-12-12T13:19:32.411Z",
-          "wait_mins": 0.2,
-          "process_mins": 0.3
-        },
-        "HR": {
-          "queued_at": "2026-12-12T13:19:32.411Z",
-          "started_at": "2026-12-12T13:20:15.611Z",
-          "completed_at": "2026-12-12T13:20:46.979Z",
-          "wait_mins": 0.7,
-          "process_mins": 0.5
-        },
-        "CISF": {
-          "queued_at": "2026-12-12T13:20:46.979Z",
-          "started_at": "2026-12-12T13:21:14.092Z",
-          "completed_at": "2026-12-12T13:21:36.379Z",
-          "wait_mins": 0.5,
-          "process_mins": 0.4
-        }
-      },
-      "issued_at": "2026-12-12T13:21:36.379Z"
-    },
-    {
-      "worker_id": "GP-1050",
-      "name": "Sh eed  789",
-      "eic_dept": "EED",
-      "contractor": "Siemens Ltd",
-      "department": "Issued",
-      "current_activity": "Gatepass Issued & Active",
-      "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Issued",
-      "created_at": "2026-12-12T13:07:30.079Z",
-      "logs": {
-        "Safety": {
-          "queued_at": "2026-12-12T13:07:30.079Z",
-          "started_at": "2026-12-12T13:07:37.729Z",
-          "completed_at": "2026-12-12T13:08:11.521Z",
-          "wait_mins": 0.1,
-          "process_mins": 0.6
-        },
-        "Medical": {
-          "queued_at": "2026-12-12T13:08:11.521Z",
-          "started_at": "2026-12-12T13:08:29.873Z",
-          "completed_at": "2026-12-12T13:09:25.744Z",
-          "wait_mins": 0.3,
-          "process_mins": 0.9
-        },
-        "EIC": {
-          "queued_at": "2026-12-12T13:09:25.744Z",
-          "started_at": "2026-12-12T13:09:25.744Z",
-          "completed_at": "2026-12-12T13:09:46.320Z",
-          "wait_mins": 0,
-          "process_mins": 0.3
-        },
-        "HR": {
-          "queued_at": "2026-12-12T13:09:46.320Z",
-          "started_at": "2026-12-12T13:09:46.320Z",
-          "completed_at": "2026-12-12T13:10:00.304Z",
-          "wait_mins": 0,
-          "process_mins": 0.2
-        },
-        "CISF": {
-          "queued_at": "2026-12-12T13:10:00.304Z",
-          "started_at": "2026-12-12T13:10:00.304Z",
-          "completed_at": "2026-12-12T13:10:07.657Z",
-          "wait_mins": 0,
-          "process_mins": 0.1
-        }
-      },
-      "issued_at": "2026-12-12T13:10:07.657Z"
-    },
-    {
-      "worker_id": "GP-1049",
-      "name": "Mr CNI 456",
-      "eic_dept": "MED",
-      "contractor": "RVPR Projects",
-      "department": "Issued",
-      "current_activity": "Gatepass Issued & Active",
-      "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Issued",
-      "created_at": "2026-12-12T13:04:49.574Z",
-      "logs": {
-        "Safety": {
-          "queued_at": "2026-12-12T13:04:49.574Z",
-          "started_at": "2026-12-12T13:05:15.937Z",
-          "completed_at": "2026-12-12T13:06:43.745Z",
-          "wait_mins": 0.4,
-          "process_mins": 1.5
-        },
-        "Medical": {
-          "queued_at": "2026-12-12T13:06:43.745Z",
-          "started_at": "2026-12-12T13:06:53.649Z",
-          "completed_at": "2026-12-12T13:07:48.041Z",
-          "wait_mins": 0.2,
-          "process_mins": 0.9
-        },
-        "EIC": {
-          "queued_at": "2026-12-12T13:07:48.041Z",
-          "started_at": "2026-12-12T13:08:01.825Z",
-          "completed_at": "2026-12-12T13:08:35.432Z",
-          "wait_mins": 0.2,
-          "process_mins": 0.6
-        },
-        "HR": {
-          "queued_at": "2026-12-12T13:08:35.432Z",
-          "started_at": "2026-12-12T13:08:41.809Z",
-          "completed_at": "2026-12-12T13:08:59.137Z",
-          "wait_mins": 0.1,
-          "process_mins": 0.3
-        },
-        "CISF": {
-          "queued_at": "2026-12-12T13:08:59.137Z",
-          "started_at": "2026-12-12T13:09:02.953Z",
-          "completed_at": "2026-12-12T13:09:15.097Z",
-          "wait_mins": 0.1,
-          "process_mins": 0.2
-        }
-      },
-      "issued_at": "2026-12-12T13:09:15.097Z"
-    },
-    {
-      "worker_id": "GP-1048",
-      "name": "Mr CNI123",
+      "worker_id": "GP-1001",
+      "name": "Rajesh Mahato",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "department": "Issued",
-      "current_activity": "Gatepass Issued & Active",
-      "slot_time": "Next Day 10:00 AM (Batch 1)",
-      "status": "Issued",
-      "created_at": "2026-12-12T12:50:04.075Z",
+      "current_stage": "SAFETY_IND",
+      "status": "Waiting",
+      "slot_time": "10:00 AM - 12:00 PM (Batch 1)",
+      "created_at": "2026-12-14T04:30:00.000Z",
       "logs": {
-        "Safety": {
-          "queued_at": "2026-12-12T12:50:04.075Z",
-          "started_at": "2026-12-12T12:50:15.254Z",
-          "completed_at": "2026-12-12T12:50:18.287Z",
-          "wait_mins": 0.2,
-          "process_mins": 0.1
-        },
-        "Medical": {
-          "queued_at": "2026-12-12T12:50:18.287Z",
-          "started_at": "2026-12-12T12:50:18.287Z",
-          "completed_at": "2026-12-12T12:50:36.486Z",
+        "ENTRY": {
+          "queued_at": "2026-12-14T04:30:00.000Z",
+          "started_at": "2026-12-14T04:30:00.000Z",
+          "completed_at": "2026-12-14T04:30:00.000Z",
           "wait_mins": 0,
-          "process_mins": 0.3
+          "process_mins": 0
         },
-        "EIC": {
-          "queued_at": "2026-12-12T12:50:36.486Z",
-          "started_at": "2026-12-12T12:50:36.486Z",
-          "completed_at": "2026-12-12T12:53:42.143Z",
-          "wait_mins": 0,
-          "process_mins": 3.1
-        },
-        "HR": {
-          "queued_at": "2026-12-12T12:53:42.143Z",
-          "started_at": "2026-12-12T12:54:15.312Z",
-          "completed_at": "2026-12-12T12:54:46.895Z",
-          "wait_mins": 0.6,
-          "process_mins": 0.5
-        },
-        "CISF": {
-          "queued_at": "2026-12-12T12:54:46.895Z",
-          "started_at": "2026-12-12T12:54:46.895Z",
-          "completed_at": "2026-12-12T12:55:38.424Z",
-          "wait_mins": 0,
-          "process_mins": 0.9
+        "SAFETY_IND": {
+          "queued_at": "2026-12-14T04:30:00.000Z",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
         }
-      },
-      "issued_at": "2026-12-12T12:55:38.424Z"
+      }
     }
   ]
 }
