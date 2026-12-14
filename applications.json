@@ -1,5 +1,5 @@
 {
-  "last_updated": "14 Dec 2026, 11:41 am",
+  "last_updated": "14 Dec 2026, 11:42 am",
   "applications": [
     {
       "worker_id": "GP-1002",
@@ -9,7 +9,7 @@
       "department": "EIC",
       "current_activity": "Engineer-in-Charge (EIC) Clearance",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
-      "status": "Waiting",
+      "status": "Rejected",
       "created_at": "2026-12-14T06:09:19.300Z",
       "logs": {
         "Safety": {
@@ -55,10 +55,18 @@
           "process_mins": 0.4
         },
         "ENTRY": {
-          "queued_at": "2026-12-14T06:11:29.552Z"
+          "queued_at": "2026-12-14T06:11:29.552Z",
+          "wait_mins": 0.6,
+          "completed_at": "2026-12-14T06:12:08.345Z",
+          "rejected": true,
+          "reject_reason": "vertigo fail"
         }
       },
-      "current_stage": "ENTRY"
+      "current_stage": "REJECTED",
+      "rejected_stage_code": "ENTRY",
+      "rejected_by": "STEP-1 Server 1: Entry Desk (Token Generation)",
+      "rejection_reason": "vertigo fail",
+      "rejected_at": "2026-12-14T06:12:08.345Z"
     },
     {
       "worker_id": "GP-1001",
