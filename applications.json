@@ -6,8 +6,8 @@
       "name": "Mr Ajay",
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
-      "current_stage": "CLIMS_SAF",
-      "status": "In Progress",
+      "current_stage": "CLIMS_HR",
+      "status": "Waiting",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-14T10:05:27.482Z",
       "logs": {
@@ -91,12 +91,12 @@
         "CLIMS_SAF": {
           "queued_at": "2026-12-14T10:07:40.826Z",
           "started_at": "2026-12-14T10:07:49.211Z",
-          "completed_at": "",
+          "completed_at": "2026-12-14T10:07:52.283Z",
           "wait_mins": 0.1,
-          "process_mins": ""
+          "process_mins": 0.1
         },
         "CLIMS_HR": {
-          "queued_at": "",
+          "queued_at": "2026-12-14T10:07:52.283Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
