@@ -9,7 +9,7 @@
       "department": "EIC",
       "current_activity": "Engineer-in-Charge (EIC) Clearance",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
-      "status": "In Progress",
+      "status": "Waiting",
       "created_at": "2026-12-14T06:09:19.300Z",
       "logs": {
         "Safety": {
@@ -50,9 +50,15 @@
         "undefined": {
           "queued_at": "2026-12-14T06:09:19.300Z",
           "started_at": "2026-12-14T06:11:07.953Z",
-          "wait_mins": 1.8
+          "wait_mins": 1.8,
+          "completed_at": "2026-12-14T06:11:29.552Z",
+          "process_mins": 0.4
+        },
+        "ENTRY": {
+          "queued_at": "2026-12-14T06:11:29.552Z"
         }
-      }
+      },
+      "current_stage": "ENTRY"
     },
     {
       "worker_id": "GP-1001",
