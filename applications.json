@@ -6,8 +6,8 @@
       "name": "Mr Ajay",
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
-      "current_stage": "MED_B",
-      "status": "In Progress",
+      "current_stage": "MED_C",
+      "status": "Waiting",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-14T10:05:27.482Z",
       "logs": {
@@ -35,12 +35,12 @@
         "MED_B": {
           "queued_at": "2026-12-14T10:06:06.339Z",
           "started_at": "2026-12-14T10:06:15.874Z",
-          "completed_at": "",
+          "completed_at": "2026-12-14T10:06:18.738Z",
           "wait_mins": 0.2,
-          "process_mins": ""
+          "process_mins": 0
         },
         "MED_C": {
-          "queued_at": "",
+          "queued_at": "2026-12-14T10:06:18.738Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
