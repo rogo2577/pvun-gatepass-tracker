@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
       "current_stage": "CLIMS_SAF",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-14T10:05:27.482Z",
       "logs": {
@@ -90,9 +90,9 @@
         },
         "CLIMS_SAF": {
           "queued_at": "2026-12-14T10:07:40.826Z",
-          "started_at": "",
+          "started_at": "2026-12-14T10:07:49.211Z",
           "completed_at": "",
-          "wait_mins": "",
+          "wait_mins": 0.1,
           "process_mins": ""
         },
         "CLIMS_HR": {
