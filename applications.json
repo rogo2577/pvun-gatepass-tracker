@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "SAFETY_IND",
-      "status": "In Progress",
+      "status": "Issued",
       "slot_time": "10:00 AM - 12:00 PM (Batch 1)",
       "created_at": "2026-12-14T04:30:00.000Z",
       "logs": {
@@ -28,9 +28,14 @@
         "undefined": {
           "queued_at": "2026-12-14T04:30:00.000Z",
           "started_at": "2026-12-14T06:08:44.648Z",
-          "wait_mins": 98.7
+          "wait_mins": 98.7,
+          "completed_at": "2026-12-14T06:08:52.784Z",
+          "process_mins": 0.1
         }
-      }
+      },
+      "department": "Issued",
+      "current_activity": "Gatepass Issued & Active",
+      "issued_at": "2026-12-14T06:08:52.784Z"
     }
   ]
 }
