@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "SAFETY_IND",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T06:35:00.027Z",
       "logs": {
@@ -21,10 +21,11 @@
         },
         "SAFETY_IND": {
           "queued_at": "2026-12-17T06:35:00.027Z",
-          "started_at": "",
+          "started_at": "2026-12-17T06:35:16.717Z",
           "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "wait_mins": 0.3,
+          "process_mins": "",
+          "by": "Admin"
         },
         "MED_A": {
           "queued_at": "",
