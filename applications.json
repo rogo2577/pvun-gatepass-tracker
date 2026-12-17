@@ -6,8 +6,8 @@
       "name": "MS2",
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
-      "current_stage": "MED_A",
-      "status": "Waiting",
+      "current_stage": "REJECTED",
+      "status": "Rejected",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-17T10:03:37.530Z",
       "logs": {
@@ -30,9 +30,12 @@
         "MED_A": {
           "queued_at": "2026-12-17T10:04:09.563Z",
           "started_at": "",
-          "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "completed_at": "2026-12-17T10:04:43.258Z",
+          "wait_mins": 0.6,
+          "process_mins": "",
+          "rejected": true,
+          "reject_reason": "sample check",
+          "by": "Viewer"
         },
         "MED_B": {
           "queued_at": "",
@@ -111,7 +114,11 @@
           "wait_mins": "",
           "process_mins": ""
         }
-      }
+      },
+      "rejected_stage_code": "MED_A",
+      "rejected_by": "STEP-3 Server A: Medical - Check Height/Weight/BP",
+      "rejection_reason": "sample check",
+      "rejected_at": "2026-12-17T10:04:43.258Z"
     },
     {
       "worker_id": "GP-1009",
