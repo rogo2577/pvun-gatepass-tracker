@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PVUNL Gatepass 13-Station Workflow & CEO Analytics</title>
+  <title>PVUNL Gatepass 14-Station Workflow & CEO Analytics</title>
   <style>
     :root {
       --primary: #0f4c81;
@@ -17,8 +17,7 @@
       --muted: #64748b;
       --border: #e2e8f0;
     }
-    
-    - { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
     .container { max-width: 1200px; margin: 0 auto; }
 
@@ -43,6 +42,7 @@
     .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
     .btn-reject { background: var(--danger); color: #fff; }
     .btn-start { background: #2563eb; color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
     .btn-sm { padding: 6px 11px; font-size: 0.79rem; }
 
     .panel {
@@ -80,9 +80,11 @@
       background: #fff; border: 1px solid var(--border); border-radius: 8px;
       padding: 8px 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .subfilter-bar select {
-      padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.84rem; font-weight: 600;
+    .subfilter-bar select, .subfilter-bar input[type="search"] {
+      padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.84rem;
     }
+    .subfilter-bar select { font-weight: 600; }
+    .subfilter-bar input[type="search"] { min-width: 220px; flex: 1; max-width: 300px; }
 
     .summary-bar {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -129,7 +131,7 @@
       border-radius: 6px; font-size: 0.81rem; font-weight: 600;
     }
 
-    /* 14-Step Process Grid */
+    /* 13 Processing Stations Audit Grid */
     .timeline {
       margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
       display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 6px;
@@ -209,7 +211,7 @@
   <div class="container">
     <header>
       <div>
-        <h1>PVUNL Gatepass 13-Station Workflow &amp; CEO Analytics</h1>
+        <h1>PVUNL Gatepass 14-Station Workflow &amp; CEO Analytics</h1>
         <div class="meta" id="lastUpdated">Loading schedule...</div>
       </div>
       <div class="header-actions">
@@ -228,6 +230,7 @@
       </p>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <select id="operatorRole" style="padding:8px; border:1px solid var(--border); border-radius:6px;">
+          <option value="ADMIN">Admin (All Steps &amp; Master Data)</option>
           <option value="Step-1 Entry Desk">Step-1: Entry Desk</option>
           <option value="Step-2 Safety Induction">Step-2: Safety Induction</option>
           <option value="Step-3 Server A (Height/Weight/BP)">Step-3: Med Server A (Ht/Wt/BP)</option>
@@ -236,12 +239,12 @@
           <option value="Step-6 Server D (X-Ray)">Step-6: Med Server D (X-Ray)</option>
           <option value="Step-7 Server E (Eye Test)">Step-7: Med Server E (Eye)</option>
           <option value="Step-8 Server F (Vertigo Test)">Step-8: Med Server F (Vertigo)</option>
-          <option value="7. Contractor CLIMS Upload">7. Contractor CLIMS Upload</option>
-          <option value="8. EIC CLIMS Clearance">8. EIC CLIMS Clearance</option>
-          <option value="9. Medical Officer CLIMS">9. Medical Officer CLIMS</option>
-          <option value="10. Safety Officer CLIMS">10. Safety Officer CLIMS</option>
-          <option value="11. HR Officer CLIMS">11. HR Officer CLIMS</option>
-          <option value="12. CISF Officer CLIMS">12. CISF Officer CLIMS</option>
+          <option value="Step-9 (7) Contractor CLIMS Upload">Step-9 (7): Contractor CLIMS Upload</option>
+          <option value="Step-10 (8) EIC CLIMS Clearance">Step-10 (8): EIC CLIMS Clearance</option>
+          <option value="Step-11 (9) Medical Officer CLIMS">Step-11 (9): Medical Officer CLIMS</option>
+          <option value="Step-12 (10) Safety Officer CLIMS">Step-12 (10): Safety Officer CLIMS</option>
+          <option value="Step-13 (11) HR Officer CLIMS">Step-13 (11): HR Officer CLIMS</option>
+          <option value="Step-14 (12) CISF Officer CLIMS">Step-14 (12): CISF Officer CLIMS</option>
         </select>
         <input type="password" id="ghTokenInput" placeholder="github_pat_..." style="flex:1; min-width:220px; padding:8px; border:1px solid var(--border); border-radius:6px;" />
         <button class="btn btn-primary" onclick="saveAuth()">Save Key &amp; Station</button>
@@ -275,7 +278,7 @@
           <select id="wStartStage">
             <option value="SAFETY_IND">STEP-2: Server 2 - Safety Induction (Default)</option>
             <option value="MED_A">STEP-3: Server A - Medical Ht/Wt/BP</option>
-            <option value="CLIMS_AG">7. Contractor Upload Docs in CLIMS</option>
+            <option value="CLIMS_AG">STEP-9 (7): Contractor Upload Docs in CLIMS</option>
           </select>
         </div>
         <div class="field">
@@ -305,12 +308,12 @@
     <!-- Department & View Tabs -->
     <div class="tabs">
       <button class="tab-btn active" onclick="filterView('ALL', this)">All Tokens</button>
-      <button class="tab-btn" onclick="filterView('SAFETY', this)">Safety (Step-2 &amp; 10)</button>
-      <button class="tab-btn" onclick="filterView('MEDICAL', this)">Medical Desk (A–F &amp; 9)</button>
-      <button class="tab-btn" onclick="filterView('AGENCY', this)">7. Contractor CLIMS</button>
-      <button class="tab-btn" onclick="filterView('EIC', this)">8. EIC CLIMS</button>
-      <button class="tab-btn" onclick="filterView('HR', this)">11. HR CLIMS</button>
-      <button class="tab-btn" onclick="filterView('CISF', this)">12. CISF CLIMS</button>
+      <button class="tab-btn" onclick="filterView('SAFETY', this)">Safety (Step-2 &amp; 12)</button>
+      <button class="tab-btn" onclick="filterView('MEDICAL', this)">Medical Desk (A–F &amp; 11)</button>
+      <button class="tab-btn" onclick="filterView('AGENCY', this)">Step-9 (7) CLIMS Upload</button>
+      <button class="tab-btn" onclick="filterView('EIC', this)">Step-10 (8) EIC CLIMS</button>
+      <button class="tab-btn" onclick="filterView('HR', this)">Step-13 (11) HR CLIMS</button>
+      <button class="tab-btn" onclick="filterView('CISF', this)">Step-14 (12) CISF CLIMS</button>
       <button class="tab-btn" onclick="filterView('Issued', this)">✓ Completed Passes</button>
       <button class="tab-btn rej-tab" onclick="filterView('Rejected', this)">✕ Rejected</button>
       <button class="tab-btn ceo-tab" onclick="filterView('CEO_ANALYTICS', this)">📊 CEO Analytics</button>
@@ -319,13 +322,13 @@
 
     <!-- VIEW 1: Operational Queue View -->
     <div id="queueView">
-      <!-- Exact Station Sub-Filter (Helpful at Medical Check-Up Desk Servers A-F) -->
       <div class="subfilter-bar">
-        <span style="font-size:0.82rem; font-weight:700; color:var(--primary);">Filter by Exact Station / Server:</span>
+        <span style="font-size:0.82rem; font-weight:700; color:var(--primary);">Station:</span>
         <select id="exactStageFilter" onchange="renderList()">
           <option value="ALL">All Stations in Current Tab</option>
         </select>
-        <span style="font-size:0.78rem; color:var(--muted);">Workflow: Click <strong>▶ Start</strong> first to unlock <strong>Forward &rarr;</strong> (or <strong>✓ Complete</strong> at CISF)</span>
+        <input type="search" id="searchInput" placeholder="Search Token (GP-1001), Name, or Agency..." oninput="renderList()" />
+        <span style="font-size:0.77rem; color:var(--muted);">Click <strong>▶ Start</strong> first to unlock <strong>Forward &rarr;</strong> (or <strong>✓ Complete</strong> at CISF)</span>
       </div>
 
       <div class="summary-bar">
@@ -381,7 +384,6 @@
         </div>
       </div>
 
-      <!-- EIC Department Cross-Comparison Table -->
       <div class="ana-card">
         <h3>
           <span>EIC Department-Wise Gatepass Summary (CIE / MED / EED / CCD / ONM)</span>
@@ -407,7 +409,6 @@
         </div>
       </div>
 
-      <!-- Station-Wise Rejection Breakdown + Recent Rejections Log -->
       <div class="analytics-grid">
         <div class="ana-card">
           <h3>
@@ -439,7 +440,6 @@
         </div>
       </div>
 
-      <!-- CEO Outlier Watchlist -->
       <div class="ana-card outlier-card">
         <h3>
           <span>🚨 CEO Outlier Watchlist — Maximum Processing Time &amp; Stuck Tokens</span>
@@ -479,7 +479,7 @@
 
         <div class="ana-card">
           <h3>
-            <span>Daily Gatepass Throughput (Per Day)</span>
+            <span>Daily Gatepass Throughput (Per Day — IST)</span>
             <span style="font-size:0.74rem; color:var(--muted);">Target: 80 / day</span>
           </h3>
           <table class="ceo-table">
@@ -498,7 +498,6 @@
         </div>
       </div>
 
-      <!-- Agency / Contractor Performance Table -->
       <div class="ana-card">
         <h3>
           <span>Agency-Wise Gatepass Turnaround, Rejections &amp; Peak Outliers</span>
@@ -571,22 +570,22 @@
   </div>
 
   <script>
-    // EXACT 14-NODE SEQUENTIAL PIPELINE (STEP-1 ENTRY -> 13 PROCESSING STATIONS -> ISSUED)
+    // 14-STATION SEQUENTIAL PIPELINE (STEP-1 ENTRY -> 13 PROCESSING STATIONS -> ISSUED)
     const STAGES = [
-      { code: 'ENTRY',      short: 'Step-1 Entry Desk',        label: 'STEP-1 Server 1: Entry Desk (Token Generation)',      group: 'ENTRY' },
-      { code: 'SAFETY_IND', short: 'Step-2 Safety Induction',  label: 'STEP-2 Server 2: Safety Induction',                   group: 'SAFETY' },
-      { code: 'MED_A',      short: 'Step-3 Med A: Ht/Wt/BP',   label: 'STEP-3 Server A: Medical - Check Height/Weight/BP',   group: 'MEDICAL' },
-      { code: 'MED_B',      short: 'Step-4 Med B: Blood',      label: 'STEP-4 Server B: Medical - Take Blood Sample',        group: 'MEDICAL' },
-      { code: 'MED_C',      short: 'Step-5 Med C: ECG',        label: 'STEP-5 Server C: Medical - Do ECG',                   group: 'MEDICAL' },
-      { code: 'MED_D',      short: 'Step-6 Med D: X-Ray',      label: 'STEP-6 Server D: Medical - Do X-Ray',                 group: 'MEDICAL' },
-      { code: 'MED_E',      short: 'Step-7 Med E: Eye Test',   label: 'STEP-7 Server E: Medical - Go for Eye Test',          group: 'MEDICAL' },
-      { code: 'MED_F',      short: 'Step-8 Med F: Vertigo',    label: 'STEP-8 Server F: Medical - Vertigo Test',             group: 'MEDICAL' },
-      { code: 'CLIMS_AG',   short: '7. Agency CLIMS Upload',   label: '7. Contractors/Agency Upload Documents in CLIMS',     group: 'AGENCY' },
-      { code: 'CLIMS_EIC',  short: '8. EIC CLIMS Clear',       label: '8. EIC Clears Document in CLIMS',                     group: 'EIC' },
-      { code: 'CLIMS_MED',  short: '9. Med Officer CLIMS',     label: '9. Medical Officer Clears Document in CLIMS',         group: 'MEDICAL' },
-      { code: 'CLIMS_SAF',  short: '10. Safety Officer CLIMS', label: '10. Safety Officer Clears Document in CLIMS',         group: 'SAFETY' },
-      { code: 'CLIMS_HR',   short: '11. HR Officer CLIMS',     label: '11. HR Officer Clears Document in CLIMS',             group: 'HR' },
-      { code: 'CLIMS_CISF', short: '12. CISF Officer CLIMS',   label: '12. CISF Officer Clears Document in CLIMS',           group: 'CISF' }
+      { code: 'ENTRY',      short: 'Step-1 Entry Desk',          label: 'STEP-1 Server 1: Entry Desk (Token Generation)',          group: 'ENTRY' },
+      { code: 'SAFETY_IND', short: 'Step-2 Safety Induction',    label: 'STEP-2 Server 2: Safety Induction',                       group: 'SAFETY' },
+      { code: 'MED_A',      short: 'Step-3 Med A: Ht/Wt/BP',     label: 'STEP-3 Server A: Medical - Check Height/Weight/BP',       group: 'MEDICAL' },
+      { code: 'MED_B',      short: 'Step-4 Med B: Blood',        label: 'STEP-4 Server B: Medical - Take Blood Sample',            group: 'MEDICAL' },
+      { code: 'MED_C',      short: 'Step-5 Med C: ECG',          label: 'STEP-5 Server C: Medical - Do ECG',                       group: 'MEDICAL' },
+      { code: 'MED_D',      short: 'Step-6 Med D: X-Ray',        label: 'STEP-6 Server D: Medical - Do X-Ray',                     group: 'MEDICAL' },
+      { code: 'MED_E',      short: 'Step-7 Med E: Eye Test',     label: 'STEP-7 Server E: Medical - Go for Eye Test',              group: 'MEDICAL' },
+      { code: 'MED_F',      short: 'Step-8 Med F: Vertigo',      label: 'STEP-8 Server F: Medical - Vertigo Test',                 group: 'MEDICAL' },
+      { code: 'CLIMS_AG',   short: 'Step-9 (7) Agency CLIMS',    label: 'STEP-9 (7): Contractors/Agency Upload Docs in CLIMS',     group: 'AGENCY' },
+      { code: 'CLIMS_EIC',  short: 'Step-10 (8) EIC CLIMS',      label: 'STEP-10 (8): EIC Clears Document in CLIMS',               group: 'EIC' },
+      { code: 'CLIMS_MED',  short: 'Step-11 (9) Med CLIMS',      label: 'STEP-11 (9): Medical Officer Clears Document in CLIMS',   group: 'MEDICAL' },
+      { code: 'CLIMS_SAF',  short: 'Step-12 (10) Safety CLIMS',  label: 'STEP-12 (10): Safety Officer Clears Document in CLIMS',   group: 'SAFETY' },
+      { code: 'CLIMS_HR',   short: 'Step-13 (11) HR CLIMS',      label: 'STEP-13 (11): HR Officer Clears Document in CLIMS',       group: 'HR' },
+      { code: 'CLIMS_CISF', short: 'Step-14 (12) CISF CLIMS',    label: 'STEP-14 (12): CISF Officer Clears Document in CLIMS',     group: 'CISF' }
     ];
 
     const ACTIVE_STAGES = STAGES.filter(s => s.code !== 'ENTRY');
@@ -617,8 +616,29 @@
     let currentTab = 'ALL';
     let selectedCeoEic = 'ALL';
 
+    // Escape user-provided text before inserting into HTML
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function togglePanel(id) {
-      document.getElementById(id).classList.toggle('open');
+      const el = document.getElementById(id);
+      const willOpen = !el.classList.contains('open');
+      el.classList.toggle('open');
+      if (id === 'authPanel' && willOpen) {
+        const savedRole = localStorage.getItem('gp_dept_role');
+        if (savedRole) {
+          const sel = document.getElementById('operatorRole');
+          if ([...sel.options].some(o => o.value === savedRole)) sel.value = savedRole;
+        }
+        const savedToken = localStorage.getItem('gp_gh_token') || '';
+        document.getElementById('ghTokenInput').value = savedToken;
+      }
     }
 
     function saveAuth() {
@@ -634,18 +654,22 @@
 
     function getAuthToken() { return localStorage.getItem('gp_gh_token') || ''; }
     function getOperatorRole() { return localStorage.getItem('gp_dept_role') || 'Viewer'; }
+    function isAdmin() { return getOperatorRole() === 'ADMIN'; }
     function nowISO() { return new Date().toISOString(); }
 
     function fmtTime(isoStr) {
       if (!isoStr) return '--:--';
       const d = new Date(isoStr);
-      return isNaN(d.getTime()) ? isoStr : d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      return isNaN(d.getTime()) ? isoStr : d.toLocaleTimeString('en-IN', {
+        hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'
+      });
     }
 
+    // YYYY-MM-DD in IST (avoids UTC midnight shift between 12:00 AM and 5:29 AM IST)
     function getDateKey(isoStr) {
-      if (!isoStr) return new Date().toISOString().slice(0, 10);
-      const d = new Date(isoStr);
-      return isNaN(d.getTime()) ? new Date().toISOString().slice(0, 10) : d.toISOString().slice(0, 10);
+      const d = isoStr ? new Date(isoStr) : new Date();
+      if (isNaN(d.getTime())) return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+      return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
     }
 
     function calcMins(startIso, endIso) {
@@ -747,6 +771,51 @@
       }
     }
 
+    // Fetch latest applications.json, apply mutator(latestApps), and PUT with 1 retry on 409 Conflict
+    async function mutateAndPushApplications(commitMsg, mutatorFn) {
+      const token = getAuthToken();
+      if (!token) {
+        togglePanel('authPanel');
+        throw new Error('Please enter your Dept Key (GitHub Token) first.');
+      }
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
+          headers: { Authorization: `token ${token}` },
+          cache: 'no-store'
+        });
+        if (!checkRes.ok) throw new Error('Could not read latest applications.json from GitHub.');
+        const checkData = await checkRes.json();
+        const freshSha = checkData.sha;
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(checkData.content))));
+        const latestApps = decoded.applications || [];
+
+        // Run caller's mutation on the fresh copy
+        mutatorFn(latestApps);
+
+        const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
+        const payload = { last_updated: nowStr, applications: latestApps };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+
+        const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
+          method: 'PUT',
+          headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: commitMsg, content: encoded, sha: freshSha })
+        });
+
+        if (putRes.status === 409 && attempt === 0) {
+          continue; // Another desk saved at the same moment — retry once with fresh SHA
+        }
+        if (!putRes.ok) throw new Error('GitHub update failed. Check token permissions.');
+
+        allApplications = latestApps;
+        appSha = freshSha;
+        document.getElementById('lastUpdated').innerText = `Live Synced: ${nowStr} | Station: ${getOperatorRole()}`;
+        return;
+      }
+      throw new Error('Concurrent update conflict. Please click Refresh and try again.');
+    }
+
     function syncMasterDropdowns() {
       const deptCodes = Object.keys(masterData);
       const entryDeptSel = document.getElementById('wEicDept');
@@ -761,13 +830,13 @@
       };
 
       entryDeptSel.innerHTML = deptCodes.map(code =>
-        `<option value="${code}">${deptLabels[code] || code}</option>`
+        `<option value="${escapeHtml(code)}">${escapeHtml(deptLabels[code] || code)}</option>`
       ).join('');
       if (deptCodes.includes(prevSelected)) entryDeptSel.value = prevSelected;
 
       const mSel = document.getElementById('mSelectDept');
       const prevM = mSel.value;
-      mSel.innerHTML = deptCodes.map(code => `<option value="${code}">${code}</option>`).join('');
+      mSel.innerHTML = deptCodes.map(code => `<option value="${escapeHtml(code)}">${escapeHtml(code)}</option>`).join('');
       if (deptCodes.includes(prevM)) mSel.value = prevM;
 
       populateAgencyCombo();
@@ -781,15 +850,17 @@
       if (agencies.length === 0) {
         agencySelect.innerHTML = '<option value="">-- No agencies listed for this dept --</option>';
       } else {
-        agencySelect.innerHTML = agencies.map(ag => `<option value="${ag}">${ag}</option>`).join('');
+        agencySelect.innerHTML = agencies.map(ag => `<option value="${escapeHtml(ag)}">${escapeHtml(ag)}</option>`).join('');
       }
     }
 
     function syncStationSubFilter() {
       const sel = document.getElementById('exactStageFilter');
+      const prev = sel.value;
       const relevantStages = ACTIVE_STAGES.filter(s => currentTab === 'ALL' || s.group === currentTab);
       sel.innerHTML = `<option value="ALL">All Stations (${relevantStages.length})</option>` +
-        relevantStages.map(s => `<option value="${s.code}">${s.label}</option>`).join('');
+        relevantStages.map(s => `<option value="${s.code}">${escapeHtml(s.label)}</option>`).join('');
+      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
     }
 
     async function saveMasterToGitHub(commitMsg) {
@@ -809,7 +880,7 @@
         shaToUse = checkData.sha;
       }
 
-      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
       const payload = { last_updated: nowStr, eic_departments: masterData };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
 
@@ -855,9 +926,12 @@
       }
     }
 
-    async function removeMasterAgency(deptCode, agencyName) {
+    async function removeMasterAgency(deptCode, agencyIdx) {
+      const agencies = masterData[deptCode] || [];
+      const agencyName = agencies[agencyIdx];
+      if (!agencyName) return;
       if (!confirm(`Remove "${agencyName}" from ${deptCode}?`)) return;
-      masterData[deptCode] = (masterData[deptCode] || []).filter(a => a !== agencyName);
+      masterData[deptCode] = agencies.filter((_, i) => i !== agencyIdx);
       try {
         await saveMasterToGitHub(`Master Data: Remove ${agencyName} from ${deptCode}`);
         syncMasterDropdowns();
@@ -887,27 +961,28 @@
         return;
       }
       tbody.innerHTML = entries.map(([dept, agencies]) => {
+        const safeDeptAttr = escapeHtml(dept);
         const chips = agencies.length === 0
           ? '<span style="color:var(--muted); font-size:0.8rem;">No agencies added yet</span>'
-          : agencies.map(ag => `
+          : agencies.map((ag, idx) => `
               <span class="agency-chip">
-                ${ag}
-                <button title="Remove Agency" onclick="removeMasterAgency('${dept}', '${ag.replace(/'/g, "\\'")}')">&times;</button>
+                ${escapeHtml(ag)}
+                <button title="Remove Agency" data-dept="${safeDeptAttr}" data-idx="${idx}" onclick="removeMasterAgency(this.dataset.dept, Number(this.dataset.idx))">&times;</button>
               </span>
             `).join('');
         return `
           <tr>
-            <td><span class="eic-tag" style="font-size:0.85rem;">${dept}</span></td>
+            <td><span class="eic-tag" style="font-size:0.85rem;">${escapeHtml(dept)}</span></td>
             <td>${chips}</td>
-            <td><button class="btn btn-sm btn-danger" onclick="deleteMasterDept('${dept}')">Delete Dept</button></td>
+            <td><button class="btn btn-sm btn-danger" data-dept="${safeDeptAttr}" onclick="deleteMasterDept(this.dataset.dept)">Delete Dept</button></td>
           </tr>
         `;
       }).join('');
     }
 
-    function generateNextToken() {
+    function generateNextTokenFromList(list) {
       let maxNum = 1000;
-      allApplications.forEach(a => {
+      list.forEach(a => {
         const match = (a.worker_id || '').match(/(\d+)/);
         if (match) {
           const num = parseInt(match[1], 10);
@@ -918,39 +993,12 @@
     }
 
     function getAutoSlot() {
-      const now = new Date();
-      const mins = now.getHours() * 60 + now.getMinutes();
+      const istTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+      const [h, m] = istTime.split(':').map(Number);
+      const mins = h * 60 + m;
       if (mins <= 600) return '10:00 AM - 12:00 PM (Batch 1)';
       if (mins <= 900) return '03:00 PM - 05:00 PM (Batch 2)';
       return 'Next Day 10:00 AM (Batch 1)';
-    }
-
-    async function pushApplicationsToGitHub(commitMsg) {
-      const token = getAuthToken();
-      if (!token) {
-        togglePanel('authPanel');
-        throw new Error('Please enter your Dept Key (GitHub Token) first.');
-      }
-
-      const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
-        headers: { Authorization: `token ${token}` },
-        cache: 'no-store'
-      });
-      const checkData = await checkRes.json();
-      appSha = checkData.sha;
-
-      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
-      const payload = { last_updated: nowStr, applications: allApplications };
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
-
-      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
-        method: 'PUT',
-        headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: commitMsg, content: encoded, sha: appSha })
-      });
-
-      if (!putRes.ok) throw new Error('GitHub update failed. Check token permissions.');
-      document.getElementById('lastUpdated').innerText = `Live Synced: ${nowStr} | Station: ${getOperatorRole()}`;
     }
 
     // STEP-1 Server 1: Entry Desk Token Generation
@@ -968,42 +1016,43 @@
       btn.disabled = true;
       statusEl.innerText = 'Generating token at Step-1 Entry Desk...';
 
-      try {
-        await loadApplicationsData();
-        const newToken = generateNextToken();
-        const assignedSlot = slotChoice === 'AUTO' ? getAutoSlot() : slotChoice;
-        const arrivalIso = nowISO();
+      let createdToken = '';
+      let assignedSlot = '';
+      const arrivalIso = nowISO();
 
-        const logs = {
-          ENTRY: { queued_at: arrivalIso, started_at: arrivalIso, completed_at: arrivalIso, wait_mins: 0, process_mins: 0 }
-        };
-        ACTIVE_STAGES.forEach(s => {
-          logs[s.code] = { queued_at: s.code === startStage ? arrivalIso : '', started_at: '', completed_at: '', wait_mins: '', process_mins: '' };
+      try {
+        await mutateAndPushApplications(`Step-1 Entry: ${name} (${eicDept} - ${contractor})`, (latestApps) => {
+          createdToken = generateNextTokenFromList(latestApps);
+          assignedSlot = slotChoice === 'AUTO' ? getAutoSlot() : slotChoice;
+
+          const logs = {
+            ENTRY: { queued_at: arrivalIso, started_at: arrivalIso, completed_at: arrivalIso, wait_mins: 0, process_mins: 0, by: getOperatorRole() }
+          };
+          ACTIVE_STAGES.forEach(s => {
+            logs[s.code] = { queued_at: s.code === startStage ? arrivalIso : '', started_at: '', completed_at: '', wait_mins: '', process_mins: '' };
+          });
+
+          latestApps.unshift({
+            worker_id: createdToken,
+            name,
+            eic_dept: eicDept,
+            contractor,
+            current_stage: startStage,
+            status: 'Waiting',
+            slot_time: assignedSlot,
+            created_at: arrivalIso,
+            logs
+          });
         });
 
-        const newRecord = {
-          worker_id: newToken,
-          name: name,
-          eic_dept: eicDept,
-          contractor: contractor,
-          current_stage: startStage,
-          status: 'Waiting',
-          slot_time: assignedSlot,
-          created_at: arrivalIso,
-          logs: logs
-        };
-
-        allApplications.unshift(newRecord);
-        await pushApplicationsToGitHub(`Step-1 Entry: ${newToken} (${name} | ${eicDept} - ${contractor})`);
-
         const nextLabel = STAGE_MAP[startStage] ? STAGE_MAP[startStage].label : startStage;
-        document.getElementById('slipToken').innerText = newToken;
+        document.getElementById('slipToken').innerText = createdToken;
         document.getElementById('slipDetails').innerHTML =
-          `<strong>${name}</strong> &bull; EIC Wing: <strong>${eicDept}</strong> &bull; Agency: <strong>${contractor}</strong><br/>Next Station: <strong>${nextLabel}</strong> &bull; Time: <strong>${fmtTime(arrivalIso)}</strong> &bull; Slot: <strong>${assignedSlot}</strong>`;
+          `<strong>${escapeHtml(name)}</strong> &bull; EIC Wing: <strong>${escapeHtml(eicDept)}</strong> &bull; Agency: <strong>${escapeHtml(contractor)}</strong><br/>Next Station: <strong>${escapeHtml(nextLabel)}</strong> &bull; Time: <strong>${fmtTime(arrivalIso)}</strong> &bull; Slot: <strong>${escapeHtml(assignedSlot)}</strong>`;
         document.getElementById('tokenSlip').style.display = 'flex';
 
         document.getElementById('wName').value = '';
-        statusEl.innerText = 'Token Created!';
+        statusEl.innerText = `Token ${createdToken} Created!`;
         renderCurrentView();
       } catch (e) {
         alert(e.message);
@@ -1015,110 +1064,140 @@
 
     // Station Action 1: Start -> sets status to "In Progress" & unlocks Forward / Complete
     async function startActivity(workerId) {
-      const idx = allApplications.findIndex(a => a.worker_id === workerId);
-      if (idx === -1) return;
-
-      const app = allApplications[idx];
-      const stCode = app.current_stage;
-      if (!app.logs) app.logs = {};
-      if (!app.logs[stCode]) app.logs[stCode] = { queued_at: app.created_at || nowISO() };
-
       const startIso = nowISO();
-      app.logs[stCode].started_at = startIso;
-      app.logs[stCode].wait_mins = calcMins(app.logs[stCode].queued_at, startIso);
-      app.status = 'In Progress';
-
-      const stShort = STAGE_MAP[stCode] ? STAGE_MAP[stCode].short : stCode;
       try {
-        await pushApplicationsToGitHub(`Start [${stShort}] for ${workerId}`);
+        await mutateAndPushApplications(`Start action for ${workerId}`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found. Please refresh.`);
+          if (app.status === 'In Progress') throw new Error(`Token ${workerId} was already started by another desk.`);
+          if (app.status === 'Issued' || app.status === 'Rejected') throw new Error(`Token ${workerId} is already ${app.status}.`);
+
+          const stCode = app.current_stage;
+          if (!app.logs) app.logs = {};
+          if (!app.logs[stCode]) app.logs[stCode] = { queued_at: app.created_at || startIso };
+
+          app.logs[stCode].started_at = startIso;
+          app.logs[stCode].wait_mins = calcMins(app.logs[stCode].queued_at, startIso);
+          app.logs[stCode].by = getOperatorRole();
+          app.status = 'In Progress';
+        });
         renderCurrentView();
       } catch (e) {
         alert(e.message);
       }
     }
 
-    // Station Action 2: Forward (Steps 2..11) or Complete (Step 12 CISF) — enabled ONLY after Start
+    // Station Action 2: Forward (Steps 2..13) or Complete (Step 14 CISF) — enabled ONLY after Start
     async function forwardOrComplete(workerId) {
-      const idx = allApplications.findIndex(a => a.worker_id === workerId);
-      if (idx === -1) return;
-
-      const app = allApplications[idx];
-      const stCode = app.current_stage;
-      if (app.status !== 'In Progress') {
-        return alert('Please click "▶ Start" first before forwarding or completing.');
-      }
-
-      if (!app.logs) app.logs = {};
-      if (!app.logs[stCode]) app.logs[stCode] = {};
-
       const endIso = nowISO();
-      if (!app.logs[stCode].started_at) {
-        app.logs[stCode].started_at = app.logs[stCode].queued_at || endIso;
-        app.logs[stCode].wait_mins = 0;
-      }
-      app.logs[stCode].completed_at = endIso;
-      app.logs[stCode].process_mins = calcMins(app.logs[stCode].started_at, endIso);
-
-      const stIdx = STAGES.findIndex(s => s.code === stCode);
-      const isLastStage = stCode === 'CLIMS_CISF' || stIdx === STAGES.length - 1;
-
-      if (isLastStage) {
-        app.current_stage = 'COMPLETED';
-        app.status = 'Issued';
-        app.issued_at = endIso;
-      } else {
-        const nextStage = STAGES[stIdx + 1].code;
-        app.current_stage = nextStage;
-        app.status = 'Waiting';
-        if (!app.logs[nextStage]) app.logs[nextStage] = {};
-        app.logs[nextStage].queued_at = endIso;
-      }
-
-      const stShort = STAGE_MAP[stCode] ? STAGE_MAP[stCode].short : stCode;
-      const nextShort = isLastStage ? 'COMPLETED (Pass Issued)' : STAGE_MAP[app.current_stage].short;
       try {
-        await pushApplicationsToGitHub(`${stShort} -> ${nextShort} (${workerId})`);
+        await mutateAndPushApplications(`Forward/Complete ${workerId}`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found. Please refresh.`);
+          if (app.status !== 'In Progress') {
+            throw new Error('Please click "▶ Start" first before forwarding or completing.');
+          }
+
+          const stCode = app.current_stage;
+          if (!app.logs) app.logs = {};
+          if (!app.logs[stCode]) app.logs[stCode] = {};
+
+          if (!app.logs[stCode].started_at) {
+            app.logs[stCode].started_at = app.logs[stCode].queued_at || endIso;
+            app.logs[stCode].wait_mins = 0;
+          }
+          app.logs[stCode].completed_at = endIso;
+          app.logs[stCode].process_mins = calcMins(app.logs[stCode].started_at, endIso);
+          app.logs[stCode].by = getOperatorRole();
+
+          const stIdx = STAGES.findIndex(s => s.code === stCode);
+          const isLastStage = stCode === 'CLIMS_CISF' || stIdx === STAGES.length - 1;
+
+          if (isLastStage) {
+            app.current_stage = 'COMPLETED';
+            app.status = 'Issued';
+            app.issued_at = endIso;
+          } else {
+            const nextStage = STAGES[stIdx + 1].code;
+            app.current_stage = nextStage;
+            app.status = 'Waiting';
+            if (!app.logs[nextStage]) app.logs[nextStage] = {};
+            app.logs[nextStage].queued_at = endIso;
+          }
+        });
         renderCurrentView();
       } catch (e) {
         alert(e.message);
       }
     }
 
-    // Station Action 3: Reject (Available at Steps 2..12)
+    // Station Action 3: Reject (Available at Steps 2..14)
     async function rejectApplication(workerId) {
-      const idx = allApplications.findIndex(a => a.worker_id === workerId);
-      if (idx === -1) return;
+      const localApp = allApplications.find(a => a.worker_id === workerId);
+      if (!localApp) return;
+      const stLabelPreview = STAGE_MAP[localApp.current_stage]?.label || localApp.current_stage;
 
-      const app = allApplications[idx];
-      const stCode = app.current_stage;
-      const stLabel = STAGE_MAP[stCode] ? STAGE_MAP[stCode].label : stCode;
-
-      const reason = prompt(`Rejecting ${workerId} (${app.name}) at:\n${stLabel}\n\nEnter Rejection Reason (e.g., High BP, Blood Parameter Unfit, ECG/X-Ray Issue, Eye/Vertigo Fail, Missing CLIMS Doc, EIC/HR/CISF Hold):`);
+      const reason = prompt(`Rejecting ${workerId} (${localApp.name}) at:\n${stLabelPreview}\n\nEnter Rejection Reason (e.g., High BP, Blood Parameter Unfit, ECG/X-Ray Issue, Eye/Vertigo Fail, Missing CLIMS Doc, EIC/HR/CISF Hold):`);
       if (reason === null) return;
       const cleanReason = reason.trim() || 'Rejected without remarks';
-
-      if (!app.logs) app.logs = {};
-      if (!app.logs[stCode]) app.logs[stCode] = { queued_at: app.created_at || nowISO() };
-
       const endIso = nowISO();
-      if (app.logs[stCode].started_at) {
-        app.logs[stCode].process_mins = calcMins(app.logs[stCode].started_at, endIso);
-      } else {
-        app.logs[stCode].wait_mins = calcMins(app.logs[stCode].queued_at, endIso);
-      }
-      app.logs[stCode].completed_at = endIso;
-      app.logs[stCode].rejected = true;
-      app.logs[stCode].reject_reason = cleanReason;
-
-      app.status = 'Rejected';
-      app.current_stage = 'REJECTED';
-      app.rejected_stage_code = stCode;
-      app.rejected_by = stLabel;
-      app.rejection_reason = cleanReason;
-      app.rejected_at = endIso;
 
       try {
-        await pushApplicationsToGitHub(`REJECTED ${workerId} at ${stCode} (${cleanReason})`);
+        await mutateAndPushApplications(`REJECTED ${workerId} (${cleanReason})`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found. Please refresh.`);
+
+          const stCode = app.current_stage;
+          const stLabel = STAGE_MAP[stCode] ? STAGE_MAP[stCode].label : stCode;
+
+          if (!app.logs) app.logs = {};
+          if (!app.logs[stCode]) app.logs[stCode] = { queued_at: app.created_at || endIso };
+
+          if (app.logs[stCode].started_at) {
+            app.logs[stCode].process_mins = calcMins(app.logs[stCode].started_at, endIso);
+          } else {
+            app.logs[stCode].wait_mins = calcMins(app.logs[stCode].queued_at, endIso);
+          }
+          app.logs[stCode].completed_at = endIso;
+          app.logs[stCode].rejected = true;
+          app.logs[stCode].reject_reason = cleanReason;
+          app.logs[stCode].by = getOperatorRole();
+
+          app.status = 'Rejected';
+          app.current_stage = 'REJECTED';
+          app.rejected_stage_code = stCode;
+          app.rejected_by = stLabel;
+          app.rejection_reason = cleanReason;
+          app.rejected_at = endIso;
+        });
+        renderCurrentView();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    // Admin Action: Re-Open an accidentally rejected token back to the stage where it was rejected
+    async function reopenApplication(workerId) {
+      if (!isAdmin()) return alert('Only Admin role can re-open rejected tokens.');
+      if (!confirm(`Re-open rejected token ${workerId} and send it back to the station where it was rejected?`)) return;
+      const reopenIso = nowISO();
+
+      try {
+        await mutateAndPushApplications(`ADMIN RE-OPEN ${workerId}`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found.`);
+          const restoreStage = app.rejected_stage_code && STAGE_MAP[app.rejected_stage_code] ? app.rejected_stage_code : 'SAFETY_IND';
+
+          if (!app.logs) app.logs = {};
+          app.logs[restoreStage] = { queued_at: reopenIso, started_at: '', completed_at: '', wait_mins: '', process_mins: '' };
+
+          app.current_stage = restoreStage;
+          app.status = 'Waiting';
+          delete app.rejected_stage_code;
+          delete app.rejected_by;
+          delete app.rejection_reason;
+          delete app.rejected_at;
+        });
         renderCurrentView();
       } catch (e) {
         alert(e.message);
@@ -1157,21 +1236,26 @@
 
     function renderList() {
       const exactStage = document.getElementById('exactStageFilter').value;
+      const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
 
       const filtered = allApplications.filter(item => {
         const isCompleted = item.current_stage === 'COMPLETED' || item.status === 'Issued';
         const isRejected = item.status === 'Rejected' || item.current_stage === 'REJECTED';
 
-        if (currentTab === 'Issued') return isCompleted;
-        if (currentTab === 'Rejected') return isRejected;
-
-        if (currentTab !== 'ALL') {
+        if (currentTab === 'Issued' && !isCompleted) return false;
+        else if (currentTab === 'Rejected' && !isRejected) return false;
+        else if (currentTab !== 'ALL' && currentTab !== 'Issued' && currentTab !== 'Rejected') {
           if (isCompleted || isRejected) return false;
           const stObj = STAGE_MAP[item.current_stage];
           if (!stObj || stObj.group !== currentTab) return false;
         }
 
         if (exactStage !== 'ALL' && item.current_stage !== exactStage) return false;
+
+        if (searchQuery) {
+          const haystack = `${item.worker_id || ''} ${item.name || ''} ${item.contractor || ''} ${item.eic_dept || ''}`.toLowerCase();
+          if (!haystack.includes(searchQuery)) return false;
+        }
         return true;
       });
 
@@ -1183,7 +1267,7 @@
 
       const listEl = document.getElementById('appList');
       if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="app-card"><p>No tokens in this view right now.</p></div>';
+        listEl.innerHTML = '<div class="app-card"><p>No tokens match this filter right now.</p></div>';
         return;
       }
 
@@ -1192,14 +1276,14 @@
         const isCompleted = app.current_stage === 'COMPLETED' || app.status === 'Issued';
         const isStarted = app.status === 'In Progress';
         const statusClass = (app.status || 'Waiting').replace(/\s+/g, '-');
-        const eicBadge = app.eic_dept ? `<span class="eic-tag">${app.eic_dept}</span>` : '';
+        const eicBadge = app.eic_dept ? `<span class="eic-tag">${escapeHtml(app.eic_dept)}</span>` : '';
+        const safeId = escapeHtml(app.worker_id);
 
         const currentStageObj = STAGE_MAP[app.current_stage];
         const currentStageLabel = isCompleted
           ? 'COMPLETED — Gatepass Issued'
           : (isRejected ? `REJECTED at ${app.rejected_by || 'Station'}` : (currentStageObj ? currentStageObj.label : app.current_stage));
 
-        // 13 Processing Stations Audit Grid (Steps 2..12)
         const timelineHtml = ACTIVE_STAGES.map(st => {
           const log = (app.logs && app.logs[st.code]) || {};
           let boxClass = 'step-box';
@@ -1209,7 +1293,7 @@
             statusLabel = '✕ Rejected';
           } else if (log.completed_at) {
             boxClass += ' done';
-            statusLabel = `✓ ${log.process_mins !== '' ? log.process_mins + 'm' : 'Done'}`;
+            statusLabel = `✓ ${log.process_mins !== '' && log.process_mins !== undefined ? log.process_mins + 'm' : 'Done'}`;
           } else if (app.current_stage === st.code && !isRejected && !isCompleted) {
             boxClass += ' active';
             statusLabel = log.started_at ? 'In Progress' : 'Waiting';
@@ -1217,14 +1301,13 @@
 
           return `
             <div class="${boxClass}">
-              <div class="step-title"><span>${st.short}</span><span>${statusLabel}</span></div>
+              <div class="step-title"><span>${escapeHtml(st.short)}</span><span>${statusLabel}</span></div>
               <div>In: ${fmtTime(log.queued_at)} | Start: ${fmtTime(log.started_at)}</div>
               <div>End: ${fmtTime(log.completed_at)} ${log.wait_mins !== '' && log.wait_mins !== undefined ? `(W:${log.wait_mins}m)` : ''}</div>
             </div>
           `;
         }).join('');
 
-        // Buttons: Start -> unlocks Forward (Steps 2..11) or Complete (Step 12 CISF) + Reject
         let actionButtons = '';
         if (!isCompleted && !isRejected) {
           const isCISF = app.current_stage === 'CLIMS_CISF';
@@ -1232,32 +1315,38 @@
           const nextBtnTitle = isStarted ? '' : 'Click Start first to unlock';
 
           actionButtons += `
-            <button class="btn btn-sm btn-start" ${isStarted ? 'disabled' : ''} onclick="startActivity('${app.worker_id}')">
+            <button class="btn btn-sm btn-start" ${isStarted ? 'disabled' : ''} data-id="${safeId}" onclick="startActivity(this.dataset.id)">
               ${isStarted ? '▶ In Progress' : '▶ Start'}
             </button>
-            <button class="btn btn-sm btn-success" ${!isStarted ? 'disabled' : ''} title="${nextBtnTitle}" onclick="forwardOrComplete('${app.worker_id}')">
+            <button class="btn btn-sm btn-success" ${!isStarted ? 'disabled' : ''} title="${nextBtnTitle}" data-id="${safeId}" onclick="forwardOrComplete(this.dataset.id)">
               ${nextBtnLabel}
             </button>
-            <button class="btn btn-sm btn-reject" onclick="rejectApplication('${app.worker_id}')">
+            <button class="btn btn-sm btn-reject" data-id="${safeId}" onclick="rejectApplication(this.dataset.id)">
               ✕ Reject
+            </button>
+          `;
+        } else if (isRejected && isAdmin()) {
+          actionButtons += `
+            <button class="btn btn-sm btn-warn" data-id="${safeId}" onclick="reopenApplication(this.dataset.id)">
+              ↺ Re-Open
             </button>
           `;
         }
 
         const rejectBanner = isRejected
-          ? `<div class="rej-banner">✕ Rejected at <strong>${app.rejected_by || 'Station'}</strong> (${fmtTime(app.rejected_at)}) &mdash; Reason: ${app.rejection_reason || 'Not specified'}</div>`
+          ? `<div class="rej-banner">✕ Rejected at <strong>${escapeHtml(app.rejected_by || 'Station')}</strong> (${fmtTime(app.rejected_at)}) &mdash; Reason: ${escapeHtml(app.rejection_reason || 'Not specified')}</div>`
           : '';
 
         return `
           <div class="app-card ${isRejected ? 'rejected-card' : ''}">
             <div class="card-top">
               <div class="app-info">
-                <h3><span class="dept-tag">${isCompleted ? 'COMPLETED' : (isRejected ? 'REJECTED' : (currentStageObj ? currentStageObj.short : app.current_stage))}</span>${eicBadge} ${app.worker_id} &mdash; ${app.name}</h3>
-                <p><strong>Active Station:</strong> ${currentStageLabel}</p>
-                <p><strong>Agency:</strong> ${app.contractor} &bull; <strong>Token Created:</strong> ${fmtTime(app.created_at)} &bull; <strong>Slot:</strong> ${app.slot_time || '-'}</p>
+                <h3><span class="dept-tag">${escapeHtml(isCompleted ? 'COMPLETED' : (isRejected ? 'REJECTED' : (currentStageObj ? currentStageObj.short : app.current_stage)))}</span>${eicBadge} ${safeId} &mdash; ${escapeHtml(app.name)}</h3>
+                <p><strong>Active Station:</strong> ${escapeHtml(currentStageLabel)}</p>
+                <p><strong>Agency:</strong> ${escapeHtml(app.contractor)} &bull; <strong>Token Created:</strong> ${fmtTime(app.created_at)} &bull; <strong>Slot:</strong> ${escapeHtml(app.slot_time || '-')}</p>
               </div>
               <div class="actions-col">
-                <span class="badge ${statusClass}">${isCompleted ? 'Completed' : (app.status || 'Waiting')}</span>
+                <span class="badge ${statusClass}">${isCompleted ? 'Completed' : escapeHtml(app.status || 'Waiting')}</span>
                 ${actionButtons}
               </div>
             </div>
@@ -1278,14 +1367,14 @@
     }
 
     function renderCEOAnalytics() {
-      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayKey = getDateKey();
       const nowMs = Date.now();
 
       const allEicCodes = ['ALL', ...Object.keys(masterData)];
       document.getElementById('eicDrillPills').innerHTML = allEicCodes.map(code => {
         const label = code === 'ALL' ? 'All EIC Depts' : code;
         const activeCls = selectedCeoEic === code ? 'active' : '';
-        return `<button class="drill-pill ${activeCls}" onclick="setCeoEicFilter('${code}')">${label}</button>`;
+        return `<button class="drill-pill ${activeCls}" data-eic="${escapeHtml(code)}" onclick="setCeoEicFilter(this.dataset.eic)">${escapeHtml(label)}</button>`;
       }).join('');
 
       document.getElementById('drillSubtitle').innerText = selectedCeoEic === 'ALL'
@@ -1309,7 +1398,7 @@
           elapsedMins = Math.max(0, (nowMs - new Date(a.created_at).getTime()) / 60000);
         }
 
-        let peakStageLabel = isCompleted ? '12. CISF Officer CLIMS' : (isRejected ? (a.rejected_by || 'Rejected') : (STAGE_MAP[a.current_stage]?.short || a.current_stage));
+        let peakStageLabel = isCompleted ? 'Step-14 (12) CISF CLIMS' : (isRejected ? (a.rejected_by || 'Rejected') : (STAGE_MAP[a.current_stage]?.short || a.current_stage));
         let peakMins = 0;
         let peakSplit = '-';
 
@@ -1336,7 +1425,6 @@
       const allMetrics = buildMetrics(allApplications);
       const scopedMetrics = buildMetrics(scopedApps);
 
-      // 1. Top KPI Cards
       const completedApps = scopedApps.filter(a => a.current_stage === 'COMPLETED' || a.status === 'Issued');
       const rejectedApps = scopedApps.filter(a => a.status === 'Rejected' || a.current_stage === 'REJECTED');
       const todayIssued = completedApps.filter(a => getDateKey(a.issued_at || a.created_at) === todayKey).length;
@@ -1383,7 +1471,6 @@
       document.getElementById('ceoWipCount').innerText = wipApps.length;
       document.getElementById('ceoSlaBreach').innerText = `${agingCount} Aging > 2 hrs`;
 
-      // 2. EIC Department Cross-Comparison Table
       const eicCodes = [...new Set([...Object.keys(masterData), ...allMetrics.map(m => m.eicWing)])];
       document.getElementById('eicDeptSummaryBody').innerHTML = eicCodes.map(code => {
         const subset = allMetrics.filter(m => m.eicWing === code);
@@ -1397,11 +1484,11 @@
         const maxT = nonRejSubset.length > 0 ? Math.max(...nonRejSubset.map(m => m.elapsedMins)) : 0;
         const conv = total > 0 ? Math.round((issued / total) * 100) : 0;
         const agCount = (masterData[code] || []).length;
-        const isHighlighted = selectedCeoEic === code ? 'style="background:#eff6ff; font-weight:600;"' : '';
+        const isHighlighted = selectedCeoEic === code ? 'style="background:#eff6ff; font-weight:600; cursor:pointer;"' : 'style="cursor:pointer;"';
 
         return `
-          <tr ${isHighlighted} style="cursor:pointer;" onclick="setCeoEicFilter('${code}')">
-            <td><span class="eic-tag">${code}</span></td>
+          <tr ${isHighlighted} data-eic="${escapeHtml(code)}" onclick="setCeoEicFilter(this.dataset.eic)">
+            <td><span class="eic-tag">${escapeHtml(code)}</span></td>
             <td>${agCount} agencies</td>
             <td><strong>${total}</strong></td>
             <td>${issued}</td>
@@ -1414,7 +1501,6 @@
         `;
       }).join('');
 
-      // 3. Station-Wise Rejection Breakdown & Recent Rejection Audit Log
       const stageRejCounts = ACTIVE_STAGES.map(st => {
         const cnt = rejectedApps.filter(a => a.rejected_stage_code === st.code).length;
         return { short: st.short, count: cnt };
@@ -1429,7 +1515,7 @@
             return `
               <div class="bar-row">
                 <div class="bar-label">
-                  <span>${r.short}</span>
+                  <span>${escapeHtml(r.short)}</span>
                   <span><strong>${r.count}</strong> rejected (${sharePct}%)</span>
                 </div>
                 <div class="bar-track">
@@ -1445,16 +1531,15 @@
       } else {
         rejBody.innerHTML = rejectedApps.slice(0, 10).map(a => `
           <tr>
-            <td><strong>${a.worker_id}</strong></td>
-            <td>${a.name}</td>
-            <td>${a.contractor}</td>
-            <td><span class="pill-alert">${STAGE_MAP[a.rejected_stage_code]?.short || a.rejected_by || '-'}</span></td>
-            <td>${a.rejection_reason || '-'} <span style="color:var(--muted); font-size:0.74rem;">(${fmtTime(a.rejected_at)})</span></td>
+            <td><strong>${escapeHtml(a.worker_id)}</strong></td>
+            <td>${escapeHtml(a.name)}</td>
+            <td>${escapeHtml(a.contractor)}</td>
+            <td><span class="pill-alert">${escapeHtml(STAGE_MAP[a.rejected_stage_code]?.short || a.rejected_by || '-')}</span></td>
+            <td>${escapeHtml(a.rejection_reason || '-')} <span style="color:var(--muted); font-size:0.74rem;">(${fmtTime(a.rejected_at)})</span></td>
           </tr>
         `).join('');
       }
 
-      // 4. CEO Outlier Watchlist Table
       const outlierBody = document.getElementById('outlierTableBody');
       if (outlierRows.length === 0) {
         outlierBody.innerHTML = '<tr><td colspan="8"><span class="pill-ok">No extreme processing outliers detected in selected EIC view.</span></td></tr>';
@@ -1466,12 +1551,12 @@
             : `<span class="pill-warn">Live SLA Aging (&gt;2 hrs)</span>`;
           return `
             <tr>
-              <td><strong>${t.app.worker_id}</strong></td>
-              <td>${t.app.name}</td>
-              <td><span class="eic-tag">${t.eicWing}</span></td>
-              <td>${t.app.contractor}</td>
-              <td><span class="dept-tag">${t.peakStageLabel}</span></td>
-              <td>${t.peakSplit}</td>
+              <td><strong>${escapeHtml(t.app.worker_id)}</strong></td>
+              <td>${escapeHtml(t.app.name)}</td>
+              <td><span class="eic-tag">${escapeHtml(t.eicWing)}</span></td>
+              <td>${escapeHtml(t.app.contractor)}</td>
+              <td><span class="dept-tag">${escapeHtml(t.peakStageLabel)}</span></td>
+              <td>${escapeHtml(t.peakSplit)}</td>
               <td><strong style="color:var(--danger);">${formatDuration(t.elapsedMins)}</strong></td>
               <td>${flagHtml}</td>
             </tr>
@@ -1479,7 +1564,6 @@
         }).join('');
       }
 
-      // 5. Station-Wise Delay & Peak Breakdown (All 13 Process Stations)
       const stageStats = ACTIVE_STAGES.map(st => {
         let waitSum = 0, waitN = 0, procSum = 0, procN = 0;
         const stageTotals = [];
@@ -1539,7 +1623,7 @@
         return `
           <div class="bar-row">
             <div class="bar-label">
-              <span>${d.short} <span style="color:var(--muted); font-weight:400;">(${d.pendingNow} q)</span> ${outlierTag}</span>
+              <span>${escapeHtml(d.short)} <span style="color:var(--muted); font-weight:400;">(${d.pendingNow} q)</span> ${outlierTag}</span>
               <span>Avg: ${Math.round(d.totalAvg)}m (W:${Math.round(d.avgWait)}m/P:${Math.round(d.avgProc)}m) | <strong>Max: ${formatDuration(d.maxTime)}</strong></span>
             </div>
             <div class="bar-track">
@@ -1550,7 +1634,6 @@
         `;
       }).join('');
 
-      // 6. Daily Gatepass Trend
       const dayMap = {};
       scopedApps.forEach(a => {
         const arrDay = getDateKey(a.created_at);
@@ -1586,7 +1669,6 @@
             `;
           }).join('');
 
-      // 7. Agency / Contractor Performance Table
       const agencyMap = {};
       scopedMetrics.forEach(tm => {
         const a = tm.app;
@@ -1615,10 +1697,10 @@
             const maxT = st.maxMins > 0 ? formatDuration(st.maxMins) : '-';
             const conv = Math.round((st.issued / st.total) * 100);
             const maxClass = st.maxMins > cycleStats.upperFence ? 'style="color:var(--danger); font-weight:700;"' : '';
-            const deptBadges = [...st.depts].map(d => `<span class="eic-tag">${d}</span>`).join('');
+            const deptBadges = [...st.depts].map(d => `<span class="eic-tag">${escapeHtml(d)}</span>`).join('');
             return `
               <tr>
-                <td><strong>${name}</strong></td>
+                <td><strong>${escapeHtml(name)}</strong></td>
                 <td>${deptBadges}</td>
                 <td>${st.total}</td>
                 <td>${st.issued}</td>
@@ -1632,34 +1714,46 @@
           }).join('');
     }
 
+    function csvCell(val) {
+      return `"${String(val ?? '').replace(/"/g, '""')}"`;
+    }
+
     function exportCSV() {
       const baseHeaders = ['Token_ID', 'Worker_Name', 'EIC_Dept', 'Contractor', 'Current_Stage', 'Status', 'Rejected_At', 'Rejection_Reason', 'Token_Created_Time'];
       const stageHeaders = [];
       ACTIVE_STAGES.forEach(s => {
-        stageHeaders.push(`${s.code}_Queued`, `${s.code}_Start`, `${s.code}_End`, `${s.code}_Wait_Min`, `${s.code}_Process_Min`);
+        stageHeaders.push(`${s.code}_Queued`, `${s.code}_Start`, `${s.code}_End`, `${s.code}_Wait_Min`, `${s.code}_Process_Min`, `${s.code}_By`);
       });
 
       const rows = allApplications.map(app => {
         const l = app.logs || {};
         const cols = [
-          app.worker_id, `"${app.name}"`, resolveEicDept(app), `"${app.contractor}"`, app.current_stage, app.status,
-          app.rejected_stage_code || '', `"${(app.rejection_reason || '').replace(/"/g, '""')}"`, fmtTime(app.created_at)
+          csvCell(app.worker_id), csvCell(app.name), csvCell(resolveEicDept(app)),
+          csvCell(app.contractor), csvCell(app.current_stage), csvCell(app.status),
+          csvCell(app.rejected_stage_code || ''), csvCell(app.rejection_reason || ''),
+          csvCell(fmtTime(app.created_at))
         ];
         ACTIVE_STAGES.forEach(s => {
           const lg = l[s.code] || {};
-          cols.push(fmtTime(lg.queued_at), fmtTime(lg.started_at), fmtTime(lg.completed_at), lg.wait_mins ?? '', lg.process_mins ?? '');
+          cols.push(
+            csvCell(fmtTime(lg.queued_at)), csvCell(fmtTime(lg.started_at)),
+            csvCell(fmtTime(lg.completed_at)), csvCell(lg.wait_mins ?? ''),
+            csvCell(lg.process_mins ?? ''), csvCell(lg.by || '')
+          );
         });
         return cols.join(',');
       });
 
-      const csvContent = 'data:text/csv;charset=utf-8,' + [[...baseHeaders, ...stageHeaders].join(','), ...rows].join('\n');
-      const encodedUri = encodeURI(csvContent);
+      const csvString = [[...baseHeaders, ...stageHeaders].join(','), ...rows].join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.setAttribute('href', encodedUri);
-      link.setAttribute('download', `PVUNL_Gatepass_13Station_Log_${new Date().toISOString().slice(0,10)}.csv`);
+      link.href = url;
+      link.setAttribute('download', `PVUNL_Gatepass_14Station_Log_${getDateKey()}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      URL.revokeObjectURL(url);
     }
 
     loadAllData();
