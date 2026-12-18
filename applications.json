@@ -1,6 +1,117 @@
 {
-  "last_updated": "17 Dec 2026, 3:34 pm",
+  "last_updated": "18 Dec 2026, 10:19 am",
   "applications": [
+    {
+      "worker_id": "GP-1011",
+      "name": "4747",
+      "eic_dept": "CIE",
+      "contractor": "BHEL C&I",
+      "current_stage": "SAFETY_IND",
+      "status": "Waiting",
+      "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
+      "created_at": "2026-12-18T04:49:04.728Z",
+      "logs": {
+        "ENTRY": {
+          "queued_at": "2026-12-18T04:49:04.728Z",
+          "started_at": "2026-12-18T04:49:04.728Z",
+          "completed_at": "2026-12-18T04:49:04.728Z",
+          "wait_mins": 0,
+          "process_mins": 0,
+          "by": "Admin"
+        },
+        "SAFETY_IND": {
+          "queued_at": "2026-12-18T04:49:04.728Z",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "MED_A": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "MED_B": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "MED_C": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "MED_D": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "MED_E": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "MED_F": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "CLIMS_AG": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "CLIMS_EIC": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "CLIMS_MED": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "CLIMS_SAF": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "CLIMS_HR": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        },
+        "CLIMS_CISF": {
+          "queued_at": "",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
+        }
+      }
+    },
     {
       "worker_id": "GP-1010",
       "name": "MS2",
