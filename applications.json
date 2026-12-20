@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_ECG",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "10:00 AM - 12:00 PM (Batch 1)",
       "created_at": "2026-12-20T04:30:00.000Z",
       "is_priority": false,
@@ -46,10 +46,11 @@
         },
         "MED_ECG": {
           "queued_at": "2026-12-20T17:32:19.083Z",
-          "started_at": "",
+          "started_at": "2026-12-20T17:32:25.022Z",
           "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "wait_mins": 0.1,
+          "process_mins": "",
+          "by": "ADMIN"
         },
         "MED_XRAY": {
           "queued_at": "",
