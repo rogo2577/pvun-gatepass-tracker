@@ -241,7 +241,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_BLOOD",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-18T04:53:20.711Z",
       "logs": {
@@ -354,7 +354,10 @@
           "process_mins": 0.1
         },
         "MED_BLOOD": {
-          "queued_at": "2026-12-20T17:12:36.676Z"
+          "queued_at": "2026-12-20T17:12:36.676Z",
+          "started_at": "2026-12-20T17:12:41.251Z",
+          "wait_mins": 0.1,
+          "by": "ADMIN"
         }
       }
     },
@@ -1219,8 +1222,8 @@
       "name": "Mr Ajay",
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
-      "current_stage": "MED_ECG",
-      "status": "Waiting",
+      "current_stage": "MED_BLOOD",
+      "status": "In Progress",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-14T10:05:27.482Z",
       "logs": {
@@ -1343,12 +1346,7 @@
           "queued_at": "2026-12-20T16:51:46.856Z",
           "started_at": "2026-12-20T16:52:20.657Z",
           "wait_mins": 0.6,
-          "by": "ADMIN",
-          "completed_at": "2026-12-20T17:12:39.795Z",
-          "process_mins": 20.3
-        },
-        "MED_ECG": {
-          "queued_at": "2026-12-20T17:12:39.795Z"
+          "by": "ADMIN"
         }
       },
       "issued_at": "2026-12-14T10:08:13.755Z",
