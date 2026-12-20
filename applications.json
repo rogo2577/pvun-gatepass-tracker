@@ -1,5 +1,5 @@
 {
-  "last_updated": "20 Dec 2026, 10:27 pm",
+  "last_updated": "20 Dec 2026, 10:42 pm",
   "applications": [
     {
       "worker_id": "GP-1015",
@@ -1477,7 +1477,7 @@
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
       "current_stage": "MED_ECG",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-14T06:12:38.094Z",
       "logs": {
@@ -1605,7 +1605,10 @@
           "process_mins": 0.1
         },
         "MED_ECG": {
-          "queued_at": "2026-12-20T16:52:24.366Z"
+          "queued_at": "2026-12-20T16:52:24.366Z",
+          "started_at": "2026-12-20T17:12:24.435Z",
+          "wait_mins": 20,
+          "by": "ADMIN"
         }
       },
       "issued_at": "2026-12-14T06:23:50.786Z"
