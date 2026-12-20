@@ -860,8 +860,8 @@
       "name": "Miss Kanishka Sample 1",
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
-      "current_stage": "DOC_SIGN",
-      "status": "In Progress",
+      "current_stage": "READY",
+      "status": "Ready",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T04:57:45.818Z",
       "logs": {
@@ -1020,7 +1020,9 @@
           "queued_at": "2026-12-20T16:54:02.665Z",
           "started_at": "2026-12-20T16:54:07.417Z",
           "wait_mins": 0.1,
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "completed_at": "2026-12-20T16:54:21.504Z",
+          "process_mins": 0.2
         }
       },
       "skip_count": 1,
@@ -1028,7 +1030,10 @@
       "is_priority": true,
       "priority_reason": "urgent",
       "priority_at": "2026-12-20T16:53:23.952Z",
-      "priority_by": "ADMIN"
+      "priority_by": "ADMIN",
+      "doctor_opinion": "CONDITIONALLY FIT",
+      "doctor_remarks": "EYE",
+      "signed_at": "2026-12-20T16:54:21.504Z"
     },
     {
       "worker_id": "GP-1006",
