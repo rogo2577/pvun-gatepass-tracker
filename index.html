@@ -70,7 +70,11 @@
     .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
     .btn-reject { background: var(--danger); color: #fff; }
     .btn-call { background: #2563eb; color: #fff; }
-    .btn-skip { background: #475569; color: #fff; }
+    /* Skip is intentionally distinct (outlined dashed amber/red) and separated from Call/Next */
+    .btn-skip {
+      background: #fff; color: #c2410c; border: 1px dashed #f97316;
+    }
+    .btn-skip:hover { background: #fff7ed; }
     .btn-flag { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
     .btn-prio { background: #fffbeb; color: #b45309; border: 1px solid #f59e0b; }
     .btn-warn { background: var(--warn); color: #fff; }
@@ -133,7 +137,7 @@
     .skipped-strip.show { display: flex; }
     .skipped-chip {
       background: #ffedd5; color: #9a3412; border: 1px solid #fb923c;
-      padding: 3px 9px; border-radius: 14px; font-weight: 700; cursor: pointer; font-size: 0.78rem;
+      padding: 4px 10px; border-radius: 14px; font-weight: 700; cursor: pointer; font-size: 0.78rem;
     }
     .skipped-chip:hover { background: #fed7aa; }
 
@@ -163,7 +167,12 @@
     }
     .app-info h3 { margin: 0 0 4px 0; font-size: 1rem; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
     .app-info p { margin: 2px 0; font-size: 0.84rem; color: var(--muted); }
-    .actions-col { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .actions-col { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .primary-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .secondary-actions {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-left: 6px; padding-left: 10px; border-left: 1px dashed #cbd5e1;
+    }
 
     .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.74rem; font-weight: 700; }
     .Waiting { background: #fef3c7; color: #92400e; }
@@ -373,18 +382,18 @@
 
     <!-- Navigation Tabs -->
     <div class="tabs">
-      <button class="tab-btn active" onclick="filterView('ALL', this)">All Tokens</button>
-      <button class="tab-btn" onclick="filterView('MED_VITALS', this)">Step-2: Wt/Ht/BP</button>
-      <button class="tab-btn" onclick="filterView('MED_BLOOD', this)">Step-3: Blood Test</button>
-      <button class="tab-btn" onclick="filterView('MED_ECG', this)">Step-4: ECG</button>
-      <button class="tab-btn" onclick="filterView('MED_XRAY', this)">Step-5: X-Ray</button>
-      <button class="tab-btn" onclick="filterView('MED_EYE', this)">Step-6: Eye Test</button>
-      <button class="tab-btn" onclick="filterView('MED_VERTIGO', this)">Step-7: Vertigo</button>
-      <button class="tab-btn" onclick="filterView('DOC_SIGN', this)">Step-8: Doctor Sign</button>
-      <button class="tab-btn" onclick="filterView('READY', this)">✓ Ready for Upload</button>
-      <button class="tab-btn rej-tab" onclick="filterView('REJECTED', this)">✕ Unfit / Hold (Step-8)</button>
-      <button class="tab-btn ceo-tab" onclick="filterView('CEO_ANALYTICS', this)">📊 CMO / HR Analytics</button>
-      <button class="tab-btn master-tab" onclick="filterView('MASTER_DATA', this)">⚙️ EIC &amp; Agency Master</button>
+      <button class="tab-btn active" data-tab="ALL" onclick="filterView('ALL', this)">All Tokens</button>
+      <button class="tab-btn" data-tab="MED_VITALS" onclick="filterView('MED_VITALS', this)">Step-2: Wt/Ht/BP</button>
+      <button class="tab-btn" data-tab="MED_BLOOD" onclick="filterView('MED_BLOOD', this)">Step-3: Blood Test</button>
+      <button class="tab-btn" data-tab="MED_ECG" onclick="filterView('MED_ECG', this)">Step-4: ECG</button>
+      <button class="tab-btn" data-tab="MED_XRAY" onclick="filterView('MED_XRAY', this)">Step-5: X-Ray</button>
+      <button class="tab-btn" data-tab="MED_EYE" onclick="filterView('MED_EYE', this)">Step-6: Eye Test</button>
+      <button class="tab-btn" data-tab="MED_VERTIGO" onclick="filterView('MED_VERTIGO', this)">Step-7: Vertigo</button>
+      <button class="tab-btn" data-tab="DOC_SIGN" onclick="filterView('DOC_SIGN', this)">Step-8: Doctor Sign</button>
+      <button class="tab-btn" data-tab="READY" onclick="filterView('READY', this)">✓ Ready for Upload</button>
+      <button class="tab-btn rej-tab" data-tab="REJECTED" onclick="filterView('REJECTED', this)">✕ Unfit / Hold (Step-8)</button>
+      <button class="tab-btn ceo-tab" data-tab="CEO_ANALYTICS" onclick="filterView('CEO_ANALYTICS', this)">📊 CMO / HR Analytics</button>
+      <button class="tab-btn master-tab" data-tab="MASTER_DATA" onclick="filterView('MASTER_DATA', this)">⚙️ EIC &amp; Agency Master</button>
     </div>
 
     <!-- VIEW 1: Operational Queue View -->
@@ -392,12 +401,12 @@
       <div class="subfilter-bar">
         <input type="search" id="searchInput" placeholder="Scan or Search S.NO. (GP-1001), Name, or Agency..." oninput="renderList()" />
         <button class="btn btn-sm btn-light" style="border:1px solid var(--border);" onclick="clearSearchAndRefresh()">✕ Show All</button>
-        <span style="font-size:0.78rem; color:var(--muted);"><strong>Paper Form:</strong> Clinical readings &bull; <strong>Screen:</strong> ★ Priority, <strong>Call</strong>, <strong>Next</strong>, <strong>Skip</strong> &amp; <strong>🚩 Flag for Doctor</strong></span>
+        <span style="font-size:0.78rem; color:var(--muted);"><strong>Normal Flow:</strong> Call &rarr; Next &bull; <strong>Exceptions (Right):</strong> Skip (No-Show), Flag, Prioritize</span>
       </div>
 
-      <!-- Skipped / Absent Workers Strip -->
+      <!-- Skipped / Absent Workers Strip (Station-Locked Recall) -->
       <div class="skipped-strip" id="skippedStrip">
-        <strong style="color:#9a3412;">Skipped / Absent (Click to Recall):</strong>
+        <strong style="color:#9a3412;">Skipped / Absent (Click to Recall at Exact Station):</strong>
         <div id="skippedChips" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
       </div>
 
@@ -635,6 +644,7 @@
     ];
 
     const ACTIVE_STAGES = STAGES.filter(s => s.code !== 'ENTRY');
+    const PRE_DOCTOR_STAGES = ['MED_VITALS', 'MED_BLOOD', 'MED_ECG', 'MED_XRAY', 'MED_EYE', 'MED_VERTIGO'];
     const STAGE_MAP = Object.fromEntries(STAGES.map(s => [s.code, s]));
 
     const DAILY_TARGET = 80;
@@ -1061,7 +1071,7 @@
       finally { btn.disabled = false; }
     }
 
-    // Call Token (clears search filter so all tokens stay visible after proceeding)
+    // Call Token
     async function callToken(workerId) {
       const callIso = nowISO();
       try {
@@ -1083,8 +1093,13 @@
       } catch (e) { alert(e.message); }
     }
 
-    // Skip Token (No-show / Absent)
+    // Skip Token (No-show / Absent) — separated + confirmation prompt to prevent accidental clicks
     async function skipToken(workerId) {
+      const localApp = allApplications.find(a => a.worker_id === workerId);
+      const label = localApp ? `${workerId} (${localApp.name})` : workerId;
+      if (!confirm(`Mark ${label} as ABSENT / SKIP?\n\nThey will stay locked at this station and appear in the orange Skipped Recall strip.`)) {
+        return;
+      }
       const skipIso = nowISO();
       try {
         await mutateAndPushApplications(`Skipped ${workerId} (No response)`, (latestApps) => {
@@ -1178,11 +1193,21 @@
       } catch (e) { alert(e.message); }
     }
 
-    // Step-8 Doctor Final Opinion (Matches exact 4 checkboxes on Page 2 of NTPC CLIMS Form)
+    // Step-8 Doctor Final Opinion — BLOCKS approval if any earlier step (2–7) is incomplete
     async function submitDoctorOpinion(workerId) {
       const sel = document.getElementById(`docOp_${workerId}`);
       const opinion = sel ? sel.value : 'MEDICALLY FIT';
       const isNegative = (opinion === 'UNFIT' || opinion === 'TEMPORARILY UNFIT');
+
+      const localApp = allApplications.find(a => a.worker_id === workerId);
+      if (localApp) {
+        const missing = PRE_DOCTOR_STAGES.filter(code => !(localApp.logs && localApp.logs[code] && localApp.logs[code].completed_at));
+        if (missing.length > 0) {
+          const names = missing.map(c => STAGE_MAP[c]?.short || c).join(', ');
+          return alert(`Blocked: ${workerId} has not completed: ${names}.\nPlease recall and complete at that station before Doctor Sign.`);
+        }
+      }
+
       let remarks = '';
       if (isNegative || opinion === 'CONDITIONALLY FIT') {
         const input = prompt(`Doctor Opinion: ${opinion} for ${workerId}\nEnter Remarks (required for Unfit / Hold):`);
@@ -1196,6 +1221,12 @@
           const app = latestApps.find(a => a.worker_id === workerId);
           if (!app || app.current_stage !== 'DOC_SIGN') throw new Error('Token is not at Step-8.');
           if (app.status !== 'In Progress') throw new Error('Click "📢 Call" first before recording Doctor Opinion.');
+
+          const missing = PRE_DOCTOR_STAGES.filter(code => !(app.logs && app.logs[code] && app.logs[code].completed_at));
+          if (missing.length > 0) {
+            const names = missing.map(c => STAGE_MAP[c]?.short || c).join(', ');
+            throw new Error(`Incomplete station(s): ${names}. Complete at that station first.`);
+          }
 
           if (!app.logs) app.logs = {};
           if (!app.logs.DOC_SIGN) app.logs.DOC_SIGN = {};
@@ -1246,7 +1277,11 @@
       currentTab = tabKey;
       document.getElementById('searchInput').value = '';
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+      else {
+        const match = document.querySelector(`.tab-btn[data-tab="${tabKey}"]`);
+        if (match) match.classList.add('active');
+      }
       renderCurrentView();
     }
 
@@ -1255,9 +1290,16 @@
       renderCEOAnalytics();
     }
 
-    function quickRecallSkipped(tokenId) {
+    // Station-Locked Recall: Jumps directly to the skipped worker's station tab and isolates them
+    function quickRecallSkipped(tokenId, stageCode) {
+      if (stageCode && STAGE_MAP[stageCode]) {
+        currentTab = stageCode;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        const match = document.querySelector(`.tab-btn[data-tab="${stageCode}"]`);
+        if (match) match.classList.add('active');
+      }
       document.getElementById('searchInput').value = tokenId;
-      renderList();
+      renderCurrentView();
     }
 
     function renderCurrentView() {
@@ -1295,14 +1337,15 @@
         return new Date(a.created_at || 0) - new Date(b.created_at || 0);
       });
 
-      // Populate Skipped Strip for active waiting skipped tokens
+      // Populate Skipped Strip — shows exact station and jumps there on click
       const skippedWaiting = allApplications.filter(a => a.status === 'Waiting' && a.skip_count > 0 && (currentTab === 'ALL' || a.current_stage === currentTab));
       const strip = document.getElementById('skippedStrip');
       if (skippedWaiting.length > 0 && currentTab !== 'READY' && currentTab !== 'REJECTED') {
         strip.classList.add('show');
-        document.getElementById('skippedChips').innerHTML = skippedWaiting.map(s =>
-          `<span class="skipped-chip" onclick="quickRecallSkipped('${escapeHtml(s.worker_id)}')">${escapeHtml(s.worker_id)} (${escapeHtml(s.name)}) ×${s.skip_count}</span>`
-        ).join('');
+        document.getElementById('skippedChips').innerHTML = skippedWaiting.map(s => {
+          const stShort = STAGE_MAP[s.current_stage]?.short || s.current_stage;
+          return `<span class="skipped-chip" onclick="quickRecallSkipped('${escapeHtml(s.worker_id)}', '${escapeHtml(s.current_stage)}')">${escapeHtml(s.worker_id)} (${escapeHtml(s.name)}) @ ${escapeHtml(stShort)} ×${s.skip_count}</span>`;
+        }).join('');
       } else { strip.classList.remove('show'); }
 
       document.getElementById('totalGenCount').innerText = allApplications.length;
@@ -1350,17 +1393,13 @@
           return `<div class="${boxClass}"><div class="step-title"><span>${escapeHtml(st.short)}</span><span>${statusLabel}</span></div><div>In: ${fmtTime(log.queued_at)} | Call: ${fmtTime(log.started_at)}</div><div>Out: ${fmtTime(log.completed_at)} ${log.skip_count ? `(Skip:${log.skip_count})` : ''}</div></div>`;
         }).join('');
 
-        let actionButtons = '';
+        let actionHtml = '';
         if (!isReady && !isRejected) {
-          actionButtons += `<button class="btn btn-sm btn-call" ${isCalled ? 'disabled' : ''} data-id="${safeId}" onclick="callToken(this.dataset.id)">${isCalled ? '📢 Serving' : '📢 Call'}</button>`;
-          if (isCalled) {
-            actionButtons += `<button class="btn btn-sm btn-skip" data-id="${safeId}" onclick="skipToken(this.dataset.id)">⏭ Skip</button>`;
-          }
+          let primaryBtns = `<button class="btn btn-sm btn-call" ${isCalled ? 'disabled' : ''} data-id="${safeId}" onclick="callToken(this.dataset.id)">${isCalled ? '📢 Serving' : '📢 Call'}</button>`;
           if (!isStep8) {
-            actionButtons += `<button class="btn btn-sm btn-success" ${!isCalled ? 'disabled' : ''} data-id="${safeId}" onclick="nextStageAction(this.dataset.id)">Next &rarr;</button>`;
-            actionButtons += `<button class="btn btn-sm btn-flag" data-id="${safeId}" onclick="addDoctorFlag(this.dataset.id)">🚩 Flag</button>`;
+            primaryBtns += `<button class="btn btn-sm btn-success" ${!isCalled ? 'disabled' : ''} data-id="${safeId}" onclick="nextStageAction(this.dataset.id)">Next &rarr;</button>`;
           } else {
-            actionButtons += `
+            primaryBtns += `
               <div class="doc-controls">
                 <select id="docOp_${safeId}">
                   <option value="MEDICALLY FIT">Medically Fit</option>
@@ -1372,11 +1411,21 @@
               </div>
             `;
           }
-          if (!app.is_priority) {
-            actionButtons += `<button class="btn btn-sm btn-prio" data-id="${safeId}" onclick="markPriority(this.dataset.id)">★ Prioritize</button>`;
+
+          let secondaryBtns = '';
+          if (isCalled) {
+            secondaryBtns += `<button class="btn btn-sm btn-skip" title="Worker absent / no response after being called" data-id="${safeId}" onclick="skipToken(this.dataset.id)">⏭ Skip (No-Show)</button>`;
           }
+          if (!isStep8) {
+            secondaryBtns += `<button class="btn btn-sm btn-flag" data-id="${safeId}" onclick="addDoctorFlag(this.dataset.id)">🚩 Flag</button>`;
+          }
+          if (!app.is_priority) {
+            secondaryBtns += `<button class="btn btn-sm btn-prio" data-id="${safeId}" onclick="markPriority(this.dataset.id)">★ Prioritize</button>`;
+          }
+
+          actionHtml = `<div class="primary-actions">${primaryBtns}</div>` + (secondaryBtns ? `<div class="secondary-actions">${secondaryBtns}</div>` : '');
         } else if (isRejected && isAdmin()) {
-          actionButtons += `<button class="btn btn-sm btn-warn" data-id="${safeId}" onclick="reopenApplication(this.dataset.id)">↺ Re-Open</button>`;
+          actionHtml = `<button class="btn btn-sm btn-warn" data-id="${safeId}" onclick="reopenApplication(this.dataset.id)">↺ Re-Open</button>`;
         }
 
         const cardCls = isRejected ? 'rejected-card' : (isCalled ? 'serving-card' : (app.is_priority ? 'priority-card' : ''));
@@ -1396,7 +1445,7 @@
               </div>
               <div class="actions-col">
                 <span class="badge ${statusClass}">${isReady ? 'Ready' : (isCalled ? 'Serving' : escapeHtml(app.status || 'Waiting'))}</span>
-                ${actionButtons}
+                ${actionHtml}
               </div>
             </div>
             ${prioBanner}${flagsBanner}${rejBanner}
@@ -1457,7 +1506,6 @@
       document.getElementById('ceoWipCount').innerText = wipApps.length;
       document.getElementById('ceoSlaBreach').innerText = `${aging} Aging > 2 hrs`;
 
-      // Doctor Opinion cards
       document.getElementById('opFit').innerText = scoped.filter(a => a.doctor_opinion === 'MEDICALLY FIT' || (a.status === 'Ready' && !a.doctor_opinion)).length;
       document.getElementById('opCond').innerText = scoped.filter(a => a.doctor_opinion === 'CONDITIONALLY FIT').length;
       document.getElementById('opTemp').innerText = scoped.filter(a => a.doctor_opinion === 'TEMPORARILY UNFIT').length;
@@ -1465,7 +1513,6 @@
       document.getElementById('opFlagged').innerText = scoped.filter(a => Array.isArray(a.doctor_flags) && a.doctor_flags.length > 0).length;
       document.getElementById('opSkipped').innerText = scoped.reduce((s, a) => s + (a.skip_count || 0), 0);
 
-      // EIC Summary Table
       const eicCodes = [...new Set([...Object.keys(masterData), ...allApplications.map(resolveEicDept)])];
       document.getElementById('eicDeptSummaryBody').innerHTML = eicCodes.map(code => {
         const sub = allApplications.filter(a => resolveEicDept(a) === code);
@@ -1482,7 +1529,6 @@
           <td>${avgOf(durs)}</td><td><span class="${conv >= 70 ? 'pill-ok' : 'pill-warn'}">${conv}%</span></td></tr>`;
       }).join('');
 
-      // Station Delay Bars
       const stageStats = ACTIVE_STAGES.map(st => {
         let wSum = 0, wN = 0, pSum = 0, pN = 0, maxT = 0;
         scoped.forEach(a => {
@@ -1505,18 +1551,15 @@
         <div class="bar-track"><div class="bar-wait" style="width:${Math.round((d.avgW / maxBar) * 100)}%;"></div><div class="bar-proc" style="width:${Math.round((d.avgP / maxBar) * 100)}%;"></div></div></div>
       `).join('');
 
-      // Priority Audit Log
       const prioApps = scoped.filter(a => a.is_priority);
       document.getElementById('priorityLogBody').innerHTML = prioApps.length === 0
         ? '<tr><td colspan="4"><span class="pill-ok">No priority queue-jumps logged.</span></td></tr>'
         : prioApps.slice(0, 10).map(a => `<tr><td><strong>${escapeHtml(a.worker_id)}</strong></td><td>${escapeHtml(resolveEicDept(a))}</td><td>${escapeHtml(a.contractor)}</td><td>${escapeHtml(a.priority_reason || '-')} (${fmtTime(a.priority_at)})</td></tr>`).join('');
 
-      // Rejection / Hold Log
       document.getElementById('rejectionLogBody').innerHTML = rejectedApps.length === 0
         ? '<tr><td colspan="4"><span class="pill-ok">No Unfit / Temporarily Unfit cases logged.</span></td></tr>'
         : rejectedApps.slice(0, 10).map(a => `<tr><td><strong>${escapeHtml(a.worker_id)}</strong></td><td>${escapeHtml(a.name)}</td><td><span class="pill-alert">${escapeHtml(a.doctor_opinion || 'UNFIT')}</span></td><td>${escapeHtml(a.rejection_reason || '-')}</td></tr>`).join('');
 
-      // Daily Throughput
       const dayMap = {};
       scoped.forEach(a => {
         const d = getDateKey(a.created_at);
