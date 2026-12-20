@@ -1113,7 +1113,7 @@
       "eic_dept": "ONM",
       "contractor": "Steag Energy",
       "current_stage": "MED_VITALS",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T04:49:17.925Z",
       "logs": {
@@ -1218,7 +1218,10 @@
           "process_mins": ""
         },
         "MED_VITALS": {
-          "queued_at": "2026-12-20T16:51:45.568Z"
+          "queued_at": "2026-12-20T16:51:45.568Z",
+          "started_at": "2026-12-20T17:12:59.053Z",
+          "wait_mins": 21.2,
+          "by": "ADMIN"
         }
       }
     },
