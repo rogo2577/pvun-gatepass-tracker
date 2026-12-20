@@ -261,7 +261,6 @@
     .pill-alert { background: #fee2e2; color: var(--danger); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
     .pill-warn { background: #fef3c7; color: var(--warn); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
     .pill-ok { background: #dcfce7; color: var(--success); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
-    .outlier-card { border-left: 4px solid var(--danger); }
     .agency-chip {
       display: inline-flex; align-items: center; gap: 6px;
       background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 16px;
@@ -392,6 +391,7 @@
     <div id="queueView">
       <div class="subfilter-bar">
         <input type="search" id="searchInput" placeholder="Scan or Search S.NO. (GP-1001), Name, or Agency..." oninput="renderList()" />
+        <button class="btn btn-sm btn-light" style="border:1px solid var(--border);" onclick="clearSearchAndRefresh()">✕ Show All</button>
         <span style="font-size:0.78rem; color:var(--muted);"><strong>Paper Form:</strong> Clinical readings &bull; <strong>Screen:</strong> ★ Priority, <strong>Call</strong>, <strong>Next</strong>, <strong>Skip</strong> &amp; <strong>🚩 Flag for Doctor</strong></span>
       </div>
 
@@ -1001,6 +1001,11 @@
       return 'Next Day 10:00 AM (Batch 1)';
     }
 
+    function clearSearchAndRefresh() {
+      document.getElementById('searchInput').value = '';
+      renderList();
+    }
+
     // STEP-P1: Generate Token with optional Priority + Mandatory Reason
     async function createWorkerEntry() {
       const name = document.getElementById('wName').value.trim();
@@ -1049,13 +1054,14 @@
         document.getElementById('wPriority').checked = false;
         document.getElementById('wPriorityReason').value = '';
         document.getElementById('wPriorityReason').style.display = 'none';
+        document.getElementById('searchInput').value = '';
         statusEl.innerText = `Token ${createdToken} Created!`;
         renderCurrentView();
       } catch (e) { alert(e.message); statusEl.innerText = ''; }
       finally { btn.disabled = false; }
     }
 
-    // Call Token
+    // Call Token (clears search filter so all tokens stay visible after proceeding)
     async function callToken(workerId) {
       const callIso = nowISO();
       try {
@@ -1072,6 +1078,7 @@
           app.logs[stCode].by = getOperatorRole();
           app.status = 'In Progress';
         });
+        document.getElementById('searchInput').value = '';
         renderCurrentView();
       } catch (e) { alert(e.message); }
     }
@@ -1095,6 +1102,7 @@
           app.skip_count = (app.skip_count || 0) + 1;
           app.last_skipped_at = skipIso;
         });
+        document.getElementById('searchInput').value = '';
         renderCurrentView();
       } catch (e) { alert(e.message); }
     }
@@ -1117,6 +1125,7 @@
           app.priority_at = pIso;
           app.priority_by = getOperatorRole();
         });
+        document.getElementById('searchInput').value = '';
         renderCurrentView();
       } catch (e) { alert(e.message); }
     }
@@ -1164,6 +1173,7 @@
           if (!app.logs[nextStage]) app.logs[nextStage] = {};
           app.logs[nextStage].queued_at = endIso;
         });
+        document.getElementById('searchInput').value = '';
         renderCurrentView();
       } catch (e) { alert(e.message); }
     }
@@ -1210,6 +1220,7 @@
             app.signed_at = endIso;
           }
         });
+        document.getElementById('searchInput').value = '';
         renderCurrentView();
       } catch (e) { alert(e.message); }
     }
@@ -1226,12 +1237,14 @@
           app.current_stage = 'DOC_SIGN'; app.status = 'Waiting';
           delete app.rejected_stage_code; delete app.rejected_by; delete app.rejection_reason; delete app.rejected_at;
         });
+        document.getElementById('searchInput').value = '';
         renderCurrentView();
       } catch (e) { alert(e.message); }
     }
 
     function filterView(tabKey, btn) {
       currentTab = tabKey;
+      document.getElementById('searchInput').value = '';
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderCurrentView();
