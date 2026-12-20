@@ -1,5 +1,5 @@
 {
-  "last_updated": "20 Dec 2026, 10:20 pm",
+  "last_updated": "20 Dec 2026, 10:21 pm",
   "applications": [
     {
       "worker_id": "GP-1015",
@@ -854,17 +854,19 @@
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
       "current_stage": "ENTRY",
-      "status": "In Progress",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T04:57:45.818Z",
       "logs": {
         "ENTRY": {
-          "queued_at": "2026-12-20T16:45:43.314Z",
-          "started_at": "2026-12-20T16:50:56.955Z",
+          "queued_at": "2026-12-20T16:50:59.861Z",
+          "started_at": "",
           "completed_at": "2026-12-17T04:57:45.818Z",
           "wait_mins": 5.2,
           "process_mins": 0,
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "skip_count": 1,
+          "last_skipped_at": "2026-12-20T16:50:59.861Z"
         },
         "SAFETY_IND": {
           "queued_at": "2026-12-17T04:57:45.818Z",
@@ -959,7 +961,9 @@
           "wait_mins": "",
           "process_mins": ""
         }
-      }
+      },
+      "skip_count": 1,
+      "last_skipped_at": "2026-12-20T16:50:59.861Z"
     },
     {
       "worker_id": "GP-1006",
