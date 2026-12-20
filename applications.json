@@ -746,7 +746,7 @@
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
       "current_stage": "MED_A",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T04:57:45.818Z",
       "logs": {
@@ -768,10 +768,11 @@
         },
         "MED_A": {
           "queued_at": "2026-12-17T04:58:08.275Z",
-          "started_at": "",
+          "started_at": "2026-12-20T16:44:21.742Z",
           "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "wait_mins": 5026.2,
+          "process_mins": "",
+          "by": "ADMIN"
         },
         "MED_B": {
           "queued_at": "",
