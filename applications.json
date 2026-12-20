@@ -1492,8 +1492,8 @@
       "name": "Mr 123456",
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
-      "current_stage": "MED_ECG",
-      "status": "In Progress",
+      "current_stage": "MED_XRAY",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-14T06:12:38.094Z",
       "logs": {
@@ -1624,7 +1624,12 @@
           "queued_at": "2026-12-20T16:52:24.366Z",
           "started_at": "2026-12-20T17:12:24.435Z",
           "wait_mins": 20,
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "completed_at": "2026-12-20T17:12:46.277Z",
+          "process_mins": 0.4
+        },
+        "MED_XRAY": {
+          "queued_at": "2026-12-20T17:12:46.277Z"
         }
       },
       "issued_at": "2026-12-14T06:23:50.786Z"
