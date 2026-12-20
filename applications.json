@@ -650,13 +650,13 @@
       "name": "Mr x",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "MED_B",
-      "status": "In Progress",
+      "current_stage": "ENTRY",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T06:35:00.027Z",
       "logs": {
         "ENTRY": {
-          "queued_at": "2026-12-17T06:35:00.027Z",
+          "queued_at": "2026-12-20T16:47:17.351Z",
           "started_at": "2026-12-17T06:35:00.027Z",
           "completed_at": "2026-12-17T06:35:00.027Z",
           "wait_mins": 0,
@@ -682,9 +682,9 @@
         "MED_B": {
           "queued_at": "2026-12-20T16:45:25.913Z",
           "started_at": "2026-12-20T16:46:41.944Z",
-          "completed_at": "",
+          "completed_at": "2026-12-20T16:47:17.351Z",
           "wait_mins": 1.3,
-          "process_mins": "",
+          "process_mins": 0.6,
           "by": "ADMIN",
           "skip_count": 1,
           "last_skipped_at": "2026-12-20T16:45:25.913Z"
