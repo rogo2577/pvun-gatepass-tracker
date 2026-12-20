@@ -508,7 +508,7 @@
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
       "current_stage": "DOC_SIGN",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-17T09:59:56.291Z",
       "logs": {
@@ -618,10 +618,11 @@
         },
         "DOC_SIGN": {
           "queued_at": "2026-12-20T15:44:05.512Z",
-          "started_at": "",
+          "started_at": "2026-12-20T16:44:18.746Z",
           "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "wait_mins": 60.2,
+          "process_mins": "",
+          "by": "ADMIN"
         }
       }
     },
