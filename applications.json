@@ -860,8 +860,8 @@
       "name": "Miss Kanishka Sample 1",
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
-      "current_stage": "MED_XRAY",
-      "status": "In Progress",
+      "current_stage": "MED_EYE",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T04:57:45.818Z",
       "logs": {
@@ -996,7 +996,12 @@
           "queued_at": "2026-12-20T16:53:32.490Z",
           "started_at": "2026-12-20T16:53:36.241Z",
           "wait_mins": 0.1,
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "completed_at": "2026-12-20T16:53:42.459Z",
+          "process_mins": 0.1
+        },
+        "MED_EYE": {
+          "queued_at": "2026-12-20T16:53:42.459Z"
         }
       },
       "skip_count": 1,
