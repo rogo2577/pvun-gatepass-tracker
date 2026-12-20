@@ -992,7 +992,11 @@
         }
       },
       "skip_count": 1,
-      "last_skipped_at": "2026-12-20T16:50:59.861Z"
+      "last_skipped_at": "2026-12-20T16:50:59.861Z",
+      "is_priority": true,
+      "priority_reason": "urgent",
+      "priority_at": "2026-12-20T16:53:23.952Z",
+      "priority_by": "ADMIN"
     },
     {
       "worker_id": "GP-1006",
