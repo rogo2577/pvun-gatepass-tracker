@@ -253,7 +253,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_XRAY",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-18T04:53:20.711Z",
       "logs": {
@@ -382,7 +382,10 @@
           "process_mins": 0.3
         },
         "MED_XRAY": {
-          "queued_at": "2026-12-20T17:13:17.622Z"
+          "queued_at": "2026-12-20T17:13:17.622Z",
+          "started_at": "2026-12-20T17:16:44.805Z",
+          "wait_mins": 3.5,
+          "by": "ADMIN"
         }
       }
     },
