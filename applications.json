@@ -977,17 +977,17 @@
       "name": "Miss Kanishka",
       "eic_dept": "ONM",
       "contractor": "Steag Energy",
-      "current_stage": "ENTRY",
-      "status": "In Progress",
+      "current_stage": "MED_VITALS",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T04:49:17.925Z",
       "logs": {
         "ENTRY": {
           "queued_at": "2026-12-20T16:49:28.127Z",
           "started_at": "2026-12-20T16:50:51.848Z",
-          "completed_at": "2026-12-17T04:49:17.925Z",
+          "completed_at": "2026-12-20T16:51:45.568Z",
           "wait_mins": 1.4,
-          "process_mins": 0,
+          "process_mins": 0.9,
           "by": "ADMIN"
         },
         "SAFETY_IND": {
@@ -1081,6 +1081,9 @@
           "completed_at": "",
           "wait_mins": "",
           "process_mins": ""
+        },
+        "MED_VITALS": {
+          "queued_at": "2026-12-20T16:51:45.568Z"
         }
       }
     },
