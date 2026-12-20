@@ -1105,7 +1105,15 @@
           "process_mins": 3
         }
       },
-      "issued_at": "2026-12-14T10:08:13.755Z"
+      "issued_at": "2026-12-14T10:08:13.755Z",
+      "doctor_flags": [
+        {
+          "stage": "Step-P1 Token Gen",
+          "note": "BP",
+          "at": "2026-12-20T16:47:27.678Z",
+          "by": "ADMIN"
+        }
+      ]
     },
     {
       "worker_id": "GP-1004",
