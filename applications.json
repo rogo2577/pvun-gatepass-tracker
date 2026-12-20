@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_VITALS",
-      "status": "In Progress",
+      "status": "Waiting",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-20T17:23:39.868Z",
       "is_priority": false,
@@ -15,7 +15,7 @@
       "priority_at": "",
       "priority_by": "",
       "doctor_flags": [],
-      "skip_count": 1,
+      "skip_count": 2,
       "logs": {
         "ENTRY": {
           "queued_at": "2026-12-20T17:23:39.868Z",
@@ -26,14 +26,14 @@
           "by": "ADMIN"
         },
         "MED_VITALS": {
-          "queued_at": "2026-12-20T17:24:02.367Z",
-          "started_at": "2026-12-20T17:24:10.850Z",
+          "queued_at": "2026-12-20T17:24:20.447Z",
+          "started_at": "",
           "completed_at": "",
           "wait_mins": 0.1,
           "process_mins": "",
           "by": "ADMIN",
-          "skip_count": 1,
-          "last_skipped_at": "2026-12-20T17:24:02.367Z"
+          "skip_count": 2,
+          "last_skipped_at": "2026-12-20T17:24:20.447Z"
         },
         "MED_BLOOD": {
           "queued_at": "",
@@ -78,7 +78,7 @@
           "process_mins": ""
         }
       },
-      "last_skipped_at": "2026-12-20T17:24:02.367Z"
+      "last_skipped_at": "2026-12-20T17:24:20.447Z"
     },
     {
       "worker_id": "GP-1015",
