@@ -1508,7 +1508,7 @@
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
       "current_stage": "MED_XRAY",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-14T06:12:38.094Z",
       "logs": {
@@ -1644,7 +1644,10 @@
           "process_mins": 0.4
         },
         "MED_XRAY": {
-          "queued_at": "2026-12-20T17:12:46.277Z"
+          "queued_at": "2026-12-20T17:12:46.277Z",
+          "started_at": "2026-12-20T17:13:07.659Z",
+          "wait_mins": 0.4,
+          "by": "ADMIN"
         }
       },
       "issued_at": "2026-12-14T06:23:50.786Z"
