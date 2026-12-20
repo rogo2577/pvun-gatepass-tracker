@@ -1,5 +1,5 @@
 {
-  "last_updated": "20 Dec 2026, 9:37 pm",
+  "last_updated": "20 Dec 2026, 10:14 pm",
   "applications": [
     {
       "worker_id": "GP-1014",
@@ -260,8 +260,8 @@
       "name": "4747",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "REJECTED",
-      "status": "Rejected",
+      "current_stage": "DOC_SIGN",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-18T04:49:04.728Z",
       "logs": {
@@ -367,12 +367,15 @@
           "completed_at": "",
           "wait_mins": "",
           "process_mins": ""
+        },
+        "DOC_SIGN": {
+          "queued_at": "2026-12-20T16:44:06.713Z",
+          "started_at": "",
+          "completed_at": "",
+          "wait_mins": "",
+          "process_mins": ""
         }
-      },
-      "rejected_stage_code": "MED_A",
-      "rejected_by": "STEP-3 Server A: Medical - Check Height/Weight/BP",
-      "rejection_reason": "no clims 8d",
-      "rejected_at": "2026-12-18T04:53:40.675Z"
+      }
     },
     {
       "worker_id": "GP-1010",
