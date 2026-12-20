@@ -1,5 +1,5 @@
 {
-  "last_updated": "20 Dec 2026, 10:26 pm",
+  "last_updated": "20 Dec 2026, 10:27 pm",
   "applications": [
     {
       "worker_id": "GP-1015",
@@ -739,8 +739,8 @@
       "name": "Mr x",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "DOC_SIGN",
-      "status": "In Progress",
+      "current_stage": "READY",
+      "status": "Ready",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T06:35:00.027Z",
       "logs": {
@@ -900,11 +900,16 @@
           "queued_at": "2026-12-20T16:56:46.700Z",
           "started_at": "2026-12-20T16:56:52.412Z",
           "wait_mins": 0.1,
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "completed_at": "2026-12-20T16:57:06.870Z",
+          "process_mins": 0.2
         }
       },
       "skip_count": 1,
-      "last_skipped_at": "2026-12-20T16:45:25.913Z"
+      "last_skipped_at": "2026-12-20T16:45:25.913Z",
+      "doctor_opinion": "CONDITIONALLY FIT",
+      "doctor_remarks": "SUGAR",
+      "signed_at": "2026-12-20T16:57:06.870Z"
     },
     {
       "worker_id": "GP-1007",
