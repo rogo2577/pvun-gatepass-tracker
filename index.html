@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PVUNL Medical Gatepass 8-Step Workflow & Analytics</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #0d9488;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --warn: #b45309;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    header {
+      background: var(--primary); color: #fff; padding: 16px 20px;
+      border-radius: 10px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    .meta { font-size: 0.82rem; opacity: 0.92; margin-top: 3px; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Live Token Calling Display Board */
+    .live-board {
+      background: #0f172a; color: #fff; border-radius: 10px; padding: 12px 16px;
+      margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between;
+    }
+    .lb-total {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 8px 14px; text-align: center; min-width: 140px;
+    }
+    .lb-total .lb-num { font-size: 1.55rem; font-weight: 800; color: #38bdf8; line-height: 1.1; }
+    .lb-total .lb-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; margin-top: 2px; }
+    .lb-stations {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px; flex: 1; min-width: 260px;
+    }
+    .lb-slot {
+      background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+      padding: 6px 10px; text-align: center;
+    }
+    .lb-slot.serving { border-color: #22c55e; background: #052e16; }
+    .lb-slot .st-name { font-size: 0.68rem; color: #94a3b8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-slot .st-tok { font-size: 1rem; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+    .lb-slot.serving .st-tok { color: #4ade80; }
+
+    .btn {
+      padding: 8px 13px; border: none; border-radius: 6px; cursor: pointer;
+      font-weight: 600; font-size: 0.83rem; transition: 0.15s;
+    }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-reject { background: var(--danger); color: #fff; }
+    .btn-call { background: #2563eb; color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.79rem; }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin-bottom: 16px; display: none;
+    }
+    .panel.open { display: block; }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px; margin-top: 12px;
+    }
+    .field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem;
+      background: #fff;
+    }
+    .token-slip {
+      background: #f0fdfa; border: 2px dashed var(--accent); border-radius: 8px;
+      padding: 14px; margin-top: 12px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .token-number { font-size: 1.55rem; font-weight: 800; color: var(--primary); letter-spacing: 1px; }
+
+    .tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 13px; border-radius: 20px; cursor: pointer; font-weight: 600;
+      font-size: 0.82rem; white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn.rej-tab.active { background: var(--danger); border-color: var(--danger); }
+    .tab-btn.ceo-tab.active { background: #0f172a; border-color: #0f172a; }
+    .tab-btn.master-tab.active { background: #0d9488; border-color: #0d9488; }
+
+    .subfilter-bar {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 8px 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .subfilter-bar input[type="search"] {
+      padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.84rem;
+      min-width: 220px; flex: 1; max-width: 320px;
+    }
+
+    .summary-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card); padding: 14px; border-radius: 8px;
+      border: 1px solid var(--border); text-align: center;
+    }
+    .stat-card .num { font-size: 1.45rem; font-weight: 800; color: var(--primary); }
+    .stat-card .sub { font-size: 0.74rem; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .stat-card .label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .card-list { display: flex; flex-direction: column; gap: 12px; }
+    .app-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 9px;
+      padding: 14px 16px;
+    }
+    .app-card.rejected-card { border-left: 4px solid var(--danger); background: #fffafa; }
+    .app-card.serving-card { border-left: 4px solid #2563eb; background: #f8fbff; }
+    .card-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .app-info h3 { margin: 0 0 4px 0; font-size: 1rem; }
+    .app-info p { margin: 2px 0; font-size: 0.84rem; color: var(--muted); }
+    .actions-col { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge { padding: 4px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 700; }
+    .Waiting { background: #fef3c7; color: #92400e; }
+    .In-Progress { background: #dbeafe; color: #1e40af; }
+    .Ready { background: #dcfce7; color: #166534; }
+    .Rejected { background: #fee2e2; color: #b91c1c; }
+
+    .dept-tag {
+      background: #e2e8f0; color: #1e293b; padding: 2px 8px;
+      border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-right: 4px;
+    }
+    .eic-tag {
+      background: #e0f2fe; color: #0369a1; padding: 2px 8px;
+      border-radius: 4px; font-size: 0.75rem; font-weight: 700; margin-right: 6px;
+    }
+    .rej-banner {
+      margin-top: 8px; padding: 6px 10px; background: #fee2e2; color: #991b1b;
+      border-radius: 6px; font-size: 0.81rem; font-weight: 600;
+    }
+
+    /* 7 Examination & Signing Stations Audit Grid */
+    .timeline {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px;
+    }
+    .step-box {
+      font-size: 0.72rem; background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 6px; padding: 5px 7px; color: #334155;
+    }
+    .step-box.done { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .step-box.active { background: #eff6ff; border-color: #3b82f6; color: #1e3a8a; box-shadow: 0 0 0 1px #93c5fd; }
+    .step-box.rejected { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .step-title { font-weight: 700; margin-bottom: 2px; display: flex; justify-content: space-between; gap: 4px; }
+
+    /* CEO Analytics & Master Data */
+    .drilldown-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .drill-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .drill-pill {
+      border: 1px solid var(--border); background: #f8fafc; color: var(--text);
+      padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.8rem;
+    }
+    .drill-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .analytics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px; margin-bottom: 16px;
+    }
+    .ana-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin-bottom: 16px;
+    }
+    .analytics-grid .ana-card { margin-bottom: 0; }
+    .ana-card h3 {
+      margin: 0 0 12px 0; font-size: 0.96rem; color: var(--primary);
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .bar-row { margin-bottom: 10px; }
+    .bar-label {
+      display: flex; justify-content: space-between; font-size: 0.78rem;
+      font-weight: 600; margin-bottom: 3px; flex-wrap: wrap; gap: 4px;
+    }
+    .bar-track {
+      width: 100%; height: 11px; background: #e2e8f0; border-radius: 6px;
+      overflow: hidden; display: flex;
+    }
+    .bar-wait { background: #f59e0b; height: 100%; }
+    .bar-proc { background: #0f4c81; height: 100%; }
+    .bar-rej { background: #dc2626; height: 100%; }
+    .legend { display: flex; gap: 14px; font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+
+    table.ceo-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    table.ceo-table th, table.ceo-table td {
+      text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+    }
+    table.ceo-table th { background: #f8fafc; color: var(--muted); font-weight: 700; }
+    .pill-alert { background: #fee2e2; color: var(--danger); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .pill-warn { background: #fef3c7; color: var(--warn); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .pill-ok { background: #dcfce7; color: var(--success); padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 700; }
+    .outlier-card { border-left: 4px solid var(--danger); }
+    .agency-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 16px;
+      padding: 4px 10px; font-size: 0.8rem; margin: 3px;
+    }
+    .agency-chip button {
+      border: none; background: none; color: var(--danger); font-weight: 800;
+      cursor: pointer; padding: 0 2px; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>PVUNL Medical Gatepass — 8-Step Token Calling &amp; Analytics</h1>
+        <div class="meta" id="lastUpdated">Loading schedule...</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-accent" onclick="togglePanel('entryPanel')">+ Step-P1 Med Token</button>
+        <button class="btn btn-light" onclick="exportCSV()">📥 Export CSV Log</button>
+        <button class="btn btn-light" onclick="togglePanel('authPanel')">🔑 Dept Key</button>
+        <button class="btn btn-light" onclick="loadAllData()">↻ Refresh</button>
+      </div>
+    </header>
+
+    <!-- Live Token Counter & Now-Serving Board -->
+    <div class="live-board">
+      <div class="lb-total">
+        <div class="lb-num" id="lbTotalGenerated">0</div>
+        <div class="lb-lbl">Total Tokens Generated</div>
+      </div>
+      <div class="lb-stations" id="lbStations"></div>
+    </div>
+
+    <!-- Department Authorization Panel -->
+    <div class="panel" id="authPanel">
+      <strong>Station / Desk Authorization (Saved Locally in This Browser)</strong>
+      <p style="font-size:0.82rem; color:var(--muted); margin:4px 0 8px;">
+        Paste your GitHub Fine-Grained Token (Contents Read/Write) and select your station role to Call, advance Next, or Sign/Reject at Step-8.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <select id="operatorRole" style="padding:8px; border:1px solid var(--border); border-radius:6px;">
+          <option value="ADMIN">Admin (All Steps &amp; Master Data)</option>
+          <option value="Step-P1 Med Token Generation">Step-P1: Med Token Generation</option>
+          <option value="Step-2 Weight/Height/BP">Step-2: Weight / Height / BP</option>
+          <option value="Step-3 Blood Test">Step-3: Blood Test</option>
+          <option value="Step-4 Med ECG">Step-4: Med ECG</option>
+          <option value="Step-5 Med X-Ray">Step-5: Med X-Ray</option>
+          <option value="Step-6 Med Eye Test">Step-6: Med Eye Test</option>
+          <option value="Step-7 Med Vertigo (Height Pass)">Step-7: Med Vertigo (Height Pass)</option>
+          <option value="Step-8 Doctor Sign & Ready">Step-8: Doctor Sign &amp; Ready for Upload</option>
+        </select>
+        <input type="password" id="ghTokenInput" placeholder="github_pat_..." style="flex:1; min-width:220px; padding:8px; border:1px solid var(--border); border-radius:6px;" />
+        <button class="btn btn-primary" onclick="saveAuth()">Save Key &amp; Station</button>
+      </div>
+    </div>
+
+    <!-- Step-P1: Med Token Generation Panel -->
+    <div class="panel" id="entryPanel">
+      <strong>STEP-P1: Medical Token Generation</strong>
+      <div class="form-grid">
+        <div class="field">
+          <label>Worker Full Name *</label>
+          <input type="text" id="wName" placeholder="e.g. Rajesh Mahato" />
+        </div>
+        <div class="field">
+          <label>EIC Department (Owner Wing) *</label>
+          <select id="wEicDept" onchange="populateAgencyCombo()">
+            <option value="CIE">CIE (Control &amp; Instrumentation)</option>
+            <option value="MED">MED (Mechanical Erection)</option>
+            <option value="EED">EED (Electrical Erection)</option>
+            <option value="CCD">CCD (Civil Construction)</option>
+            <option value="ONM">ONM (Operation &amp; Maintenance)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Contractor / Agency *</label>
+          <select id="wContractorSelect"></select>
+        </div>
+        <div class="field">
+          <label>Batch Slot</label>
+          <select id="wSlot">
+            <option value="AUTO">Auto-Assign (10 AM / 3 PM)</option>
+            <option value="10:00 AM - 12:00 PM">Slot 1 (10:00 AM - 12:00 PM)</option>
+            <option value="03:00 PM - 05:00 PM">Slot 2 (03:00 PM - 05:00 PM)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; align-items:center;">
+        <button class="btn btn-primary" id="submitBtn" onclick="createWorkerEntry()">Generate Token &amp; Queue at Step-2</button>
+        <span id="saveStatus" style="font-size:0.85rem; color:var(--muted);"></span>
+      </div>
+
+      <div class="token-slip" id="tokenSlip">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; color:var(--accent);">STEP-P1 — MEDICAL TOKEN GENERATED</div>
+          <div class="token-number" id="slipToken">GP-0000</div>
+          <div id="slipDetails" style="font-size:0.85rem; color:var(--text);"></div>
+        </div>
+        <button class="btn btn-accent" onclick="window.print()">🖨️ Print Slip</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="filterView('ALL', this)">All Tokens</button>
+      <button class="tab-btn" onclick="filterView('MED_VITALS', this)">Step-2: Wt/Ht/BP</button>
+      <button class="tab-btn" onclick="filterView('MED_BLOOD', this)">Step-3: Blood Test</button>
+      <button class="tab-btn" onclick="filterView('MED_ECG', this)">Step-4: ECG</button>
+      <button class="tab-btn" onclick="filterView('MED_XRAY', this)">Step-5: X-Ray</button>
+      <button class="tab-btn" onclick="filterView('MED_EYE', this)">Step-6: Eye Test</button>
+      <button class="tab-btn" onclick="filterView('MED_VERTIGO', this)">Step-7: Vertigo</button>
+      <button class="tab-btn" onclick="filterView('DOC_SIGN', this)">Step-8: Doctor Sign</button>
+      <button class="tab-btn" onclick="filterView('READY', this)">✓ Ready for Upload</button>
+      <button class="tab-btn rej-tab" onclick="filterView('REJECTED', this)">✕ Rejected (Step-8)</button>
+      <button class="tab-btn ceo-tab" onclick="filterView('CEO_ANALYTICS', this)">📊 Balance Analytics</button>
+      <button class="tab-btn master-tab" onclick="filterView('MASTER_DATA', this)">⚙️ EIC &amp; Agency Master</button>
+    </div>
+
+    <!-- VIEW 1: Operational Queue View -->
+    <div id="queueView">
+      <div class="subfilter-bar">
+        <input type="search" id="searchInput" placeholder="Search Token (GP-1001), Name, or Agency..." oninput="renderList()" />
+        <span style="font-size:0.78rem; color:var(--muted);">Workflow: Click <strong>📢 Call</strong> when calling the worker &rarr; examine &rarr; click <strong>Next &rarr;</strong>. Reject is available at <strong>Step-8 only</strong>.</span>
+      </div>
+
+      <div class="summary-bar">
+        <div class="stat-card"><div class="num" id="totalGenCount">0</div><div class="label">Total Tokens Generated</div></div>
+        <div class="stat-card"><div class="num" id="waitingCount">0</div><div class="label">Waiting in Queue</div></div>
+        <div class="stat-card"><div class="num" id="activeCount">0</div><div class="label">Called / Presently Serving</div></div>
+        <div class="stat-card"><div class="num" id="readyCount" style="color:var(--success);">0</div><div class="label">Signed &amp; Ready for Upload</div></div>
+        <div class="stat-card"><div class="num" id="rejectedCount" style="color:var(--danger);">0</div><div class="label">Rejected (Step-8)</div></div>
+      </div>
+      <div class="card-list" id="appList"></div>
+    </div>
+
+    <!-- VIEW 2: Balance & Executive Analytics View -->
+    <div id="ceoView" style="display:none;">
+      <div class="drilldown-bar">
+        <div>
+          <strong style="font-size:0.88rem; color:var(--primary);">Drill-Down by EIC Department:</strong>
+          <span style="font-size:0.78rem; color:var(--muted); margin-left:6px;" id="drillSubtitle">Showing All EIC Wings Combined</span>
+        </div>
+        <div class="drill-pills" id="eicDrillPills"></div>
+      </div>
+
+      <div class="summary-bar">
+        <div class="stat-card">
+          <div class="num" id="ceoTotalGen">0</div>
+          <div class="sub" id="ceoCapUtil">0% of 80/day Cap</div>
+          <div class="label">Total Tokens Generated</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="ceoTodayReady" style="color:var(--success);">0</div>
+          <div class="sub" id="ceoConvRate">0% Signed Rate</div>
+          <div class="label">Signed &amp; Ready Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="ceoAvgCycle">-</div>
+          <div class="sub" id="ceoMedianCycle">Median: -</div>
+          <div class="label">Avg. End-to-End Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="ceoMaxCycle" style="color:var(--danger);">-</div>
+          <div class="sub" id="ceoMaxToken">0 Outliers Flagged</div>
+          <div class="label">Max Processing Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="ceoBottleneck" style="color:var(--warn);">-</div>
+          <div class="sub" id="ceoBottleneckTime">Highest Delay Station</div>
+          <div class="label">Primary Bottleneck</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="ceoRejectedTotal" style="color:var(--danger);">0</div>
+          <div class="sub" id="ceoRejectRate">0% Rejection Rate</div>
+          <div class="label">Rejected (Step-8 Only)</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="ceoWipCount">0</div>
+          <div class="sub" id="ceoSlaBreach">0 Aging &gt; 2 hrs</div>
+          <div class="label">Balance Pending (WIP)</div>
+        </div>
+      </div>
+
+      <div class="ana-card">
+        <h3>
+          <span>EIC Department-Wise Balance Summary (CIE / MED / EED / CCD / ONM)</span>
+          <span style="font-size:0.74rem; color:var(--muted);">Click any department row or pill above to drill down</span>
+        </h3>
+        <div style="overflow-x:auto;">
+          <table class="ceo-table">
+            <thead>
+              <tr>
+                <th>EIC Dept</th>
+                <th>Listed Agencies</th>
+                <th>Total Generated</th>
+                <th>Signed &amp; Ready</th>
+                <th>Rejected (Step-8)</th>
+                <th>Balance WIP</th>
+                <th>Avg. Time</th>
+                <th>Max Peak</th>
+                <th>Signed %</th>
+              </tr>
+            </thead>
+            <tbody id="eicDeptSummaryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="ana-card">
+          <h3>
+            <span>Station-Wise Delay &amp; Peak Analysis (Steps 2–8)</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Avg vs. Max Mins</span>
+          </h3>
+          <div class="legend">
+            <span><i class="dot" style="background:#f59e0b;"></i>Avg Queue Wait (In &rarr; Call)</span>
+            <span><i class="dot" style="background:#0f4c81;"></i>Avg Exam Time (Call &rarr; Next)</span>
+          </div>
+          <div id="deptDelayBars"></div>
+        </div>
+
+        <div class="ana-card">
+          <h3>
+            <span>Step-8 Doctor Rejection Audit Log</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Filtered by Selected EIC Wing</span>
+          </h3>
+          <div style="overflow-x:auto;">
+            <table class="ceo-table">
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Worker</th>
+                  <th>Agency</th>
+                  <th>Reason &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="rejectionLogBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ana-card outlier-card">
+        <h3>
+          <span>🚨 Outlier Watchlist — Maximum Processing Time &amp; Stuck Tokens</span>
+          <span style="font-size:0.74rem; color:var(--muted);" id="outlierRuleNote">IQR Fence (Q3 + 1.5&times;IQR) &amp; SLA &gt; 120m</span>
+        </h3>
+        <div style="overflow-x:auto;">
+          <table class="ceo-table">
+            <thead>
+              <tr>
+                <th>Token ID</th>
+                <th>Worker Name</th>
+                <th>EIC Dept</th>
+                <th>Agency</th>
+                <th>Peak Delay Station</th>
+                <th>Wait + Exam</th>
+                <th>Total Elapsed</th>
+                <th>Outlier Flag</th>
+              </tr>
+            </thead>
+            <tbody id="outlierTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="ana-card">
+          <h3>
+            <span>Daily Medical Throughput (Per Day — IST)</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Target: 80 / day</span>
+          </h3>
+          <table class="ceo-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Generated</th>
+                <th>Signed &amp; Ready</th>
+                <th>Rejected</th>
+                <th>Balance Pending</th>
+                <th>Capacity %</th>
+              </tr>
+            </thead>
+            <tbody id="dailyTrendBody"></tbody>
+          </table>
+        </div>
+
+        <div class="ana-card">
+          <h3>
+            <span>Agency-Wise Balance, Turnaround &amp; Rejections</span>
+            <span style="font-size:0.74rem; color:var(--muted);">Filtered by Selected EIC Wing</span>
+          </h3>
+          <div style="overflow-x:auto;">
+            <table class="ceo-table">
+              <thead>
+                <tr>
+                  <th>Agency / Contractor</th>
+                  <th>Generated</th>
+                  <th>Signed</th>
+                  <th>Rejected</th>
+                  <th>WIP</th>
+                  <th>Avg. Time</th>
+                  <th>Signed %</th>
+                </tr>
+              </thead>
+              <tbody id="agencyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: EIC & Agency Master Data Management Page -->
+    <div id="masterView" style="display:none;">
+      <div class="ana-card">
+        <h3>
+          <span>⚙️ EIC Department &amp; Listed Agency Master Data (Saved in <code>master_data.json</code>)</span>
+          <span style="font-size:0.75rem; color:var(--muted);" id="masterSyncStatus">Synced</span>
+        </h3>
+        <p style="font-size:0.83rem; color:var(--muted); margin-top:0;">
+          Maintain the official list of EIC departments (CIE, MED, EED, CCD, ONM) and their approved agencies. Changes saved here immediately update the Contractor/Agency dropdown on Step-P1 Token Generation.
+        </p>
+
+        <div class="form-grid" style="background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border); margin-bottom:16px;">
+          <div class="field">
+            <label>Select EIC Department</label>
+            <select id="mSelectDept"></select>
+          </div>
+          <div class="field">
+            <label>Or Create New EIC Dept Code</label>
+            <input type="text" id="mNewDeptCode" placeholder="e.g. CHP / AHP (Optional)" style="text-transform:uppercase;" />
+          </div>
+          <div class="field">
+            <label>Agency / Contractor Name *</label>
+            <input type="text" id="mAgencyName" placeholder="e.g. BHEL C&I / Texcel" />
+          </div>
+          <div class="field" style="display:flex; align-items:flex-end;">
+            <button class="btn btn-primary" style="width:100%;" id="saveMasterBtn" onclick="addMasterAgency()">+ Add &amp; Save to master_data.json</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="ceo-table">
+            <thead>
+              <tr>
+                <th style="width:140px;">EIC Dept Code</th>
+                <th>Listed Agencies / Contractors (Click &times; to Remove)</th>
+                <th style="width:110px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="masterTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 8-STEP MEDICAL WORKFLOW
+    const STAGES = [
+      { code: 'ENTRY',       short: 'Step-P1 Token Gen',   label: 'Step-P1: Med Token Generation' },
+      { code: 'MED_VITALS',  short: 'Step-2 Wt/Ht/BP',     label: 'Step-2: Med Weight / Height / BP' },
+      { code: 'MED_BLOOD',   short: 'Step-3 Blood Test',   label: 'Step-3: Blood Test' },
+      { code: 'MED_ECG',     short: 'Step-4 ECG',          label: 'Step-4: Med ECG' },
+      { code: 'MED_XRAY',    short: 'Step-5 X-Ray',        label: 'Step-5: Med X-Ray' },
+      { code: 'MED_EYE',     short: 'Step-6 Eye Test',     label: 'Step-6: Med Eye Test' },
+      { code: 'MED_VERTIGO', short: 'Step-7 Vertigo',      label: 'Step-7: Med Vertigo (Height Pass Test)' },
+      { code: 'DOC_SIGN',    short: 'Step-8 Doctor Sign',  label: 'Step-8: Document Signed by Doctor & Ready for Upload' }
+    ];
+
+    const ACTIVE_STAGES = STAGES.filter(s => s.code !== 'ENTRY');
+    const STAGE_MAP = Object.fromEntries(STAGES.map(s => [s.code, s]));
+
+    const DAILY_TARGET = 80;
+    const DEFAULT_OUTLIER_MINS = 120;
+
+    const DEFAULT_MASTER = {
+      CIE: ['BHEL C&I', 'Shriram Enterprises', 'Texcel Engineers'],
+      MED: ['BHEL Mechanical', 'RVPR Projects', 'Power Mech'],
+      EED: ['BHEL Electrical', 'Siemens Ltd', 'GE Vernova'],
+      CCD: ['Navnirman Construction', 'L&T Civil', 'Simplex Infra'],
+      ONM: ['NTPC O&M Services', 'Steag Energy', 'Utility Maintenance Co']
+    };
+
+    const hostParts = window.location.hostname.split('.');
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const GITHUB_OWNER = hostParts[0] || 'rogo2577';
+    const GITHUB_REPO = pathParts[0] || 'pvunl-gatepass-tracker';
+    const APP_FILE = 'applications.json';
+    const MASTER_FILE = 'master_data.json';
+
+    let allApplications = [];
+    let masterData = JSON.parse(JSON.stringify(DEFAULT_MASTER));
+    let appSha = '';
+    let masterSha = '';
+    let currentTab = 'ALL';
+    let selectedCeoEic = 'ALL';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function togglePanel(id) {
+      const el = document.getElementById(id);
+      const willOpen = !el.classList.contains('open');
+      el.classList.toggle('open');
+      if (id === 'authPanel' && willOpen) {
+        const savedRole = localStorage.getItem('gp_dept_role');
+        if (savedRole) {
+          const sel = document.getElementById('operatorRole');
+          if ([...sel.options].some(o => o.value === savedRole)) sel.value = savedRole;
+        }
+        document.getElementById('ghTokenInput').value = localStorage.getItem('gp_gh_token') || '';
+      }
+    }
+
+    function saveAuth() {
+      const val = document.getElementById('ghTokenInput').value.trim();
+      const role = document.getElementById('operatorRole').value;
+      if (!val) return alert('Paste a valid GitHub token first.');
+      localStorage.setItem('gp_gh_token', val);
+      localStorage.setItem('gp_dept_role', role);
+      alert(`Saved! Authorized as: ${role}`);
+      togglePanel('authPanel');
+      renderCurrentView();
+    }
+
+    function getAuthToken() { return localStorage.getItem('gp_gh_token') || ''; }
+    function getOperatorRole() { return localStorage.getItem('gp_dept_role') || 'Viewer'; }
+    function isAdmin() { return getOperatorRole() === 'ADMIN'; }
+    function nowISO() { return new Date().toISOString(); }
+
+    function fmtTime(isoStr) {
+      if (!isoStr) return '--:--';
+      const d = new Date(isoStr);
+      return isNaN(d.getTime()) ? isoStr : d.toLocaleTimeString('en-IN', {
+        hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'
+      });
+    }
+
+    function getDateKey(isoStr) {
+      const d = isoStr ? new Date(isoStr) : new Date();
+      if (isNaN(d.getTime())) return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+      return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    }
+
+    function calcMins(startIso, endIso) {
+      if (!startIso || !endIso) return '';
+      const diff = (new Date(endIso) - new Date(startIso)) / 60000;
+      return diff >= 0 ? Math.round(diff * 10) / 10 : '';
+    }
+
+    function formatDuration(mins) {
+      if (mins === '' || mins === null || isNaN(mins)) return '-';
+      if (mins < 60) return `${Math.round(mins)} min`;
+      const h = Math.floor(mins / 60);
+      const m = Math.round(mins % 60);
+      return `${h}h ${m}m`;
+    }
+
+    function computeStatsWithIQR(values) {
+      if (!values || values.length === 0) {
+        return { mean: 0, median: 0, max: 0, upperFence: DEFAULT_OUTLIER_MINS, isIQR: false };
+      }
+      const sorted = [...values].sort((a, b) => a - b);
+      const n = sorted.length;
+      const mean = sorted.reduce((s, v) => s + v, 0) / n;
+      const max = sorted[n - 1];
+      const q = (p) => {
+        const idx = (n - 1) * p;
+        const lo = Math.floor(idx), hi = Math.ceil(idx);
+        return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+      };
+      const median = q(0.5);
+      if (n >= 4) {
+        const q1 = q(0.25);
+        const q3 = q(0.75);
+        const iqr = q3 - q1;
+        const fence = Math.max(q3 + 1.5 * iqr, median * 1.5);
+        return { mean, median, max, upperFence: fence, isIQR: true };
+      }
+      return { mean, median, max, upperFence: DEFAULT_OUTLIER_MINS, isIQR: false };
+    }
+
+    async function loadAllData() {
+      await Promise.all([loadMasterData(), loadApplicationsData()]);
+      syncMasterDropdowns();
+      renderLiveBoard();
+      renderCurrentView();
+    }
+
+    async function loadMasterData() {
+      try {
+        const token = getAuthToken();
+        if (token) {
+          const apiRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${MASTER_FILE}`, {
+            headers: { Authorization: `token ${token}` },
+            cache: 'no-store'
+          });
+          if (apiRes.ok) {
+            const fileObj = await apiRes.json();
+            masterSha = fileObj.sha;
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(fileObj.content))));
+            if (decoded.eic_departments) masterData = decoded.eic_departments;
+            document.getElementById('masterSyncStatus').innerText = `Live Synced (${decoded.last_updated || 'GitHub'})`;
+            return;
+          }
+        }
+        const res = await fetch(`${MASTER_FILE}?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data.eic_departments) masterData = data.eic_departments;
+          document.getElementById('masterSyncStatus').innerText = `Synced (${data.last_updated || 'Public'})`;
+        }
+      } catch (e) {
+        document.getElementById('masterSyncStatus').innerText = 'Using Default Master List';
+      }
+    }
+
+    async function loadApplicationsData() {
+      try {
+        const token = getAuthToken();
+        if (token) {
+          const apiRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
+            headers: { Authorization: `token ${token}` },
+            cache: 'no-store'
+          });
+          if (apiRes.ok) {
+            const fileObj = await apiRes.json();
+            appSha = fileObj.sha;
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(fileObj.content))));
+            allApplications = decoded.applications || [];
+            document.getElementById('lastUpdated').innerText = `Live Synced: ${decoded.last_updated} | Station: ${getOperatorRole()}`;
+            return;
+          }
+        }
+        const res = await fetch(`${APP_FILE}?t=${Date.now()}`);
+        const data = await res.json();
+        allApplications = data.applications || [];
+        document.getElementById('lastUpdated').innerText = `Last Synced: ${data.last_updated}`;
+      } catch (err) {
+        document.getElementById('appList').innerHTML = '<p>Error loading applications.json. Ensure file exists in repository.</p>';
+      }
+    }
+
+    // Live board showing Total Tokens Generated + Token currently being served at each station (Steps 2–8)
+    function renderLiveBoard() {
+      document.getElementById('lbTotalGenerated').innerText = allApplications.length;
+
+      const slotsHtml = ACTIVE_STAGES.map(st => {
+        const serving = allApplications.filter(a => a.current_stage === st.code && a.status === 'In Progress');
+        const waiting = allApplications.filter(a => a.current_stage === st.code && a.status === 'Waiting');
+
+        let displayVal = waiting.length > 0 ? `${waiting.length} waiting` : 'Idle';
+        let slotClass = 'lb-slot';
+        if (serving.length > 0) {
+          displayVal = serving.map(s => escapeHtml(s.worker_id)).join(', ');
+          slotClass += ' serving';
+        }
+        return `
+          <div class="${slotClass}">
+            <div class="st-name" title="${escapeHtml(st.label)}">${escapeHtml(st.short)}</div>
+            <div class="st-tok">${displayVal}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('lbStations').innerHTML = slotsHtml;
+    }
+
+    async function mutateAndPushApplications(commitMsg, mutatorFn) {
+      const token = getAuthToken();
+      if (!token) {
+        togglePanel('authPanel');
+        throw new Error('Please enter your Dept Key (GitHub Token) first.');
+      }
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
+          headers: { Authorization: `token ${token}` },
+          cache: 'no-store'
+        });
+        if (!checkRes.ok) throw new Error('Could not read latest applications.json from GitHub.');
+        const checkData = await checkRes.json();
+        const freshSha = checkData.sha;
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(checkData.content))));
+        const latestApps = decoded.applications || [];
+
+        mutatorFn(latestApps);
+
+        const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
+        const payload = { last_updated: nowStr, applications: latestApps };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+
+        const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${APP_FILE}`, {
+          method: 'PUT',
+          headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: commitMsg, content: encoded, sha: freshSha })
+        });
+
+        if (putRes.status === 409 && attempt === 0) continue;
+        if (!putRes.ok) throw new Error('GitHub update failed. Check token permissions.');
+
+        allApplications = latestApps;
+        appSha = freshSha;
+        document.getElementById('lastUpdated').innerText = `Live Synced: ${nowStr} | Station: ${getOperatorRole()}`;
+        renderLiveBoard();
+        return;
+      }
+      throw new Error('Concurrent update conflict. Please click Refresh and try again.');
+    }
+
+    function syncMasterDropdowns() {
+      const deptCodes = Object.keys(masterData);
+      const entryDeptSel = document.getElementById('wEicDept');
+      const prevSelected = entryDeptSel.value;
+
+      const deptLabels = {
+        'CIE': 'CIE (Control & Instrumentation)',
+        'MED': 'MED (Mechanical Erection)',
+        'EED': 'EED (Electrical Erection)',
+        'CCD': 'CCD (Civil Construction)',
+        'ONM': 'ONM (Operation & Maintenance)'
+      };
+
+      entryDeptSel.innerHTML = deptCodes.map(code =>
+        `<option value="${escapeHtml(code)}">${escapeHtml(deptLabels[code] || code)}</option>`
+      ).join('');
+      if (deptCodes.includes(prevSelected)) entryDeptSel.value = prevSelected;
+
+      const mSel = document.getElementById('mSelectDept');
+      const prevM = mSel.value;
+      mSel.innerHTML = deptCodes.map(code => `<option value="${escapeHtml(code)}">${escapeHtml(code)}</option>`).join('');
+      if (deptCodes.includes(prevM)) mSel.value = prevM;
+
+      populateAgencyCombo();
+    }
+
+    function populateAgencyCombo() {
+      const selectedDept = document.getElementById('wEicDept').value;
+      const agencySelect = document.getElementById('wContractorSelect');
+      const agencies = masterData[selectedDept] || [];
+
+      if (agencies.length === 0) {
+        agencySelect.innerHTML = '<option value="">-- No agencies listed for this dept --</option>';
+      } else {
+        agencySelect.innerHTML = agencies.map(ag => `<option value="${escapeHtml(ag)}">${escapeHtml(ag)}</option>`).join('');
+      }
+    }
+
+    async function saveMasterToGitHub(commitMsg) {
+      const token = getAuthToken();
+      if (!token) {
+        togglePanel('authPanel');
+        throw new Error('Please enter your Dept Key (GitHub Token) first.');
+      }
+
+      const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${MASTER_FILE}`, {
+        headers: { Authorization: `token ${token}` },
+        cache: 'no-store'
+      });
+      let shaToUse = undefined;
+      if (checkRes.ok) {
+        const checkData = await checkRes.json();
+        shaToUse = checkData.sha;
+      }
+
+      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' });
+      const payload = { last_updated: nowStr, eic_departments: masterData };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+
+      const bodyObj = { message: commitMsg, content: encoded };
+      if (shaToUse) bodyObj.sha = shaToUse;
+
+      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${MASTER_FILE}`, {
+        method: 'PUT',
+        headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyObj)
+      });
+
+      if (!putRes.ok) throw new Error('Failed to save master_data.json. Check token permissions.');
+      document.getElementById('masterSyncStatus').innerText = `Live Synced (${nowStr})`;
+    }
+
+    async function addMasterAgency() {
+      const newDeptInput = document.getElementById('mNewDeptCode').value.trim().toUpperCase();
+      const deptCode = newDeptInput || document.getElementById('mSelectDept').value;
+      const agencyName = document.getElementById('mAgencyName').value.trim();
+
+      if (!deptCode || !agencyName) return alert('Enter an EIC Department and Agency Name.');
+
+      const btn = document.getElementById('saveMasterBtn');
+      btn.disabled = true;
+      btn.innerText = 'Saving...';
+
+      try {
+        if (!masterData[deptCode]) masterData[deptCode] = [];
+        if (!masterData[deptCode].includes(agencyName)) {
+          masterData[deptCode].push(agencyName);
+        }
+        await saveMasterToGitHub(`Master Data: Add ${agencyName} under ${deptCode}`);
+        document.getElementById('mAgencyName').value = '';
+        document.getElementById('mNewDeptCode').value = '';
+        syncMasterDropdowns();
+        renderMasterTable();
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '+ Add & Save to master_data.json';
+      }
+    }
+
+    async function removeMasterAgency(deptCode, agencyIdx) {
+      const agencies = masterData[deptCode] || [];
+      const agencyName = agencies[agencyIdx];
+      if (!agencyName) return;
+      if (!confirm(`Remove "${agencyName}" from ${deptCode}?`)) return;
+      masterData[deptCode] = agencies.filter((_, i) => i !== agencyIdx);
+      try {
+        await saveMasterToGitHub(`Master Data: Remove ${agencyName} from ${deptCode}`);
+        syncMasterDropdowns();
+        renderMasterTable();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function deleteMasterDept(deptCode) {
+      if (!confirm(`Delete entire EIC department "${deptCode}" and its agency list?`)) return;
+      delete masterData[deptCode];
+      try {
+        await saveMasterToGitHub(`Master Data: Delete dept ${deptCode}`);
+        syncMasterDropdowns();
+        renderMasterTable();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function renderMasterTable() {
+      const tbody = document.getElementById('masterTableBody');
+      const entries = Object.entries(masterData);
+      if (entries.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3">No EIC departments defined.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = entries.map(([dept, agencies]) => {
+        const safeDeptAttr = escapeHtml(dept);
+        const chips = agencies.length === 0
+          ? '<span style="color:var(--muted); font-size:0.8rem;">No agencies added yet</span>'
+          : agencies.map((ag, idx) => `
+              <span class="agency-chip">
+                ${escapeHtml(ag)}
+                <button title="Remove Agency" data-dept="${safeDeptAttr}" data-idx="${idx}" onclick="removeMasterAgency(this.dataset.dept, Number(this.dataset.idx))">&times;</button>
+              </span>
+            `).join('');
+        return `
+          <tr>
+            <td><span class="eic-tag" style="font-size:0.85rem;">${escapeHtml(dept)}</span></td>
+            <td>${chips}</td>
+            <td><button class="btn btn-sm btn-danger" data-dept="${safeDeptAttr}" onclick="deleteMasterDept(this.dataset.dept)">Delete Dept</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function generateNextTokenFromList(list) {
+      let maxNum = 1000;
+      list.forEach(a => {
+        const match = (a.worker_id || '').match(/(\d+)/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num > maxNum) maxNum = num;
+        }
+      });
+      return 'GP-' + (maxNum + 1);
+    }
+
+    function getAutoSlot() {
+      const istTime = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+      const [h, m] = istTime.split(':').map(Number);
+      const mins = h * 60 + m;
+      if (mins <= 600) return '10:00 AM - 12:00 PM (Batch 1)';
+      if (mins <= 900) return '03:00 PM - 05:00 PM (Batch 2)';
+      return 'Next Day 10:00 AM (Batch 1)';
+    }
+
+    // STEP-P1: Generate Token & Queue directly at Step-2 (Wt/Ht/BP)
+    async function createWorkerEntry() {
+      const name = document.getElementById('wName').value.trim();
+      const eicDept = document.getElementById('wEicDept').value;
+      const contractor = document.getElementById('wContractorSelect').value;
+      const slotChoice = document.getElementById('wSlot').value;
+
+      if (!name || !contractor) return alert('Please enter Worker Name and select an Agency.');
+
+      const btn = document.getElementById('submitBtn');
+      const statusEl = document.getElementById('saveStatus');
+      btn.disabled = true;
+      statusEl.innerText = 'Generating token...';
+
+      let createdToken = '';
+      let assignedSlot = '';
+      const arrivalIso = nowISO();
+
+      try {
+        await mutateAndPushApplications(`Step-P1 Token: ${name} (${eicDept} - ${contractor})`, (latestApps) => {
+          createdToken = generateNextTokenFromList(latestApps);
+          assignedSlot = slotChoice === 'AUTO' ? getAutoSlot() : slotChoice;
+
+          const logs = {
+            ENTRY: { queued_at: arrivalIso, started_at: arrivalIso, completed_at: arrivalIso, wait_mins: 0, process_mins: 0, by: getOperatorRole() }
+          };
+          ACTIVE_STAGES.forEach(s => {
+            logs[s.code] = { queued_at: s.code === 'MED_VITALS' ? arrivalIso : '', started_at: '', completed_at: '', wait_mins: '', process_mins: '' };
+          });
+
+          latestApps.unshift({
+            worker_id: createdToken,
+            name,
+            eic_dept: eicDept,
+            contractor,
+            current_stage: 'MED_VITALS',
+            status: 'Waiting',
+            slot_time: assignedSlot,
+            created_at: arrivalIso,
+            logs
+          });
+        });
+
+        document.getElementById('slipToken').innerText = createdToken;
+        document.getElementById('slipDetails').innerHTML =
+          `<strong>${escapeHtml(name)}</strong> &bull; EIC Wing: <strong>${escapeHtml(eicDept)}</strong> &bull; Agency: <strong>${escapeHtml(contractor)}</strong><br/>Next Station: <strong>Step-2: Med Weight / Height / BP</strong> &bull; Time: <strong>${fmtTime(arrivalIso)}</strong> &bull; Slot: <strong>${escapeHtml(assignedSlot)}</strong>`;
+        document.getElementById('tokenSlip').style.display = 'flex';
+
+        document.getElementById('wName').value = '';
+        statusEl.innerText = `Token ${createdToken} Created!`;
+        renderCurrentView();
+      } catch (e) {
+        alert(e.message);
+        statusEl.innerText = '';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // Station Action 1: "Call" (was Start) -> marks token as In Progress (Called / Presently Serving)
+    async function callToken(workerId) {
+      const callIso = nowISO();
+      try {
+        await mutateAndPushApplications(`Called ${workerId}`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found. Please refresh.`);
+          if (app.status === 'In Progress') throw new Error(`Token ${workerId} is already called / in exam.`);
+          if (app.status === 'Ready' || app.status === 'Rejected') throw new Error(`Token ${workerId} is already ${app.status}.`);
+
+          const stCode = app.current_stage;
+          if (!app.logs) app.logs = {};
+          if (!app.logs[stCode]) app.logs[stCode] = { queued_at: app.created_at || callIso };
+
+          app.logs[stCode].started_at = callIso;
+          app.logs[stCode].wait_mins = calcMins(app.logs[stCode].queued_at, callIso);
+          app.logs[stCode].by = getOperatorRole();
+          app.status = 'In Progress';
+        });
+        renderCurrentView();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    // Station Action 2: "Next" (Steps 2–7) or "Sign & Ready" (Step-8) — enabled ONLY after Call
+    async function nextStageAction(workerId) {
+      const endIso = nowISO();
+      try {
+        await mutateAndPushApplications(`Next/Signed ${workerId}`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found. Please refresh.`);
+          if (app.status !== 'In Progress') {
+            throw new Error('Please click "📢 Call" first before pressing Next.');
+          }
+
+          const stCode = app.current_stage;
+          if (!app.logs) app.logs = {};
+          if (!app.logs[stCode]) app.logs[stCode] = {};
+
+          if (!app.logs[stCode].started_at) {
+            app.logs[stCode].started_at = app.logs[stCode].queued_at || endIso;
+            app.logs[stCode].wait_mins = 0;
+          }
+          app.logs[stCode].completed_at = endIso;
+          app.logs[stCode].process_mins = calcMins(app.logs[stCode].started_at, endIso);
+          app.logs[stCode].by = getOperatorRole();
+
+          const stIdx = STAGES.findIndex(s => s.code === stCode);
+          const isLastStage = stCode === 'DOC_SIGN' || stIdx === STAGES.length - 1;
+
+          if (isLastStage) {
+            app.current_stage = 'READY';
+            app.status = 'Ready';
+            app.signed_at = endIso;
+          } else {
+            const nextStage = STAGES[stIdx + 1].code;
+            app.current_stage = nextStage;
+            app.status = 'Waiting';
+            if (!app.logs[nextStage]) app.logs[nextStage] = {};
+            app.logs[nextStage].queued_at = endIso;
+          }
+        });
+        renderCurrentView();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    // Station Action 3: "Reject" — AVAILABLE AT STEP-8 (DOC_SIGN) ONLY
+    async function rejectAtDoctor(workerId) {
+      const localApp = allApplications.find(a => a.worker_id === workerId);
+      if (!localApp) return;
+      if (localApp.current_stage !== 'DOC_SIGN') {
+        return alert('Rejection is only permitted at Step-8 (Document Signed by Doctor).');
+      }
+
+      const reason = prompt(`Rejecting ${workerId} (${localApp.name}) at Step-8 (Doctor Review).\n\nEnter Rejection Reason (e.g., High BP, Unfit Blood Report, ECG/X-Ray Anomaly, Eye/Vertigo Fail):`);
+      if (reason === null) return;
+      const cleanReason = reason.trim() || 'Rejected by Doctor without remarks';
+      const endIso = nowISO();
+
+      try {
+        await mutateAndPushApplications(`REJECTED ${workerId} at Step-8 (${cleanReason})`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found.`);
+          if (app.current_stage !== 'DOC_SIGN') throw new Error('Token is not at Step-8.');
+
+          if (!app.logs) app.logs = {};
+          if (!app.logs.DOC_SIGN) app.logs.DOC_SIGN = { queued_at: app.created_at || endIso };
+
+          if (app.logs.DOC_SIGN.started_at) {
+            app.logs.DOC_SIGN.process_mins = calcMins(app.logs.DOC_SIGN.started_at, endIso);
+          } else {
+            app.logs.DOC_SIGN.wait_mins = calcMins(app.logs.DOC_SIGN.queued_at, endIso);
+          }
+          app.logs.DOC_SIGN.completed_at = endIso;
+          app.logs.DOC_SIGN.rejected = true;
+          app.logs.DOC_SIGN.reject_reason = cleanReason;
+          app.logs.DOC_SIGN.by = getOperatorRole();
+
+          app.status = 'Rejected';
+          app.current_stage = 'REJECTED';
+          app.rejected_stage_code = 'DOC_SIGN';
+          app.rejected_by = 'Step-8: Doctor Review';
+          app.rejection_reason = cleanReason;
+          app.rejected_at = endIso;
+        });
+        renderCurrentView();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    // Admin Action: Re-Open an accidentally rejected token back to Step-8
+    async function reopenApplication(workerId) {
+      if (!isAdmin()) return alert('Only Admin role can re-open rejected tokens.');
+      if (!confirm(`Re-open rejected token ${workerId} back to Step-8 (Doctor Review)?`)) return;
+      const reopenIso = nowISO();
+
+      try {
+        await mutateAndPushApplications(`ADMIN RE-OPEN ${workerId}`, (latestApps) => {
+          const app = latestApps.find(a => a.worker_id === workerId);
+          if (!app) throw new Error(`Token ${workerId} not found.`);
+
+          if (!app.logs) app.logs = {};
+          app.logs.DOC_SIGN = { queued_at: reopenIso, started_at: '', completed_at: '', wait_mins: '', process_mins: '' };
+
+          app.current_stage = 'DOC_SIGN';
+          app.status = 'Waiting';
+          delete app.rejected_stage_code;
+          delete app.rejected_by;
+          delete app.rejection_reason;
+          delete app.rejected_at;
+        });
+        renderCurrentView();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function filterView(tabKey, btn) {
+      currentTab = tabKey;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCurrentView();
+    }
+
+    function setCeoEicFilter(eicCode) {
+      selectedCeoEic = eicCode;
+      renderCEOAnalytics();
+    }
+
+    function renderCurrentView() {
+      document.getElementById('queueView').style.display = 'none';
+      document.getElementById('ceoView').style.display = 'none';
+      document.getElementById('masterView').style.display = 'none';
+
+      if (currentTab === 'CEO_ANALYTICS') {
+        document.getElementById('ceoView').style.display = 'block';
+        renderCEOAnalytics();
+      } else if (currentTab === 'MASTER_DATA') {
+        document.getElementById('masterView').style.display = 'block';
+        renderMasterTable();
+      } else {
+        document.getElementById('queueView').style.display = 'block';
+        renderList();
+      }
+    }
+
+    function renderList() {
+      const searchQuery = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+
+      const filtered = allApplications.filter(item => {
+        const isReady = item.current_stage === 'READY' || item.status === 'Ready';
+        const isRejected = item.status === 'Rejected' || item.current_stage === 'REJECTED';
+
+        if (currentTab === 'READY' && !isReady) return false;
+        else if (currentTab === 'REJECTED' && !isRejected) return false;
+        else if (currentTab !== 'ALL' && currentTab !== 'READY' && currentTab !== 'REJECTED') {
+          if (item.current_stage !== currentTab) return false;
+        }
+
+        if (searchQuery) {
+          const haystack = `${item.worker_id || ''} ${item.name || ''} ${item.contractor || ''} ${item.eic_dept || ''}`.toLowerCase();
+          if (!haystack.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('totalGenCount').innerText = allApplications.length;
+      document.getElementById('waitingCount').innerText = allApplications.filter(i => i.status === 'Waiting').length;
+      document.getElementById('activeCount').innerText = allApplications.filter(i => i.status === 'In Progress').length;
+      document.getElementById('readyCount').innerText = allApplications.filter(i => i.current_stage === 'READY' || i.status === 'Ready').length;
+      document.getElementById('rejectedCount').innerText = allApplications.filter(i => i.status === 'Rejected' || i.current_stage === 'REJECTED').length;
+
+      const listEl = document.getElementById('appList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="app-card"><p>No tokens match this filter right now.</p></div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(app => {
+        const isRejected = app.status === 'Rejected' || app.current_stage === 'REJECTED';
+        const isReady = app.current_stage === 'READY' || app.status === 'Ready';
+        const isCalled = app.status === 'In Progress';
+        const isStep8 = app.current_stage === 'DOC_SIGN';
+        const statusClass = (app.status || 'Waiting').replace(/\s+/g, '-');
+        const eicBadge = app.eic_dept ? `<span class="eic-tag">${escapeHtml(app.eic_dept)}</span>` : '';
+        const safeId = escapeHtml(app.worker_id);
+
+        const currentStageObj = STAGE_MAP[app.current_stage];
+        const currentStageLabel = isReady
+          ? 'Document Signed & Ready for Upload'
+          : (isRejected ? 'Rejected by Doctor (Step-8)' : (currentStageObj ? currentStageObj.label : app.current_stage));
+
+        const timelineHtml = ACTIVE_STAGES.map(st => {
+          const log = (app.logs && app.logs[st.code]) || {};
+          let boxClass = 'step-box';
+          let statusLabel = 'Pending';
+          if (log.rejected || app.rejected_stage_code === st.code) {
+            boxClass += ' rejected';
+            statusLabel = '✕ Rejected';
+          } else if (log.completed_at) {
+            boxClass += ' done';
+            statusLabel = `✓ ${log.process_mins !== '' && log.process_mins !== undefined ? log.process_mins + 'm' : 'Done'}`;
+          } else if (app.current_stage === st.code && !isRejected && !isReady) {
+            boxClass += ' active';
+            statusLabel = log.started_at ? 'Called' : 'Waiting';
+          }
+
+          return `
+            <div class="${boxClass}">
+              <div class="step-title"><span>${escapeHtml(st.short)}</span><span>${statusLabel}</span></div>
+              <div>In: ${fmtTime(log.queued_at)} | Call: ${fmtTime(log.started_at)}</div>
+              <div>Out: ${fmtTime(log.completed_at)} ${log.wait_mins !== '' && log.wait_mins !== undefined ? `(W:${log.wait_mins}m)` : ''}</div>
+            </div>
+          `;
+        }).join('');
+
+        let actionButtons = '';
+        if (!isReady && !isRejected) {
+          const nextBtnLabel = isStep8 ? '✓ Sign &amp; Ready' : 'Next &rarr;';
+          const nextBtnTitle = isCalled ? '' : 'Click Call first to enable';
+
+          actionButtons += `
+            <button class="btn btn-sm btn-call" ${isCalled ? 'disabled' : ''} data-id="${safeId}" onclick="callToken(this.dataset.id)">
+              ${isCalled ? '📢 Serving Now' : '📢 Call'}
+            </button>
+            <button class="btn btn-sm btn-success" ${!isCalled ? 'disabled' : ''} title="${nextBtnTitle}" data-id="${safeId}" onclick="nextStageAction(this.dataset.id)">
+              ${nextBtnLabel}
+            </button>
+          `;
+          // Reject button ONLY at Step-8 (DOC_SIGN)
+          if (isStep8) {
+            actionButtons += `
+              <button class="btn btn-sm btn-reject" data-id="${safeId}" onclick="rejectAtDoctor(this.dataset.id)">
+                ✕ Reject
+              </button>
+            `;
+          }
+        } else if (isRejected && isAdmin()) {
+          actionButtons += `
+            <button class="btn btn-sm btn-warn" data-id="${safeId}" onclick="reopenApplication(this.dataset.id)">
+              ↺ Re-Open
+            </button>
+          `;
+        }
+
+        const rejectBanner = isRejected
+          ? `<div class="rej-banner">✕ Rejected at <strong>Step-8 (Doctor Sign)</strong> (${fmtTime(app.rejected_at)}) &mdash; Reason: ${escapeHtml(app.rejection_reason || 'Not specified')}</div>`
+          : '';
+
+        const statusText = isReady ? 'Ready for Upload' : (isCalled ? 'Called / Serving' : escapeHtml(app.status || 'Waiting'));
+
+        return `
+          <div class="app-card ${isRejected ? 'rejected-card' : (isCalled ? 'serving-card' : '')}">
+            <div class="card-top">
+              <div class="app-info">
+                <h3><span class="dept-tag">${escapeHtml(isReady ? 'READY' : (isRejected ? 'REJECTED' : (currentStageObj ? currentStageObj.short : app.current_stage)))}</span>${eicBadge} ${safeId} &mdash; ${escapeHtml(app.name)}</h3>
+                <p><strong>Current Station:</strong> ${escapeHtml(currentStageLabel)}</p>
+                <p><strong>Agency:</strong> ${escapeHtml(app.contractor)} &bull; <strong>Token Generated:</strong> ${fmtTime(app.created_at)} &bull; <strong>Slot:</strong> ${escapeHtml(app.slot_time || '-')}</p>
+              </div>
+              <div class="actions-col">
+                <span class="badge ${statusClass}">${statusText}</span>
+                ${actionButtons}
+              </div>
+            </div>
+            ${rejectBanner}
+            <div class="timeline">${timelineHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resolveEicDept(app) {
+      if (app.eic_dept) return app.eic_dept;
+      const contractor = (app.contractor || '').toLowerCase();
+      for (const [dept, list] of Object.entries(masterData)) {
+        if (list.some(ag => ag.toLowerCase() === contractor)) return dept;
+      }
+      return 'Unassigned';
+    }
+
+    function renderCEOAnalytics() {
+      const todayKey = getDateKey();
+      const nowMs = Date.now();
+
+      const allEicCodes = ['ALL', ...Object.keys(masterData)];
+      document.getElementById('eicDrillPills').innerHTML = allEicCodes.map(code => {
+        const label = code === 'ALL' ? 'All EIC Depts' : code;
+        const activeCls = selectedCeoEic === code ? 'active' : '';
+        return `<button class="drill-pill ${activeCls}" data-eic="${escapeHtml(code)}" onclick="setCeoEicFilter(this.dataset.eic)">${escapeHtml(label)}</button>`;
+      }).join('');
+
+      document.getElementById('drillSubtitle').innerText = selectedCeoEic === 'ALL'
+        ? 'Showing All EIC Wings Combined'
+        : `Drilled Down to EIC Wing: ${selectedCeoEic}`;
+
+      const scopedApps = selectedCeoEic === 'ALL'
+        ? allApplications
+        : allApplications.filter(a => resolveEicDept(a) === selectedCeoEic);
+
+      const buildMetrics = (apps) => apps.map(a => {
+        const isReady = a.current_stage === 'READY' || a.status === 'Ready';
+        const isRejected = a.status === 'Rejected' || a.current_stage === 'REJECTED';
+        const eicWing = resolveEicDept(a);
+        let elapsedMins = 0;
+        if (isReady && a.created_at && a.signed_at) {
+          elapsedMins = Math.max(0, (new Date(a.signed_at) - new Date(a.created_at)) / 60000);
+        } else if (isRejected && a.created_at && a.rejected_at) {
+          elapsedMins = Math.max(0, (new Date(a.rejected_at) - new Date(a.created_at)) / 60000);
+        } else if (a.created_at) {
+          elapsedMins = Math.max(0, (nowMs - new Date(a.created_at).getTime()) / 60000);
+        }
+
+        let peakStageLabel = isReady ? 'Step-8 Doctor Sign' : (isRejected ? 'Step-8 Doctor Sign' : (STAGE_MAP[a.current_stage]?.short || a.current_stage));
+        let peakMins = 0;
+        let peakSplit = '-';
+
+        ACTIVE_STAGES.forEach(st => {
+          const lg = a.logs && a.logs[st.code];
+          if (!lg) return;
+          let w = (lg.wait_mins !== '' && lg.wait_mins !== undefined && !isNaN(Number(lg.wait_mins))) ? Number(lg.wait_mins) : 0;
+          let p = (lg.process_mins !== '' && lg.process_mins !== undefined && !isNaN(Number(lg.process_mins))) ? Number(lg.process_mins) : 0;
+
+          if (!isReady && !isRejected && a.current_stage === st.code && !lg.completed_at) {
+            if (!lg.started_at && lg.queued_at) w = Math.max(0, (nowMs - new Date(lg.queued_at).getTime()) / 60000);
+            else if (lg.started_at) p = Math.max(0, (nowMs - new Date(lg.started_at).getTime()) / 60000);
+          }
+          if (w + p >= peakMins) {
+            peakMins = w + p;
+            peakStageLabel = st.short;
+            peakSplit = `${Math.round(w)}m wait + ${Math.round(p)}m exam`;
+          }
+        });
+
+        return { app: a, eicWing, isReady, isRejected, elapsedMins, peakStageLabel, peakMins, peakSplit };
+      });
+
+      const allMetrics = buildMetrics(allApplications);
+      const scopedMetrics = buildMetrics(scopedApps);
+
+      const readyApps = scopedApps.filter(a => a.current_stage === 'READY' || a.status === 'Ready');
+      const rejectedApps = scopedApps.filter(a => a.status === 'Rejected' || a.current_stage === 'REJECTED');
+      const todayReady = readyApps.filter(a => getDateKey(a.signed_at || a.created_at) === todayKey).length;
+      const capPct = Math.round((todayReady / DAILY_TARGET) * 100);
+
+      document.getElementById('ceoTotalGen').innerText = scopedApps.length;
+      document.getElementById('ceoCapUtil').innerText = `${capPct}% of ${DAILY_TARGET}/day Cap`;
+      document.getElementById('ceoTodayReady').innerText = todayReady;
+      const signedPct = scopedApps.length > 0 ? Math.round((readyApps.length / scopedApps.length) * 100) : 0;
+      document.getElementById('ceoConvRate').innerText = `${signedPct}% Signed Rate`;
+
+      const rejRate = scopedApps.length > 0 ? Math.round((rejectedApps.length / scopedApps.length) * 100) : 0;
+      document.getElementById('ceoRejectedTotal').innerText = rejectedApps.length;
+      document.getElementById('ceoRejectRate').innerText = `${rejRate}% Rejection Rate`;
+
+      const completedDurations = scopedMetrics.filter(t => t.isReady && t.elapsedMins > 0).map(t => t.elapsedMins);
+      const activeDurations = scopedMetrics.filter(t => !t.isRejected && t.elapsedMins > 0).map(t => t.elapsedMins);
+      const cycleStats = computeStatsWithIQR(completedDurations.length > 0 ? completedDurations : activeDurations);
+
+      document.getElementById('ceoAvgCycle').innerText = cycleStats.mean > 0 ? formatDuration(cycleStats.mean) : '-';
+      document.getElementById('ceoMedianCycle').innerText = cycleStats.median > 0 ? `Median: ${formatDuration(cycleStats.median)}` : 'Median: -';
+
+      const nonRejectedMetrics = scopedMetrics.filter(t => !t.isRejected);
+      const sortedByElapsed = [...nonRejectedMetrics].sort((a, b) => b.elapsedMins - a.elapsedMins);
+      const maxTokenObj = sortedByElapsed[0];
+      const outlierRows = nonRejectedMetrics
+        .filter(t => t.elapsedMins > cycleStats.upperFence || (!t.isReady && t.elapsedMins > DEFAULT_OUTLIER_MINS))
+        .sort((a, b) => b.elapsedMins - a.elapsedMins);
+
+      if (maxTokenObj && maxTokenObj.elapsedMins > 0) {
+        document.getElementById('ceoMaxCycle').innerText = formatDuration(maxTokenObj.elapsedMins);
+        document.getElementById('ceoMaxToken').innerText = `${maxTokenObj.app.worker_id} (${outlierRows.length} Outliers)`;
+      } else {
+        document.getElementById('ceoMaxCycle').innerText = '-';
+        document.getElementById('ceoMaxToken').innerText = '0 Outliers Flagged';
+      }
+
+      document.getElementById('outlierRuleNote').innerText = cycleStats.isIQR
+        ? `IQR Upper Fence: > ${formatDuration(cycleStats.upperFence)}`
+        : `Threshold: > ${formatDuration(cycleStats.upperFence)} (IQR activates at 4+ passes)`;
+
+      const wipApps = scopedApps.filter(a => a.current_stage !== 'READY' && a.status !== 'Ready' && a.status !== 'Rejected' && a.current_stage !== 'REJECTED');
+      let agingCount = 0;
+      wipApps.forEach(a => {
+        if (a.created_at && (nowMs - new Date(a.created_at).getTime()) / 60000 > 120) agingCount++;
+      });
+      document.getElementById('ceoWipCount').innerText = wipApps.length;
+      document.getElementById('ceoSlaBreach').innerText = `${agingCount} Aging > 2 hrs`;
+
+      const eicCodes = [...new Set([...Object.keys(masterData), ...allMetrics.map(m => m.eicWing)])];
+      document.getElementById('eicDeptSummaryBody').innerHTML = eicCodes.map(code => {
+        const subset = allMetrics.filter(m => m.eicWing === code);
+        const total = subset.length;
+        const ready = subset.filter(m => m.isReady).length;
+        const rejected = subset.filter(m => m.isRejected).length;
+        const wip = total - ready - rejected;
+        const compTimes = subset.filter(m => m.isReady && m.elapsedMins > 0).map(m => m.elapsedMins);
+        const avgT = compTimes.length > 0 ? formatDuration(compTimes.reduce((s, v) => s + v, 0) / compTimes.length) : '-';
+        const nonRejSubset = subset.filter(m => !m.isRejected);
+        const maxT = nonRejSubset.length > 0 ? Math.max(...nonRejSubset.map(m => m.elapsedMins)) : 0;
+        const conv = total > 0 ? Math.round((ready / total) * 100) : 0;
+        const agCount = (masterData[code] || []).length;
+        const isHighlighted = selectedCeoEic === code ? 'style="background:#eff6ff; font-weight:600; cursor:pointer;"' : 'style="cursor:pointer;"';
+
+        return `
+          <tr ${isHighlighted} data-eic="${escapeHtml(code)}" onclick="setCeoEicFilter(this.dataset.eic)">
+            <td><span class="eic-tag">${escapeHtml(code)}</span></td>
+            <td>${agCount} agencies</td>
+            <td><strong>${total}</strong></td>
+            <td>${ready}</td>
+            <td style="color:${rejected > 0 ? 'var(--danger)' : 'inherit'}; font-weight:${rejected > 0 ? '700' : '400'};">${rejected}</td>
+            <td>${wip}</td>
+            <td>${avgT}</td>
+            <td>${maxT > 0 ? formatDuration(maxT) : '-'}</td>
+            <td><span class="${conv >= 70 ? 'pill-ok' : 'pill-warn'}">${conv}%</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const rejBody = document.getElementById('rejectionLogBody');
+      if (rejectedApps.length === 0) {
+        rejBody.innerHTML = '<tr><td colspan="4"><span class="pill-ok">No Step-8 rejections recorded in selected view.</span></td></tr>';
+      } else {
+        rejBody.innerHTML = rejectedApps.slice(0, 10).map(a => `
+          <tr>
+            <td><strong>${escapeHtml(a.worker_id)}</strong></td>
+            <td>${escapeHtml(a.name)}</td>
+            <td>${escapeHtml(a.contractor)}</td>
+            <td>${escapeHtml(a.rejection_reason || '-')} <span style="color:var(--muted); font-size:0.74rem;">(${fmtTime(a.rejected_at)})</span></td>
+          </tr>
+        `).join('');
+      }
+
+      const outlierBody = document.getElementById('outlierTableBody');
+      if (outlierRows.length === 0) {
+        outlierBody.innerHTML = '<tr><td colspan="8"><span class="pill-ok">No extreme processing outliers detected in selected EIC view.</span></td></tr>';
+      } else {
+        outlierBody.innerHTML = outlierRows.slice(0, 10).map(t => {
+          const isExtreme = t.elapsedMins > cycleStats.upperFence;
+          const flagHtml = isExtreme
+            ? `<span class="pill-alert">Statistical Outlier (&gt;${Math.round(cycleStats.upperFence)}m)</span>`
+            : `<span class="pill-warn">Live SLA Aging (&gt;2 hrs)</span>`;
+          return `
+            <tr>
+              <td><strong>${escapeHtml(t.app.worker_id)}</strong></td>
+              <td>${escapeHtml(t.app.name)}</td>
+              <td><span class="eic-tag">${escapeHtml(t.eicWing)}</span></td>
+              <td>${escapeHtml(t.app.contractor)}</td>
+              <td><span class="dept-tag">${escapeHtml(t.peakStageLabel)}</span></td>
+              <td>${escapeHtml(t.peakSplit)}</td>
+              <td><strong style="color:var(--danger);">${formatDuration(t.elapsedMins)}</strong></td>
+              <td>${flagHtml}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const stageStats = ACTIVE_STAGES.map(st => {
+        let waitSum = 0, waitN = 0, procSum = 0, procN = 0;
+        const stageTotals = [];
+        const pendingNow = scopedApps.filter(a => a.current_stage === st.code && a.status !== 'Rejected').length;
+
+        scopedApps.forEach(a => {
+          const log = a.logs && a.logs[st.code];
+          if (!log) return;
+          let wVal = null, pVal = null;
+
+          if (log.wait_mins !== '' && log.wait_mins !== undefined && !isNaN(Number(log.wait_mins))) {
+            wVal = Number(log.wait_mins); waitSum += wVal; waitN++;
+          } else if (a.current_stage === st.code && a.status !== 'Rejected' && log.queued_at && !log.started_at) {
+            const liveWait = (nowMs - new Date(log.queued_at).getTime()) / 60000;
+            if (liveWait >= 0) { wVal = liveWait; waitSum += liveWait; waitN++; }
+          }
+
+          if (log.process_mins !== '' && log.process_mins !== undefined && !isNaN(Number(log.process_mins))) {
+            pVal = Number(log.process_mins); procSum += pVal; procN++;
+          } else if (a.current_stage === st.code && a.status !== 'Rejected' && log.started_at && !log.completed_at) {
+            const liveProc = (nowMs - new Date(log.started_at).getTime()) / 60000;
+            if (liveProc >= 0) { pVal = liveProc; procSum += liveProc; procN++; }
+          }
+
+          if (wVal !== null || pVal !== null) stageTotals.push((wVal || 0) + (pVal || 0));
+        });
+
+        const avgWait = waitN > 0 ? waitSum / waitN : 0;
+        const avgProc = procN > 0 ? procSum / procN : 0;
+        const dStats = computeStatsWithIQR(stageTotals);
+        const stageOutliers = stageTotals.filter(v => v > dStats.upperFence).length;
+
+        return {
+          short: st.short, avgWait, avgProc,
+          totalAvg: avgWait + avgProc,
+          maxTime: dStats.max,
+          outliers: stageOutliers,
+          pendingNow
+        };
+      });
+
+      const maxStageTotal = Math.max(...stageStats.map(d => d.totalAvg), 1);
+      const bottleneck = [...stageStats].sort((a, b) => b.totalAvg - a.totalAvg)[0];
+
+      if (bottleneck && bottleneck.totalAvg > 0) {
+        document.getElementById('ceoBottleneck').innerText = bottleneck.short;
+        document.getElementById('ceoBottleneckTime').innerText = `Avg ${formatDuration(bottleneck.totalAvg)} | Peak ${formatDuration(bottleneck.maxTime)}`;
+      } else {
+        document.getElementById('ceoBottleneck').innerText = 'Balanced';
+        document.getElementById('ceoBottleneckTime').innerText = 'No delays logged yet';
+      }
+
+      document.getElementById('deptDelayBars').innerHTML = stageStats.map(d => {
+        const waitPct = Math.round((d.avgWait / maxStageTotal) * 100);
+        const procPct = Math.round((d.avgProc / maxStageTotal) * 100);
+        const outlierTag = d.outliers > 0 ? `<span class="pill-alert">${d.outliers} outlier</span>` : '';
+        return `
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>${escapeHtml(d.short)} <span style="color:var(--muted); font-weight:400;">(${d.pendingNow} q)</span> ${outlierTag}</span>
+              <span>Avg: ${Math.round(d.totalAvg)}m (W:${Math.round(d.avgWait)}m/E:${Math.round(d.avgProc)}m) | <strong>Max: ${formatDuration(d.maxTime)}</strong></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-wait" style="width:${waitPct}%;"></div>
+              <div class="bar-proc" style="width:${procPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const dayMap = {};
+      scopedApps.forEach(a => {
+        const arrDay = getDateKey(a.created_at);
+        if (!dayMap[arrDay]) dayMap[arrDay] = { generated: 0, ready: 0, rejected: 0 };
+        dayMap[arrDay].generated++;
+        if (a.current_stage === 'READY' || a.status === 'Ready') {
+          const rDay = getDateKey(a.signed_at || a.created_at);
+          if (!dayMap[rDay]) dayMap[rDay] = { generated: 0, ready: 0, rejected: 0 };
+          dayMap[rDay].ready++;
+        } else if (a.status === 'Rejected' || a.current_stage === 'REJECTED') {
+          const rejDay = getDateKey(a.rejected_at || a.created_at);
+          if (!dayMap[rejDay]) dayMap[rejDay] = { generated: 0, ready: 0, rejected: 0 };
+          dayMap[rejDay].rejected++;
+        }
+      });
+
+      const sortedDays = Object.keys(dayMap).sort().reverse();
+      document.getElementById('dailyTrendBody').innerHTML = sortedDays.length === 0
+        ? '<tr><td colspan="6">No daily records in selected view.</td></tr>'
+        : sortedDays.map(day => {
+            const row = dayMap[day];
+            const pend = Math.max(0, row.generated - row.ready - row.rejected);
+            const util = Math.round((row.ready / DAILY_TARGET) * 100);
+            return `
+              <tr>
+                <td><strong>${day === todayKey ? day + ' (Today)' : day}</strong></td>
+                <td>${row.generated}</td>
+                <td><strong>${row.ready}</strong></td>
+                <td style="color:${row.rejected > 0 ? 'var(--danger)' : 'inherit'};">${row.rejected}</td>
+                <td>${pend}</td>
+                <td><span class="${util >= 75 ? 'pill-ok' : 'pill-alert'}">${util}%</span></td>
+              </tr>
+            `;
+          }).join('');
+
+      const agencyMap = {};
+      scopedMetrics.forEach(tm => {
+        const a = tm.app;
+        const ag = (a.contractor || 'Unspecified').trim();
+        if (!agencyMap[ag]) agencyMap[ag] = { total: 0, ready: 0, rejected: 0, wip: 0, cycleSum: 0, cycleN: 0 };
+        agencyMap[ag].total++;
+        if (tm.isReady) {
+          agencyMap[ag].ready++;
+          if (tm.elapsedMins > 0) { agencyMap[ag].cycleSum += tm.elapsedMins; agencyMap[ag].cycleN++; }
+        } else if (tm.isRejected) {
+          agencyMap[ag].rejected++;
+        } else {
+          agencyMap[ag].wip++;
+        }
+      });
+
+      const agencies = Object.entries(agencyMap).sort((a, b) => b[1].total - a[1].total);
+      document.getElementById('agencyTableBody').innerHTML = agencies.length === 0
+        ? '<tr><td colspan="7">No agency data recorded for this EIC wing yet.</td></tr>'
+        : agencies.map(([name, st]) => {
+            const avgT = st.cycleN > 0 ? formatDuration(st.cycleSum / st.cycleN) : '-';
+            const conv = Math.round((st.ready / st.total) * 100);
+            return `
+              <tr>
+                <td><strong>${escapeHtml(name)}</strong></td>
+                <td>${st.total}</td>
+                <td>${st.ready}</td>
+                <td style="color:${st.rejected > 0 ? 'var(--danger)' : 'inherit'}; font-weight:${st.rejected > 0 ? '700' : '400'};">${st.rejected}</td>
+                <td>${st.wip}</td>
+                <td>${avgT}</td>
+                <td><span class="${conv >= 70 ? 'pill-ok' : 'pill-alert'}">${conv}%</span></td>
+              </tr>
+            `;
+          }).join('');
+    }
+
+    function csvCell(val) {
+      return `"${String(val ?? '').replace(/"/g, '""')}"`;
+    }
+
+    function exportCSV() {
+      const baseHeaders = ['Token_ID', 'Worker_Name', 'EIC_Dept', 'Contractor', 'Current_Stage', 'Status', 'Rejection_Reason', 'Token_Generated_Time'];
+      const stageHeaders = [];
+      ACTIVE_STAGES.forEach(s => {
+        stageHeaders.push(`${s.code}_Queued`, `${s.code}_Called`, `${s.code}_Completed`, `${s.code}_Wait_Min`, `${s.code}_Exam_Min`, `${s.code}_By`);
+      });
+
+      const rows = allApplications.map(app => {
+        const l = app.logs || {};
+        const cols = [
+          csvCell(app.worker_id), csvCell(app.name), csvCell(resolveEicDept(app)),
+          csvCell(app.contractor), csvCell(app.current_stage), csvCell(app.status),
+          csvCell(app.rejection_reason || ''), csvCell(fmtTime(app.created_at))
+        ];
+        ACTIVE_STAGES.forEach(s => {
+          const lg = l[s.code] || {};
+          cols.push(
+            csvCell(fmtTime(lg.queued_at)), csvCell(fmtTime(lg.started_at)),
+            csvCell(fmtTime(lg.completed_at)), csvCell(lg.wait_mins ?? ''),
+            csvCell(lg.process_mins ?? ''), csvCell(lg.by || '')
+          );
+        });
+        return cols.join(',');
+      });
+
+      const csvString = [[...baseHeaders, ...stageHeaders].join(','), ...rows].join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `PVUNL_Medical_8Step_Log_${getDateKey()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    loadAllData();
+    setInterval(loadAllData, 45000);
+  </script>
+</body>
+</html>
