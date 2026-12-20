@@ -1,5 +1,5 @@
 {
-  "last_updated": "20 Dec 2026, 10:24 pm",
+  "last_updated": "20 Dec 2026, 10:26 pm",
   "applications": [
     {
       "worker_id": "GP-1015",
@@ -740,7 +740,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_VITALS",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T06:35:00.027Z",
       "logs": {
@@ -849,7 +849,10 @@
           "process_mins": ""
         },
         "MED_VITALS": {
-          "queued_at": "2026-12-20T16:51:41.464Z"
+          "queued_at": "2026-12-20T16:51:41.464Z",
+          "started_at": "2026-12-20T16:56:11.790Z",
+          "wait_mins": 4.5,
+          "by": "ADMIN"
         }
       },
       "skip_count": 1,
