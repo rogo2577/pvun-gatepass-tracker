@@ -167,8 +167,8 @@
       "name": "Neel",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "MED_EYE",
-      "status": "In Progress",
+      "current_stage": "MED_VERTIGO",
+      "status": "Waiting",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-20T15:42:06.334Z",
       "logs": {
@@ -215,15 +215,15 @@
         "MED_EYE": {
           "queued_at": "2026-12-20T17:13:22.240Z",
           "started_at": "2026-12-20T17:13:26.684Z",
-          "completed_at": "",
+          "completed_at": "2026-12-20T17:13:51.813Z",
           "wait_mins": 0.1,
-          "process_mins": "",
+          "process_mins": 0.4,
           "by": "ADMIN",
           "skip_count": 1,
           "last_skipped_at": "2026-12-20T17:13:22.240Z"
         },
         "MED_VERTIGO": {
-          "queued_at": "",
+          "queued_at": "2026-12-20T17:13:51.813Z",
           "started_at": "",
           "completed_at": "",
           "wait_mins": "",
