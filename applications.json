@@ -1331,15 +1331,15 @@
       "name": "Mr 123456",
       "eic_dept": "CIE",
       "contractor": "Shriram Enterprises",
-      "current_stage": "ENTRY",
-      "status": "In Progress",
+      "current_stage": "MED_VITALS",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-14T06:12:38.094Z",
       "logs": {
         "ENTRY": {
           "queued_at": "2026-12-20T16:47:08.249Z",
           "started_at": "2026-12-20T16:50:40.932Z",
-          "completed_at": "2026-12-14T06:12:38.094Z",
+          "completed_at": "2026-12-20T16:50:43.730Z",
           "wait_mins": 3.5,
           "process_mins": 0,
           "by": "ADMIN"
@@ -1442,6 +1442,9 @@
           "by": "ADMIN",
           "completed_at": "2026-12-20T16:47:08.249Z",
           "process_mins": 3
+        },
+        "MED_VITALS": {
+          "queued_at": "2026-12-20T16:50:43.730Z"
         }
       },
       "issued_at": "2026-12-14T06:23:50.786Z"
