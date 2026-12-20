@@ -261,8 +261,8 @@
       "name": "4747",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "DOC_SIGN",
-      "status": "In Progress",
+      "current_stage": "READY",
+      "status": "Ready",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-18T04:49:04.728Z",
       "logs": {
@@ -372,12 +372,15 @@
         "DOC_SIGN": {
           "queued_at": "2026-12-20T16:44:06.713Z",
           "started_at": "2026-12-20T16:44:14.616Z",
-          "completed_at": "",
+          "completed_at": "2026-12-20T16:44:49.805Z",
           "wait_mins": 0.1,
-          "process_mins": "",
+          "process_mins": 0.6,
           "by": "ADMIN"
         }
-      }
+      },
+      "doctor_opinion": "CONDITIONALLY FIT",
+      "doctor_remarks": "nothing",
+      "signed_at": "2026-12-20T16:44:49.805Z"
     },
     {
       "worker_id": "GP-1010",
