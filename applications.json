@@ -1324,7 +1324,7 @@
       "department": "EIC",
       "current_activity": "Engineer-in-Charge (EIC) Clearance",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
-      "status": "Waiting",
+      "status": "In Progress",
       "created_at": "2026-12-14T06:09:19.300Z",
       "logs": {
         "Safety": {
@@ -1378,10 +1378,11 @@
         },
         "DOC_SIGN": {
           "queued_at": "2026-12-20T15:44:23.827Z",
-          "started_at": "",
+          "started_at": "2026-12-20T16:44:25.087Z",
           "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "wait_mins": 60,
+          "process_mins": "",
+          "by": "ADMIN"
         }
       },
       "current_stage": "DOC_SIGN"
