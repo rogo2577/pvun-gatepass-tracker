@@ -240,8 +240,8 @@
       "name": "Dharmendra kr 4748",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "MED_VITALS",
-      "status": "In Progress",
+      "current_stage": "MED_BLOOD",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-18T04:53:20.711Z",
       "logs": {
@@ -349,7 +349,12 @@
           "queued_at": "2026-12-20T16:51:39.486Z",
           "started_at": "2026-12-20T17:12:27.983Z",
           "wait_mins": 20.8,
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "completed_at": "2026-12-20T17:12:36.676Z",
+          "process_mins": 0.1
+        },
+        "MED_BLOOD": {
+          "queued_at": "2026-12-20T17:12:36.676Z"
         }
       }
     },
