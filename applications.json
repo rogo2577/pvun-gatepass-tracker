@@ -861,7 +861,7 @@
       "eic_dept": "CCD",
       "contractor": "Navnirman Construction",
       "current_stage": "MED_XRAY",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T04:57:45.818Z",
       "logs": {
@@ -993,7 +993,10 @@
           "process_mins": 0.3
         },
         "MED_XRAY": {
-          "queued_at": "2026-12-20T16:53:32.490Z"
+          "queued_at": "2026-12-20T16:53:32.490Z",
+          "started_at": "2026-12-20T16:53:36.241Z",
+          "wait_mins": 0.1,
+          "by": "ADMIN"
         }
       },
       "skip_count": 1,
