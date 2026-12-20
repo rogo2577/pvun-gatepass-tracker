@@ -30,7 +30,7 @@
     .meta { font-size: 0.82rem; opacity: 0.92; margin-top: 3px; }
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Live Token Calling Display Board */
+    /* Live Token Counter & Now-Serving Board */
     .live-board {
       background: #0f172a; color: #fff; border-radius: 10px; padding: 12px 16px;
       margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
@@ -38,12 +38,12 @@
     }
     .lb-total {
       background: #1e293b; border: 1px solid #334155; border-radius: 8px;
-      padding: 8px 14px; text-align: center; min-width: 140px;
+      padding: 8px 14px; text-align: center; min-width: 160px;
     }
-    .lb-total .lb-num { font-size: 1.55rem; font-weight: 800; color: #38bdf8; line-height: 1.1; }
-    .lb-total .lb-lbl { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; margin-top: 2px; }
+    .lb-total .lb-num { font-size: 1.5rem; font-weight: 800; color: #38bdf8; line-height: 1.15; }
+    .lb-total .lb-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; margin-top: 3px; }
     .lb-stations {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
       gap: 8px; flex: 1; min-width: 260px;
     }
     .lb-slot {
@@ -52,8 +52,9 @@
     }
     .lb-slot.serving { border-color: #22c55e; background: #052e16; }
     .lb-slot .st-name { font-size: 0.68rem; color: #94a3b8; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .lb-slot .st-tok { font-size: 1rem; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+    .lb-slot .st-tok { font-size: 0.96rem; font-weight: 800; color: #f8fafc; margin-top: 2px; }
     .lb-slot.serving .st-tok { color: #4ade80; }
+    .lb-slot .st-q { color: #94a3b8; font-weight: 600; font-size: 0.8rem; }
 
     .btn {
       padding: 8px 13px; border: none; border-radius: 6px; cursor: pointer;
@@ -208,7 +209,6 @@
     }
     .bar-wait { background: #f59e0b; height: 100%; }
     .bar-proc { background: #0f4c81; height: 100%; }
-    .bar-rej { background: #dc2626; height: 100%; }
     .legend { display: flex; gap: 14px; font-size: 0.75rem; color: var(--muted); margin-bottom: 10px; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
 
@@ -250,8 +250,8 @@
     <!-- Live Token Counter & Now-Serving Board -->
     <div class="live-board">
       <div class="lb-total">
-        <div class="lb-num" id="lbTotalGenerated">0</div>
-        <div class="lb-lbl">Total Tokens Generated</div>
+        <div class="lb-num" id="lbTotalGenerated">0 / 0</div>
+        <div class="lb-lbl">Generated / Completed</div>
       </div>
       <div class="lb-stations" id="lbStations"></div>
     </div>
@@ -630,6 +630,11 @@
         .replace(/'/g, '&#39;');
     }
 
+    // Strips spaces, newlines, and any non-ISO-8859-1 characters from the GitHub token
+    function sanitizeToken(raw) {
+      return String(raw || '').replace(/[^\x21-\x7E]/g, '').trim();
+    }
+
     function togglePanel(id) {
       const el = document.getElementById(id);
       const willOpen = !el.classList.contains('open');
@@ -640,22 +645,23 @@
           const sel = document.getElementById('operatorRole');
           if ([...sel.options].some(o => o.value === savedRole)) sel.value = savedRole;
         }
-        document.getElementById('ghTokenInput').value = localStorage.getItem('gp_gh_token') || '';
+        document.getElementById('ghTokenInput').value = sanitizeToken(localStorage.getItem('gp_gh_token'));
       }
     }
 
     function saveAuth() {
-      const val = document.getElementById('ghTokenInput').value.trim();
+      const val = sanitizeToken(document.getElementById('ghTokenInput').value);
       const role = document.getElementById('operatorRole').value;
-      if (!val) return alert('Paste a valid GitHub token first.');
+      if (!val) return alert('Paste a valid GitHub token (letters, numbers, underscores only).');
       localStorage.setItem('gp_gh_token', val);
       localStorage.setItem('gp_dept_role', role);
+      document.getElementById('ghTokenInput').value = val;
       alert(`Saved! Authorized as: ${role}`);
       togglePanel('authPanel');
       renderCurrentView();
     }
 
-    function getAuthToken() { return localStorage.getItem('gp_gh_token') || ''; }
+    function getAuthToken() { return sanitizeToken(localStorage.getItem('gp_gh_token')); }
     function getOperatorRole() { return localStorage.getItem('gp_dept_role') || 'Viewer'; }
     function isAdmin() { return getOperatorRole() === 'ADMIN'; }
     function nowISO() { return new Date().toISOString(); }
@@ -773,24 +779,30 @@
       }
     }
 
-    // Live board showing Total Tokens Generated + Token currently being served at each station (Steps 2–8)
+    // Live board: Total Generated / Total Completed + per station "Token Called / In Queue"
     function renderLiveBoard() {
-      document.getElementById('lbTotalGenerated').innerText = allApplications.length;
+      const totalGenerated = allApplications.length;
+      const totalCompleted = allApplications.filter(
+        a => a.current_stage === 'READY' || a.status === 'Ready'
+      ).length;
+
+      document.getElementById('lbTotalGenerated').innerText = `${totalGenerated} / ${totalCompleted}`;
 
       const slotsHtml = ACTIVE_STAGES.map(st => {
         const serving = allApplications.filter(a => a.current_stage === st.code && a.status === 'In Progress');
         const waiting = allApplications.filter(a => a.current_stage === st.code && a.status === 'Waiting');
 
-        let displayVal = waiting.length > 0 ? `${waiting.length} waiting` : 'Idle';
-        let slotClass = 'lb-slot';
-        if (serving.length > 0) {
-          displayVal = serving.map(s => escapeHtml(s.worker_id)).join(', ');
-          slotClass += ' serving';
-        }
+        const calledText = serving.length > 0
+          ? serving.map(s => escapeHtml(s.worker_id)).join(', ')
+          : (waiting.length > 0 ? '—' : 'Idle');
+
+        const queueText = `${waiting.length} q`;
+        const slotClass = serving.length > 0 ? 'lb-slot serving' : 'lb-slot';
+
         return `
           <div class="${slotClass}">
             <div class="st-name" title="${escapeHtml(st.label)}">${escapeHtml(st.short)}</div>
-            <div class="st-tok">${displayVal}</div>
+            <div class="st-tok">${calledText} <span class="st-q">/ ${queueText}</span></div>
           </div>
         `;
       }).join('');
@@ -1075,7 +1087,7 @@
       }
     }
 
-    // Station Action 1: "Call" (was Start) -> marks token as In Progress (Called / Presently Serving)
+    // Station Action 1: "Call" -> marks token as In Progress (Called / Presently Serving)
     async function callToken(workerId) {
       const callIso = nowISO();
       try {
@@ -1328,7 +1340,6 @@
               ${nextBtnLabel}
             </button>
           `;
-          // Reject button ONLY at Step-8 (DOC_SIGN)
           if (isStep8) {
             actionButtons += `
               <button class="btn btn-sm btn-reject" data-id="${safeId}" onclick="rejectAtDoctor(this.dataset.id)">
