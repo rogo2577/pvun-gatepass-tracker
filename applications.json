@@ -646,7 +646,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_B",
-      "status": "In Progress",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T06:35:00.027Z",
       "logs": {
@@ -675,12 +675,14 @@
           "by": "Admin"
         },
         "MED_B": {
-          "queued_at": "2026-12-17T06:35:43.085Z",
-          "started_at": "2026-12-20T16:44:20.422Z",
+          "queued_at": "2026-12-20T16:45:25.913Z",
+          "started_at": "",
           "completed_at": "",
           "wait_mins": 4928.6,
           "process_mins": "",
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "skip_count": 1,
+          "last_skipped_at": "2026-12-20T16:45:25.913Z"
         },
         "MED_C": {
           "queued_at": "",
@@ -752,7 +754,9 @@
           "wait_mins": "",
           "process_mins": ""
         }
-      }
+      },
+      "skip_count": 1,
+      "last_skipped_at": "2026-12-20T16:45:25.913Z"
     },
     {
       "worker_id": "GP-1007",
