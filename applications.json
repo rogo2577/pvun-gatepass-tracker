@@ -739,8 +739,8 @@
       "name": "Mr x",
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
-      "current_stage": "MED_VITALS",
-      "status": "In Progress",
+      "current_stage": "MED_BLOOD",
+      "status": "Waiting",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-17T06:35:00.027Z",
       "logs": {
@@ -852,7 +852,12 @@
           "queued_at": "2026-12-20T16:51:41.464Z",
           "started_at": "2026-12-20T16:56:11.790Z",
           "wait_mins": 4.5,
-          "by": "ADMIN"
+          "by": "ADMIN",
+          "completed_at": "2026-12-20T16:56:14.684Z",
+          "process_mins": 0
+        },
+        "MED_BLOOD": {
+          "queued_at": "2026-12-20T16:56:14.684Z"
         }
       },
       "skip_count": 1,
