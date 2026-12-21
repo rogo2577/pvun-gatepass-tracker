@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_VITALS",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "03:00 PM - 05:00 PM (Batch 2)",
       "created_at": "2026-12-21T07:23:44.468Z",
       "is_priority": false,
@@ -27,10 +27,11 @@
         },
         "MED_VITALS": {
           "queued_at": "2026-12-21T07:23:44.468Z",
-          "started_at": "",
+          "started_at": "2026-12-21T07:23:58.073Z",
           "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "wait_mins": 0.2,
+          "process_mins": "",
+          "by": "Admin"
         },
         "MED_BLOOD": {
           "queued_at": "",
