@@ -1,5 +1,5 @@
 {
-  "last_updated": "30 Dec 2026, 4:36 pm",
+  "last_updated": "30 Dec 2026, 4:37 pm",
   "applications": [
     {
       "worker_id": "GP-1003",
@@ -7,7 +7,7 @@
       "eic_dept": "CIE",
       "contractor": "BHEL C&I",
       "current_stage": "MED_BLOOD",
-      "status": "Waiting",
+      "status": "In Progress",
       "slot_time": "Next Day 10:00 AM (Batch 1)",
       "created_at": "2026-12-30T11:04:31.263Z",
       "is_priority": false,
@@ -35,10 +35,11 @@
         },
         "MED_BLOOD": {
           "queued_at": "2026-12-30T11:06:05.482Z",
-          "started_at": "",
+          "started_at": "2026-12-30T11:07:47.411Z",
           "completed_at": "",
-          "wait_mins": "",
-          "process_mins": ""
+          "wait_mins": 1.7,
+          "process_mins": "",
+          "by": "Admin"
         },
         "MED_ECG": {
           "queued_at": "",
